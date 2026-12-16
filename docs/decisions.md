@@ -4,6 +4,23 @@
 
 Use the [conflict rules](conflicts.md) to find what applies in a match. This page explains how we decide which rules to keep.
 
+## From an idea to a small diff
+
+First agree on the [core ideas](game-design.md) and [how they fit together](questions.md#how-the-ideas-fit-together). Whoever builds the first playable version can choose how to fill the gaps. Those choices stay provisional. After playing, we agree on what to keep and which part to try again.
+
+1. **Edit the description.** Give each rule one home in each language. Link to it from other pages. A wording or translation fix ends here.
+2. **Change only what the new meaning affects.** Follow the rule to its [component](architecture.md#where-to-make-a-change) and the example that checks it. Keep working art, scripts and unrelated rules intact. If a shared interface must change, explain why and identify its affected users.
+3. **Review the diff.** Rerun the example and one case that should stay the same. Check that each changed line serves the agreed change. Keep unrelated cleanup separate.
+
+For example, suppose we want to try an earlier hit for one Scout skill. If the game already supports both timings, the entire change to the skill definition could look like this.
+
+```diff
+- hitTiming: finish
++ hitTiming: start
+```
+
+On the [same board](turn.md#area-effects), that skill now hits whoever occupied the cell at the start. An ordinary attack still hits whoever occupies it at the end. The existing renderer reads the timing marker from the skill. The Scout’s artwork and the rules shared by all units stay as they were. This is an illustration of the intended scope. The data format is still open.
+
 ## Which page should change?
 
 | Change | Where it belongs |
