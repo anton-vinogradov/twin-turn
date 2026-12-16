@@ -13,14 +13,18 @@ Use this page to tune values while keeping the rules of a playtest fixed. Record
 | Budget | Minimum and maximum bids, bid and draw increments | Unspent tokens and number of affordable presets |
 | Prices | Cost of each unit, skill, fortification and trap | Purchase frequency at different budgets |
 | Planning | Time per turn for both players | Timeouts and manual units left without orders |
+| [Board size](playtests.md#tactics-on-a-phone) | 9 × 14 or 11 × 16 cells in portrait mode | Routes players choose, time to plan, misread orders and missed taps |
 | Movement | Cells per move, width of terrain revealed along the path | Turns to first contact and frequency of blocked paths |
 | Combat | Unit health, HQ durability, attack damage, damage reduction | Turns to defeat a unit or destroy the HQ |
 | Area skills | Range, number of affected cells, effect strength | Targets hit per use and total damage dealt |
 | Automated units | Action token reserve and cost per action | Actions completed before tokens run out |
+| [Scouting a route](playtests.md#scouting-a-route) | Action tokens per move | How often the player changes the next order and how much damage the squad takes, including the scout |
 | Script vision | Maximum vision and how much it shrinks as script steps increase | When the unit first detects an opponent on the same route with different scripts |
 | Orc horde | Strength gained per neighbor if testing that variant | How the same squad fares at different distances between units |
 | Orc offspring | Offspring health and, if the rules delay spawning, the length of that delay | Squad size over time and how often offspring get to act |
-| Religions | Size and duration of the bonus for the chosen [variant](options.md#religions) | How often players change an order to earn the bonus and what they gain |
+| [Scouting an opponent](skills.md) | Price of information, analysis or the choice of effects, tested separately | How often players buy, use and act on information when it could change a decision |
+| Unit skills | Number of available slots and price of each skill | How many different loadouts players actually use for the same unit type |
+| Religions | Size and duration of the bonus for the chosen [variant](religions.md) | How often players change an order to earn the bonus and what they gain |
 | Orc group | Starting group size and attack power lost as the group takes damage | Damage dealt at different health levels with the same units nearby |
 | Phantom vulnerabilities | Health and, in the limited lifespan variant, number of turns | How many Phantoms live to strike and what removes the others from play |
 | Phantom strikes | Detection range and, if a guaranteed hit takes time to prepare, the preparation time | How often the opponent gets a chance to respond |

@@ -6,11 +6,21 @@
 
 **Status.** Proposed scope for the first playtest, written before implementation. Predictions and model results are listed separately. No game tests have run.
 
-## One board, one turn
+## Small board tests
 
-Use a 5 × 5 board with columns A–E from left to right and rows 1–5 from top to bottom. Reset it before each scenario. Each path starts on the unit’s initial cell. All other cells are empty. Leave matchmaking, squad purchases and visual polish for later.
+Use a 5 × 5 board to isolate movement conflicts, area effects and scouting. Columns A–E run from left to right and rows 1–5 from top to bottom. Reset the board before each scenario. Each path starts on the unit’s initial cell. All other cells are empty.
 
 Keep the starting state, both locked plans, the rule version and the expected outcome together. Record each step, the final board and what each player can see. Use the same coordinates for both plans.
+
+## Tactics on a phone
+
+Compare two candidate board sizes, 9 × 14 and 11 × 16, on the same phone in portrait mode. Use the same squads, a central route and two ways around it with cover. Can the larger board give players more room to maneuver while keeping the [plan](screen.md) readable?
+
+1. Fit both halves on screen without scrolling. Show the player’s HQ at the bottom and the opposing HQ at the top if its location is known. Repeat with the opposing HQ hidden.
+2. Assign a move to one unit and an attack to another. Mark each order with an icon on the unit and draw a line to its destination or target without text. Leave one manual unit without an order next to an automated unit of the same type.
+3. Give the player one screenshot. Ask them to trace both orders, find the unit still waiting for input and pick a way around the center using cover. Then let them tap the route. Record decision time, mistaken targets and missed taps. Swap the order of the two boards for the next player.
+4. Tap a manual unit at the edge of the board, then one surrounded by allies. The action menu should open beside the unit, stay on screen and leave both the selected figure and nearby orders visible.
+5. Keep the player’s view and orders fixed. Move a hidden enemy and change its order. Check that the menu, enabled actions, icons and target highlights stay the same.
 
 ## Invariants across rule changes
 
@@ -44,6 +54,43 @@ Use the [movement and damage proposal](turn.md). For the [area test](turn.md#are
 **Check the explanation.** Hide B3 and D3 from the first player. Their unit on C5 can see that its ally stayed on C4. Ask why C5 stopped. “C4 was still occupied” is enough. Showing the number or positions of the hidden units would reveal too much.
 
 **Record the result.** For each version, record the positions after each step and what the players could explain. Also measure planning time and how often the same blockage recurs. We haven’t tested these choices with players yet.
+
+## Scouting a route
+
+Put two units of the same type at C4 and B4. On the [battle screen](screen.md), check that the player can tell which one follows a script and which one takes orders. Neither has a scouting skill.
+
+1. **Turn 6.** The automated unit spends one action token to follow C4 → D4 → D3 as scripted. The unit at B4 waits. The opponent holds position. The automated unit acts during the shared turn and gets no separate turn.
+2. **What the player learns.** In this test, movement reveals only the cells the unit crosses. A trap goes off on D4. The scout reaches D3 with 3 of 5 health and 2 action tokens left. The player sees where the trap went off. The script’s vision reveals no extra cells.
+3. **Turn 7.** Before showing the result of turn 6, ask how the player plans to reach D5 from B4. Once they see the trap, do they switch from C4 → D4 → D5 to B5 → C5 → D5? Check that the screen shows when the trap went off. The cell is hidden again, so the player cannot tell if the trap is still armed.
+
+Repeat with the automated unit waiting. Compare orders, action tokens spent and damage to the whole squad, including the scout.
+
+## Scouting an opponent
+
+**When would a player spend tokens on information instead of another unit or skill?** This is the main open question for [scouting](skills.md). We haven’t run the test yet.
+
+Take two Human squads that look identical. One has [Sanctuary](religions.md#humans), the other doesn’t. An area strike works against the first. A targeted skill might be better against the second. The opponent doesn’t know which squad they face.
+
+1. **Is the information useful?** Give the player both types of attack. Ask them to choose an order before showing the opponent’s faith. Reveal it and see whether they can improve their plan. Repeat with just one type of attack available.
+2. **When is it useful?** With the same starting budget, compare buying information before building the squad, using analysis in battle and buying Reserve. Include the option to buy none of them. Record what the player would have bought instead.
+3. **What did the player pay for?** Compare how often players buy scouting, use it and change a decision. If everyone spends Reserve on protection, its popularity tells us nothing about demand for analysis.
+
+If free information changes nothing, reconsider what it reveals or when it arrives. If it helps but players won’t buy it, try a different price or include it with a map scan. If everyone buys it, check whether playing without it remains viable.
+
+If a player already knows they face Orcs, they know their faith. Test demand for information about skills instead. When the race is hidden, the list of available purchases must not give it away.
+
+## Hidden skills
+
+Use the [proposed skill rules](skills.md) for these checks. Each row describes a prediction.
+
+| Situation | What to check |
+| --- | --- |
+| Inspection on a phone | Tap a manual unit to see actions beside it. Tap an ability to inspect it, even if it’s unavailable. Closing the panel preserves the order icon, route or target and all tokens. |
+| Two identical units with different skills | Before analysis, compare panels, icon counts, targeting hints, costs and replays. As long as visible events match, none should give away the loadout. |
+| Only faith is confirmed | Possible skills are still listed. None is marked as confirmed. |
+| Analysis and replacement on the same turn | For this test, analysis reveals the equipped Reserve skill. Only ordinary visible consequences hint at the chosen effect. Information arrives after the turn and never changes earlier replay frames. |
+| Repeatable skill invokes a single-use skill | The spent charge stays unavailable on the next attempt. Only the owner sees why. |
+| Both last units die together | Each on-death effect triggers once. Swapping sides preserves final positions, casualties and the outcome. |
 
 ## Orc groups and hordes
 

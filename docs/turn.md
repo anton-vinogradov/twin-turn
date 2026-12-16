@@ -6,6 +6,24 @@
 
 **Agreed rule.** Both players choose their actions within the same time limit. The game resolves both sides’ orders together. Neither side goes first.
 
+Units of the same type can act under manual or automated control. An automated unit follows its script during the shared turn and spends action tokens. It has no separate turn and accepts no manual order for that turn.
+
+## Orders and the timer
+
+The [battle screen](screen.md) shows the status of each friendly unit. Players can change or cancel manual orders until their plan locks.
+
+| Status | What happens when time runs out |
+| --- | --- |
+| **No order** | The manual unit skips the turn. This also applies if the player canceled its order and never assigned a replacement. |
+| **Assigned** | The unit attempts the last action the player assigned. The usual rules for movement, collisions and effects apply. |
+| **Auto** | The script chooses the order. The unit never waits for the player. |
+
+Starting an edit leaves the current order in place. Suppose a unit on C4 has an order to move to C3. The player starts drawing a path to D4. If time runs out before they assign the new path, the unit still tries to move to C3. If they explicitly cancel the C3 order first, the unit has **No order** until they assign another one.
+
+**Open questions.** Should players [bid on planning time](options.md#when-to-submit-bids) as well as the starting budget? How should [skipping a turn and choosing to wait](options.md#skipping-a-turn) differ?
+
+**Ready button proposal.** In one version, selecting Ready locks that player’s plan immediately. In another, the player can undo that choice and keep editing until the opponent is also ready or time runs out.
+
 **Still under review.** We have yet to decide how to resolve individual conflicts and in what order to run the calculations. The examples below illustrate one proposal.
 
 ## Multi-unit collisions
@@ -24,11 +42,11 @@ Imagine five units. Three try to enter the central cell from different direction
 
 Here is one sequence to try.
 
-1. **Planning.** Both players see the same timer and their own view of the board. They can revise their orders. A path shows where a unit intends to go. Its final position is still uncertain. The game does not use hidden information to validate a player’s plan.
-2. **Lock-in.** When both players select Ready or time expires, the game uses the latest plan it has acknowledged for each player. A manual unit without an order waits. An automated unit’s script chooses one order from what the unit could see at the start of the turn. Opposing orders remain hidden until planning ends for everyone. Once a player selects Ready, they cannot revise their plan.
-3. **Movement.** Each move order specifies a path. At each step, all moving units simultaneously attempt to advance one cell. A manually controlled unit can take several steps along a single path in one turn. After its last step, it stays in place.
+1. **Planning.** Both players see the same timer and their own view of the board. They can revise orders for manual units. A path shows where a unit intends to go. Its final position is still uncertain. The game does not use hidden information to validate a player’s plan.
+2. **Lock-in.** When both players select Ready or time expires, the game takes the assigned orders from both plans. Manual units without orders skip the turn. Each script chooses one order from what its unit could see at the start of the turn. Opposing orders remain hidden throughout planning.
+3. **Movement.** Each move order specifies a path. At each step, all moving units simultaneously attempt to advance one cell. In either mode, one move can span several steps and still count as one action. After its last step, the unit stays in place.
 4. **Hits.** For each effect, the game checks actual unit positions at the relevant moment to determine who is hit. Both sides get to carry out all valid actions for the turn, even if their units take lethal damage.
-5. **Outcome.** The game adds up damage from all hits and applies it simultaneously. Only then does it reduce the attack power of damaged Orc groups, remove defeated units and check the [victory conditions](game-design.md). For the first test, capturing both HQs in the same turn results in a draw.
+5. **Outcome.** The game adds up damage from all hits and applies it simultaneously. It then reduces the attack power of damaged Orc groups and removes defeated units. In tests with [on-death skills](skills.md), resolve those effects together before checking the [victory conditions](game-design.md). For the first test, capturing both HQs in the same turn results in a draw.
 
 These calculations give neither side priority. On screen, both sides move together. Swap the two sides, rotate the board and orders by 180°, then rotate the result back. The outcome should be the same.
 
@@ -65,7 +83,7 @@ For these tests, the effect can hit any unit on C3. This isolates timing from fr
 
 ## What the player sees
 
-- **Before resolution**, the player sees the timer, their own paths with numbered steps, the selected areas and each skill’s timing label. The game can highlight conflicts between known friendly orders. Hidden obstacles and opposing plans do not affect these hints.
+- **Before resolution**, the [battle screen](screen.md) marks automated units with a distinct frame and an Auto label. The player sees the timer, the paths they chose with numbered steps, the selected areas and each skill’s timing label. The game can highlight conflicts between known friendly orders. Hidden obstacles, opposing plans and the script’s private view do not affect these hints.
 - **During resolution**, all visible units move together. Markers appear only for hits the player is allowed to see. When one of the player’s units stops, the rest of its path fades.
 - **After the turn**, the player can see damage to visible targets, replay the turn step by step and select a unit for a short explanation. Examples include “Step 2. Two units tried to enter C3” and “You ended the turn on C4.” If the explanation would reveal hidden information, “Path interrupted” is enough. The replay uses the visibility each player had at the time of each event.
 
@@ -77,14 +95,15 @@ For these tests, the effect can hit any unit on C3. This isolates timing from fr
 | An Orc group attacks and takes damage | The attack uses the group’s strength before it took damage. The reduction takes effect next turn. |
 | A moving unit takes a lethal hit on its starting cell | It completes its movement. The replay shows the hit at the start and the death at the end. |
 | A script detects an opponent in the fog | The script receives its unit’s own view without opposing orders. The player uncovers only the area along the actual path under the usual movement rules. |
-| Time runs out with orders missing for some units | The game keeps the orders it acknowledged. Manual units without orders wait. Scripts choose orders from each unit’s view at the start of the turn. Selecting Ready earlier gives no advantage. |
+| An automated unit scouts along C5 → C4 → C3 but stops on C4 | The player uncovers as much terrain as a manual unit of the same type would reveal by moving from C5 to C4. The planned step to C3 reveals nothing extra. |
+| A player cancels one order, then runs out of time while editing another | The first unit skips the turn. The second attempts its previous action. Scripts run as usual. Selecting Ready earlier gives no priority. |
 
 ## Questions for future tests
 
 - **Orcs.** Do we count the Orcs in a horde before or after movement? When do offspring appear relative to movement and damage? Can they save the HQ if the last adult Orc dies? What if a new Orc would appear in the same cell another unit tries to enter?
 - **Orc groups.** If damage weakens a group, does it also affect the surrounding horde? Who counts if offspring appear nearby on the same step?
 - **Phantoms.** If a Phantom has a limited lifespan, can it still strike on its last turn? When does a Phantom lock onto its target? How do movement, loss of sight and defense affect a guaranteed hit? What does the player learn about a hidden attacker?
-- For the first test, a script chooses one order based on the board at the start of the turn. If an automated unit can take multiple actions, decide which steps refresh its view, when it spends tokens and how much a failed order costs.
+- **Automated units.** Can a script spend tokens on several actions in one shared turn? The first test allows one order. If we try repeated actions, when does the unit refresh its view? When does it spend tokens and how much does a failed order cost?
 - Diagonal movement, different speeds, forced movement and repeated collisions need separate examples.
 - If a skill can interrupt an action, specify which unfinished actions it cancels and how to handle two actions that interrupt each other.
 - Test how traps, defense, healing and the simultaneous destruction of fortifications interact. Decide separately how players select targets in the fog.

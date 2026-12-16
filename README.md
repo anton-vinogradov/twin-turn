@@ -20,10 +20,22 @@ Give orders yourself or write scripts for some of your units before the match. I
 - **Orcs** multiply during battle. Once they gather into a horde, they grow stronger and their wildest ideas start to work.
 - **Phantoms** use advanced technology to hide and strike with certainty. Their rivals must find the weakness behind that advantage.
 
+## Inside Twin Turn
+
+Start with the [core design](docs/game-design.md) for a walk through a match, or see [which rules we still need](docs/questions.md) to play one from start to finish.
+
+| Explore | Go straight to |
+| --- | --- |
+| Before the battle | [Proposed race vote](docs/options.md#revealing-races) · [Budget](docs/options.md#example-token-bids) · [Squad presets and deployment](docs/options.md#deployment-and-presets) |
+| Your squad | [Races](docs/races.md) · [Religions](docs/religions.md) · [Skills and scouting](docs/skills.md) · [Scripts and fog of war](docs/game-design.md#unit-control-and-fog-of-war) |
+| On the board | [Planning screen](docs/screen.md) · [Simultaneous turns](docs/turn.md) · [Movement conflicts](docs/conflicts.md) · [Victory](docs/game-design.md#victory) |
+| Rules under review | [Options](docs/options.md) · [Playtests](docs/playtests.md) · [Balance](docs/balance.md) · [Decisions](docs/decisions.md) |
+| Building the game | [Component interfaces](docs/architecture.md) · [Bilingual glossary](docs/glossary.md) · [Full design guide](docs/README.md) |
+
 ## Follow development
 
 Twin Turn is in design. The cover is concept art. There’s no playable build yet. We plan to test battles in a browser, then launch on iPhone in English and Russian. Android is next.
 
-[Explore the game design](docs/README.md) · [Suggest an idea](https://github.com/anton-vinogradov/twin-turn/issues/new/choose) · [Contribute](CONTRIBUTING.md)
+[Suggest an idea](https://github.com/anton-vinogradov/twin-turn/issues/new/choose) · [Contribute](CONTRIBUTING.md)
 
 You can study Twin Turn and contribute under the [project license](LICENSE.md) ([English translation](LICENSE.en.md)). Publishing your own build or reusing the project’s materials elsewhere requires separate permission.

@@ -2,7 +2,7 @@
 
 **English** · [Русский](ru/game-design.md) · [Design guide](README.md)
 
-Version 0.13 · Project foundations
+Version 0.14 · Project foundations
 
 Revisit a core premise only when we can explain what we got wrong and record the reason in the [decision log](decisions.md). Keep candidate rules in [design options](options.md) and tunable values in [balance](balance.md).
 
@@ -14,7 +14,9 @@ The first target is iPhone in portrait orientation. We plan to test the mechanic
 
 ## Match setup
 
-Each player proposes a preferred value for a match parameter. The first parameter is the starting budget in tokens. For each parameter, the game flips a separate coin and randomly picks a value between the winner’s bid and the midpoint of the two bids. Matching bids give the agreed value. Both players get the same result and each spends their own budget.
+We’re considering a [vote on whether to reveal both races](options.md#revealing-races) before players bid on the budget.
+
+The starting budget in tokens is the first **numerical** setting. Each player bids their preferred value. For each numerical setting, the game flips a separate coin and randomly picks a value between the winner’s bid and the midpoint of the two bids. Matching bids give the agreed value. Both players get the same result and each spends their own budget.
 
 ## Races
 
@@ -22,7 +24,7 @@ The initial roster has three races with substantially different tactics. Each pl
 
 ## Religions
 
-Orcs share [one faith across the horde](races.md#faith-of-the-horde). For Humans and Phantoms, we’re considering religions that could give squads bonuses. The conditions and effects are [open for discussion](options.md#religions).
+Humans can choose among many religions. Phantoms start with exactly two paths, worshipping their god or joining the Renegades. Orcs share [one faith across the horde](races.md#faith-of-the-horde). Some Human religions turn restrictions into tactical advantages. The individual [beliefs and bonuses](religions.md) are proposals.
 
 ## Squad building
 
@@ -30,7 +32,13 @@ Once the budget is set, each player buys basic units and skills from their own b
 
 ## Skills
 
-Some skills are common to all races. Others belong to one race. Actions can affect an area. Full reconnaissance and an area strike are [examples under discussion](options.md). The skill roster is still open.
+Skills may be common to all races or specific to one. Units of the same type can carry different skills. Some skills are repeatable, others work once, and some trigger when the unit dies. A skill can activate another skill in its place. [Skill combinations](skills.md) and [area effects](turn.md#area-effects) illustrate the choices.
+
+## Information about the opponent
+
+Players can inspect all possible abilities while deciding what to do. The opponent’s actual skills, religion and other private choices stay hidden. Players may infer them from visible events.
+
+Players spend starting tokens on information directly or buy skills to obtain it. A purchase reveals only the information it covers. [Which information will players pay for?](playtests.md#scouting-an-opponent) That question remains open.
 
 ## Board and deployment
 
@@ -38,21 +46,33 @@ The board consists of square cells. Each player sees their side at the bottom an
 
 ## Unit control and fog of war
 
-Fog of war covers the player's map at the start of battle. Movement and skills reveal areas of the map. Each unit has its own rules for movement, attack and defense.
+Fog of war covers the player’s map at the start of battle. Movement and skills reveal parts of the board.
 
-| Property | Manual unit | Automated unit |
+Units of the same type can operate in either control mode. They keep the same rules for movement, attack and defense. The silhouette identifies the type. A distinct frame shape lets players recognize automated units even without color.
+
+| Property | Manual control | Automated control |
 | --- | --- | --- |
-| Decision | The player gives an order | Can follow a script written before the match |
-| Available information | Everything the player can see | Only the unit's own vision, unaffected by fog of war |
-| Actions | Acts once per shared turn | Spends action tokens, which may last several turns |
+| Who chooses the order? | The player | A script prepared before the match |
+| Available information | Everything the player can see | Only the unit’s own vision, unaffected by fog of war |
+| Actions | One action per shared turn | Each action costs action tokens |
+
+An automated unit acts during the shared turn. It has no turn of its own and accepts no manual order for that turn. Whether it can spend tokens on more than one action in the same turn is [still open](options.md).
 
 ### Vision and actions
 
-Fewer script steps give an automated unit wider vision, up to a maximum. Action tokens compensate for its limited perspective. The script does not share what it sees with the player. Movement reveals terrain to the player only along the actual path, under the same rules as for manual units.
+Fewer script steps give an automated unit wider vision, up to a maximum. Action tokens compensate for its limited perspective. The script keeps its view private. In either mode, movement reveals terrain to the player only along the path the unit actually takes.
+
+[Scouting a route](playtests.md#scouting-a-route) should help the player decide what to do next. For example, a script can send a unit down a side passage. On the next turn, the player can use the terrain it uncovered to decide whether to send the rest of the squad that way.
 
 ## Simultaneous turns
 
-Both players have the same limited time to plan. All actions on one side resolve together with all actions on the other. The outcome must be independent of submission order, player side and processing order. Players should understand why an action succeeded or failed within the limits of their information.
+Both players have the same time limit for planning. We’re considering [planning time as a second numerical setting](options.md#when-to-submit-bids).
+
+Tap a friendly manual unit on the [battle screen](screen.md) to choose from the actions that appear beside it. Once assigned, the action’s icon stays on the unit. The board shows its route or target. Players can read the plan without opening a description. Units awaiting orders and automated units each have their own marker.
+
+Players can change or cancel manual orders until their plan locks. When time runs out, each manual unit attempts its last assigned action or skips the turn if it has no order. An unfinished edit leaves the previous order in place. Canceling the order clears it. Automated units follow their scripts without waiting for input.
+
+All actions on one side resolve together with all actions on the other. The outcome must be independent of submission order, player side and processing order. Players should understand why an action succeeded or failed within the limits of their information.
 
 [Turn resolution](turn.md) shows how movement, hits and losses might interact. Check the [status of each conflict](conflicts.md) and compare outcomes on the [same board](playtests.md).
 

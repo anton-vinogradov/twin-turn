@@ -36,7 +36,7 @@ All Orcs share one faith. An Orc player has no religion to select. The horde exp
 >
 > “OOOONE!”
 
-The [religion examples](options.md#religions) explore how that call and response might work with simultaneous orders.
+The [religion examples](religions.md#orcs) explore how that call and response might work with simultaneous orders.
 
 ## How the races look
 

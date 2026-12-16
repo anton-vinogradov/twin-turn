@@ -12,17 +12,7 @@ The current preference is an original world set in the future. The art style, st
 
 ## Religions
 
-A religion could reward a particular play style. Here are three ideas to try separately. The names and effects are provisional.
-
-- **Humans · Vow of mutual aid.** Two units cover each other on the same turn. Both gain extra protection. Is it worth taking both away from the attack?
-- **Phantoms · Vow of silence.** A Phantom spends a turn in cover, undetected and without attacking. It gains brief protection during its next attack. If its lifespan is limited, is this worth a full turn of preparation?
-- **Orcs · Call and response.** Several units in the horde independently choose the same target this turn. If they strike together, they gain the horde’s advantage. An Orc group on one cell gets one voice, however many fighters it contains.
-
-Try the Orc call and response as a way to trigger [the horde’s advantage](races.md#faith-of-the-horde). Compare it with a version where standing together is enough. Test one way of gaining the advantage at a time.
-
-Keep the positions fixed and change one unit’s order. Then restore the shared target and check what happens if one participant cannot reach it. Test separately whether the sound of the response gives away hidden units.
-
-For Humans and Phantoms, the choice of religion, its cost and how it fits into presets are open questions. We still need a separate tactical mechanic for Humans.
+[Religions](religions.md) covers Human restrictions, the two Phantom paths and the Orc call and response. [Skills and scouting](skills.md) explores ways to learn the opponent’s choices.
 
 ## Battle objective
 
@@ -38,6 +28,20 @@ For example, Anya’s last unit destroys Boris’s HQ and dies on the same turn.
 
 One open question is whether this stage should be the only source of randomness in the game.
 
+### Revealing races
+
+**Proposed first vote.** Before bidding on the budget, both players privately answer “Should we reveal our races to each other?” Neither sees the other’s answer before both votes are in.
+
+| Votes | Result for both players |
+| --- | --- |
+| No / No | Both races stay hidden. |
+| Yes / No or No / Yes | Flip one fair coin. Heads reveals both races, tails keeps both hidden. |
+| Yes / Yes | Reveal both races. This is an assumption for the test. |
+
+**If both races are revealed**, players choose their races in secret during the same step. Once both choices are locked, show them together. Only then do players bid on the budget. The game shows the races alone. It reveals no religion or skill choices, though knowing the opponent plays Orcs lets a player infer their [shared faith](races.md#faith-of-the-horde).
+
+**If both races stay hidden**, go straight to the usual budget bids. Players choose their races independently as before.
+
 ### Example token bids
 
 Anya wants a budget of 100 tokens per player. Boris wants 200. The midpoint is 150.
@@ -51,12 +55,12 @@ If both players bid the same amount, the outcome is already known. We still need
 
 ### When to submit bids
 
-The token budget is the only setting defined so far. Once there are more settings, we can compare two approaches.
+The token budget is the first numerical setting. Planning time could be the second. If we test both, compare two ways to collect the bids.
 
-- **One setting at a time.** Both players bid on the first setting, see the result and take it into account when bidding on the next.
-- **All at once.** Both players submit all their preferences before the first draw. The game then resolves each setting separately.
+- **One at a time.** Both players bid on the budget, see the result and then bid on planning time.
+- **Together.** Both players submit both numbers in private. Once both players confirm, the game resolves each setting separately.
 
-For the second approach, we could hide the bids until both players have confirmed them. Agreeing on match settings would then become the first simultaneous turn of the match.
+In either test, the proposed race vote and any reveal happen before the numerical bids.
 
 ### How players might choose their bids
 
@@ -124,7 +128,25 @@ For example, the “Mobile Squad” preset links to the “Center” layout. The
 
 If both purchases come from the same budget and the player can afford the squad alone but not the combined cost, the squad stays on the list. The game shows how many more tokens the layout would require and offers a choice of switching layouts or proceeding without one.
 
+## Skipping a turn
+
+Place a manual unit beside C3. One enemy enters C3 while another attacks the manual unit. Compare three rules for [orders and the timer](turn.md#orders-and-the-timer).
+
+| Variant | What happens |
+| --- | --- |
+| No bonus | Time runs out with no order. The unit skips the turn. |
+| Small bonus | Under the same conditions, the unit takes slightly less damage this turn. |
+| Deliberate wait | The player assigns “Watch C3” before time runs out. The unit attacks once if an enemy enters C3. A timeout alone gives no benefit. |
+
+The reaction uses the unit’s one action. It grants no extra turn. A failed order, such as a blocked move, earns no bonus. Repeat with C3 empty. Does the bonus encourage players to leave units without orders?
+
 ## Vision and automated units
+
+### Scouting a route
+
+Can a squad find a safer route without buying a scouting skill? An automated unit can go ahead at the cost of action tokens and the risk of taking damage. Its script runs during the shared turn. The player learns only what moving along the actual path would reveal under manual control. The rest of the script’s view stays private.
+
+In the [route test](playtests.md#scouting-a-route), a trap on the path might persuade the player to send the next unit around it. A route that was clear last turn may already be occupied.
 
 ### A fork in the path
 
