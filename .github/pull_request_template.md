@@ -3,6 +3,8 @@
 <!--
 Describe the goal and link to any related issue. Distinguish established rules, proposed variants, and balance changes.
 Опишите цель и добавьте ссылку на задачу, если она есть. Разделите вводные, варианты правил и изменения баланса.
+For changed game behavior, link the description and example in this repository. Include any provisional choices made during implementation.
+Если меняется поведение игры, дайте ссылки на описание и пример в репозитории. Запишите и пробные решения, принятые по ходу разработки.
 -->
 
 <!--

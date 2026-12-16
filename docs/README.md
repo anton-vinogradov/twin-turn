@@ -2,21 +2,24 @@
 
 **English** · [Русский](ru/README.md) · [About the game](../README.md)
 
-Start with [core design](game-design.md). It covers one match from the opening bids to the fall of an HQ.
+## From the whole game to one example
 
-## Understand the game
+| Level | What belongs here | Example |
+| --- | --- | --- |
+| 1. Game | Principles that hold throughout a match | [Both players act together](game-design.md#simultaneous-turns) |
+| 2. Mechanic | How one part of the game works across units | [Movement on the grid](turn.md#grid-movement) |
+| 3. Specific rule | One unit, skill or situation. Describe only what the general rule leaves open. | [Two units want the same cell](conflicts.md#move-01) |
+| 4. Example | Starting conditions, orders and an observable result | [A traffic jam on C3](playtests.md#c3) |
 
-| Question | Read |
-| --- | --- |
-| What defines a match? | [Core design](game-design.md) |
-| Which rules are missing from a complete match? | [Open design questions](questions.md) |
-| How do Orcs, Humans and Phantoms play differently? | [Races](races.md) |
-| What do we mean by a turn, an action or a step? | [Glossary in both languages](glossary.md) |
+Start with the [core design](game-design.md). Follow links down to a specific case. A simple rule can fit in a paragraph. Give it a separate page when it needs to change independently.
+
+Keep [balance values](balance.md) and [implementation details](architecture.md) separate. The [decision log](decisions.md) explains why we chose a rule. [Open questions](questions.md) show where ideas still need to fit together. See the [glossary](glossary.md) for terms in both languages.
 
 ## Try a rule
 
 | Question | Read |
 | --- | --- |
+| How do Orcs, Humans and Phantoms play differently? | [Races](races.md) |
 | How might two plans play out together? | [Simultaneous turns](turn.md) |
 | Which conflicts have an agreed outcome? | [Permanent and temporary rules](conflicts.md) |
 | How do we compare two outcomes on the same board? | [Playtests](playtests.md) |
