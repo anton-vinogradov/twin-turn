@@ -26,6 +26,18 @@ Phantom technology is far ahead of anything the other races have. It lets them s
 
 We still need to choose the vulnerabilities, the conditions for a guaranteed hit and what can prevent it. The player has to judge when waiting for a better opportunity becomes too costly.
 
+## Faith of the horde
+
+All Orcs share one faith. An Orc player has no religion to select. The horde expresses its faith through a shared cry.
+
+**One possible story.** Orcs believe the whole horde is one enormous Orc. He just couldn’t fit into one skin. Before battle, one Orc calls out.
+
+> “How many are we?”
+>
+> “OOOONE!”
+
+The [religion examples](options.md#religions) explore how that call and response might work with simultaneous orders.
+
 ## How the races look
 
 The [cover](art/twin-turn.png) is an early concept. When we design the units for each race, we’ll update the characters on the cover. For Humans, try asking players what each piece of equipment does just by looking at it.

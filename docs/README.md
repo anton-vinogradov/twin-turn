@@ -19,6 +19,7 @@ Start with [core design](game-design.md). It covers one match from the opening b
 | How might two plans play out together? | [Simultaneous turns](turn.md) |
 | Which conflicts have an agreed outcome? | [Permanent and temporary rules](conflicts.md) |
 | How do we compare two outcomes on the same board? | [Playtests](playtests.md) |
+| What could a religion give a squad? | [Religions and bonuses](options.md#religions) |
 | What else are we considering? | [Design options](options.md) |
 | What can we tune without changing the rules? | [Balance](balance.md) |
 

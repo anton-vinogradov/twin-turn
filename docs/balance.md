@@ -20,6 +20,7 @@ Use this page to tune values while keeping the rules of a playtest fixed. Record
 | Script vision | Maximum vision and how much it shrinks as script steps increase | When the unit first detects an opponent on the same route with different scripts |
 | Orc horde | Strength gained per neighbor if testing that variant | How the same squad fares at different distances between units |
 | Orc offspring | Offspring health and, if the rules delay spawning, the length of that delay | Squad size over time and how often offspring get to act |
+| Religions | Size and duration of the bonus for the chosen [variant](options.md#religions) | How often players change an order to earn the bonus and what they gain |
 | Orc group | Starting group size and attack power lost as the group takes damage | Damage dealt at different health levels with the same units nearby |
 | Phantom vulnerabilities | Health and, in the limited lifespan variant, number of turns | How many Phantoms live to strike and what removes the others from play |
 | Phantom strikes | Detection range and, if a guaranteed hit takes time to prepare, the preparation time | How often the opponent gets a chance to respond |

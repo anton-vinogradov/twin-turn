@@ -10,6 +10,20 @@ This page collects proposals and examples for discussion. The [game design](game
 
 The current preference is an original world set in the future. The art style, story and final names are still open.
 
+## Religions
+
+A religion could reward a particular play style. Here are three ideas to try separately. The names and effects are provisional.
+
+- **Humans · Vow of mutual aid.** Two units cover each other on the same turn. Both gain extra protection. Is it worth taking both away from the attack?
+- **Phantoms · Vow of silence.** A Phantom spends a turn in cover, undetected and without attacking. It gains brief protection during its next attack. If its lifespan is limited, is this worth a full turn of preparation?
+- **Orcs · Call and response.** Several units in the horde independently choose the same target this turn. If they strike together, they gain the horde’s advantage. An Orc group on one cell gets one voice, however many fighters it contains.
+
+Try the Orc call and response as a way to trigger [the horde’s advantage](races.md#faith-of-the-horde). Compare it with a version where standing together is enough. Test one way of gaining the advantage at a time.
+
+Keep the positions fixed and change one unit’s order. Then restore the shared target and check what happens if one participant cannot reach it. Test separately whether the sound of the response gives away hidden units.
+
+For Humans and Phantoms, the choice of religion, its cost and how it fits into presets are open questions. We still need a separate tactical mechanic for Humans.
+
 ## Battle objective
 
 The working name for the objective is the HQ. We could mark it with a flag and give it hit points.

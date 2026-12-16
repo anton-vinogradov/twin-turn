@@ -20,6 +20,10 @@ Each player proposes a preferred value for a match parameter. The first paramete
 
 The initial roster has three races with substantially different tactics. Each player chooses independently. The roster can grow while existing races and presets remain available. [Race identities](races.md) are separate from specific abilities and numbers.
 
+## Religions
+
+Orcs share [one faith across the horde](races.md#faith-of-the-horde). For Humans and Phantoms, we’re considering religions that could give squads bonuses. The conditions and effects are [open for discussion](options.md#religions).
+
 ## Squad building
 
 Once the budget is set, each player buys basic units and skills from their own budget. Each purchase has a price. Players can start from scratch or load a saved preset. Only presets at or below the budget appear. Players can spend the remaining tokens on additional purchases.
