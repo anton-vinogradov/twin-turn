@@ -2,7 +2,7 @@
 
 **English** · [Русский](ru/game-design.md) · [Design guide](README.md)
 
-Version 0.16 · Project foundations
+Version 0.17 · Project foundations
 
 Revisit a core premise only when we can explain what we got wrong and record the reason in the [decision log](decisions.md). Keep candidate rules in [design options](options.md) and tunable values in [balance](balance.md).
 
@@ -94,4 +94,6 @@ We also want to explore **reactions to movement**. An enemy might cross a passag
 
 Capture the opposing objective, provisionally called the HQ. Reaching it is insufficient. A player must destroy it or eliminate the entire opposing squad, which automatically captures its HQ. Simultaneous capture of both HQs is an open question.
 
-The match has a turn limit. If neither HQ falls by the end of the last turn, we’ll try [deciding the match on points](options.md#winning-on-points). Players should see the score and the turn limit throughout the battle. What earns points is still open.
+The match has a limit on the number of [shared turns](turn.md). Both players see it from the start. Staying on defense for too long should carry a risk. Each turn you wait gives your opponent time to build up forces or take a stronger position. They still need enough turns to use that advantage.
+
+We’ll [test the turn limit](options.md#the-cost-of-waiting) first. How to decide the result if both HQs still stand at the limit remains open.

@@ -20,9 +20,9 @@ Each unit has a health bar. The header shows the timer and **3/4 orders**. Tap t
 
 ### Score and turn limit
 
-For the [points proposal](options.md#winning-on-points), keep both scores, the turn number, the limit and the planning timer visible from the start. For example, **You 3–2 Opponent · Turn 7/12 · 00:28**. The numbers are illustrative.
+Keep the turn number, the limit and the planning timer visible from the start. For example, **Turn 7/12 · 00:28**. The numbers are illustrative.
 
-Update both scores together after resolution. Briefly show the reason beside the change, such as “+1 for control”. Tapping the score shows the public scoring events. The clock measures the current turn. The turn counter shows how close the match is to ending.
+If we [try points](options.md#winning-on-points), show both scores from the start. Update them together after resolution. Briefly show the reason beside the change, such as “+1 for control”. Tapping the score shows the public scoring events. Can players follow the score without learning what the fog conceals?
 
 ### Provisional choices in the mockup
 
