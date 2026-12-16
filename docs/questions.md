@@ -2,7 +2,17 @@
 
 **English** · [Русский](ru/questions.md) · [Design guide](README.md)
 
-Start with the [core design](game-design.md). The first questions concern how the ideas fit together. The examples below can wait until we try each part of a match.
+The [core design](game-design.md) describes how a match works. These questions are open. Start with the experience we want, then use the examples below to test it.
+
+## What should decide a match?
+
+**How much can a player turn things around after a poor choice of squad?** Preparation matters in Twin Turn. We still need to decide how much room players have to outthink each other once the battle begins.
+
+- **A first match on a phone.** What should a newcomer be able to do well without saved presets or scripts? How much uninterrupted time do we expect a player to have, including setup?
+- **Reading the opponent.** What clues does everyone get for free? What can paid scouting confirm while there’s still time to act on it?
+- **Initiative.** Both sides know how to win. What makes it worth taking the first risk if both players would prefer to wait?
+- **Player control.** What should a player still decide during battle if they delegate most of their squad to scripts?
+- **Races.** What decision should feel different for each race? Orcs already have a reason to gather into a horde. What shapes Human tactics as strongly?
 
 ## How the ideas fit together
 
@@ -11,6 +21,8 @@ Start with the [core design](game-design.md). The first questions concern how th
 | [Budget](game-design.md#squad-building) and [scouting](skills.md) | Does learning a fact change a decision while the player can still afford to act on it? |
 | [Races and religions](religions.md) and hidden choices | Once players know the opposing race, what is still worth scouting? Orcs share one faith, but their skills can vary. |
 | [Scripts](game-design.md#unit-control-and-fog-of-war) and fog | Can a Scout help its owner choose a route without sharing its private vision? |
+| [Planning screen](screen.md) and autonomy | Can players tell what they ordered and what a script will decide later, without seeing what only the script knows? |
+| [Squad size](game-design.md#squad-building) and [time to plan](turn.md#orders-and-the-timer) | Can players still command a large squad in time? Does the timer make automation a necessity? |
 | [Movement and attacks](game-design.md#attack-timing) | A Phantom leaves C3 and another enemy takes its place. An ordinary strike on C3 hits the newcomer. A strike marked “At start” hits the Phantom. Can players tell from the order icon whether they aimed at the cell or at a specific unit? |
 | [Reactions](options.md#skipping-a-turn) and simultaneous turns | Can a unit react to a passing enemy within the shared turn while respecting its action limit and the rule for missing orders? |
 | [Results](turn.md#what-the-player-sees) and hidden information | Can both players explain the outcome from their own view without learning the other side’s secrets? |
