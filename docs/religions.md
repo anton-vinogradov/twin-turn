@@ -19,7 +19,7 @@ Some religions could ask players to accept a restriction and find a way to turn 
 | Vow of Silence | A unit on guard gives up its attack. | It reacts the first time someone enters the guarded area that turn. You can cover a passage without guessing the final cell. |
 | Mutual Aid | Two units spend their actions covering each other. | Both gain extra protection and may survive an expected area strike. |
 
-Find two cases for each option. In one, the restriction should hurt. In the other, a player should choose it willingly. If an ordinary order can do the same thing for free, rethink the effect. Humans will have a separate tactical mechanic.
+Find two cases for each option. In one, the restriction should hurt. In the other, a player should choose it willingly. If an ordinary order can do the same thing for free, rethink the effect. Check that the player can still [predict how their Human squad will act](races.md#humans--predictable-behavior) after choosing a faith.
 
 ## Phantoms
 

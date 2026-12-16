@@ -12,7 +12,7 @@ The [core design](game-design.md) describes how a match works. These questions a
 - **Reading the opponent.** What clues does everyone get for free? What can paid scouting confirm while there’s still time to act on it?
 - **Initiative.** Both sides know how to win. What makes it worth taking the first risk if both players would prefer to wait?
 - **Player control.** What should a player still decide during battle if they delegate most of their squad to scripts?
-- **Races.** What decision should feel different for each race? Orcs already have a reason to gather into a horde. What shapes Human tactics as strongly?
+- **Races.** When does the [predictability of Humans](races.md#humans--predictable-behavior) give them an advantage over an Orc horde or a stealthy Phantom? Can players anticipate the [exceptions](skills.md#exceptions-to-a-rule) available to each side?
 
 ## How the ideas fit together
 

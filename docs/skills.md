@@ -18,6 +18,12 @@ An opponent’s panel shows the **possible** skills for that unit type. Scouting
 
 Open the same panel before a purchase or before loading a preset. A reference guide lists all options outside a match. Inspection works with taps alone, without a long press or hover.
 
+## Exceptions to a rule
+
+A race trait or a selected skill can change a general rule under a stated condition. The description tells players when the exception applies and what it changes. Knowing that a skill exists leaves room for scouting to reveal whether an opponent brought it.
+
+**Idea to test.** A skill can remove an enemy unit in one action if its health exceeds a threshold. Below or at that threshold, the skill has no effect. Is it worth concentrating so much health in one unit? Would knowing that the opponent has this skill change the decision?
+
 ## Building different versions of one unit
 
 A unit can carry repeatable, single-use and on-death skills. Several independent choices shape its loadout.

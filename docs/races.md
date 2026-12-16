@@ -8,9 +8,9 @@
 
 Each player chooses a race for their own squad independently. The initial roster includes Orcs, Humans, and Phantoms, with room for more races later. Each race has its own skills alongside those available to everyone.
 
-### Humans · Familiar technology
+### Humans · Predictable behavior
 
-Human equipment works in ways players recognize. We’ll design a distinct tactical mechanic for Humans separately.
+Humans use familiar technology and follow straightforward rules. Predictability makes it easier to coordinate the squad. A player can work out how much health a unit would have left after a known amount of damage and trace the cells it would cross if the path were clear. Hidden obstacles and conflicting orders can still disrupt the plan.
 
 ### Orcs · Gather the horde
 
