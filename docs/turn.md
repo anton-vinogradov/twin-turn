@@ -81,7 +81,7 @@ For these tests, the effect can hit any unit on C3. This isolates timing from fr
 
 ## Questions for future tests
 
-- **Orcs.** Do we count the Orcs in a group before or after movement? When do offspring appear relative to movement and damage? Can they save the HQ if the last adult Orc dies? What if a new Orc would appear in the same cell another unit tries to enter?
+- **Orcs.** Do we count the Orcs in a horde before or after movement? When do offspring appear relative to movement and damage? Can they save the HQ if the last adult Orc dies? What if a new Orc would appear in the same cell another unit tries to enter?
 - **Humans.** Does regrouping change fireteam strength before attack damage is calculated or only on the next turn? What happens if the fireteams also take losses?
 - **Phantoms.** If a Phantom has a limited lifespan, can it still strike on its last turn? When does a Phantom lock onto its target? How do movement, loss of sight and defense affect a guaranteed hit? What does the player learn about a hidden attacker?
 - For the first test, a script chooses one order based on the board at the start of the turn. If an automated unit can take multiple actions, decide which steps refresh its view, when it spends tokens and how much a failed order costs.

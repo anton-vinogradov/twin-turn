@@ -17,7 +17,7 @@ Give orders yourself or write scripts for some of your units before the match. I
 ## Choose a side
 
 - **Humans** use familiar technology and fight in fireteams. Every casualty costs the team firepower.
-- **Orcs** multiply during battle. They grow stronger together and pull off increasingly outrageous feats.
+- **Orcs** multiply during battle. Once they gather into a horde, they grow stronger and their wildest ideas start to work.
 - **Phantoms** use advanced technology to hide and strike with certainty. Their rivals must find the weakness behind that advantage.
 
 ## Follow development

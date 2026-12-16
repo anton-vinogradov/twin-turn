@@ -11,6 +11,7 @@
 | Squad | Отряд | All units on one player’s side. |
 | Unit | Юнит | A single entity that acts on the board. It can represent one fighter or a group. |
 | Fireteam | Отделение | A group of Human fighters that acts as one unit. Losing fighters reduces its attack power. |
+| Horde | Орда | Several Orc units that grow stronger together. |
 | Skill | Навык | An ability bought for the battle. It can be common to all races or specific to one. |
 | Preset | Пресет | A saved selection, such as a squad of units and skills or a fortification layout. |
 | HQ | Штаб | The working name for the objective. Destroying it or eliminating its entire squad captures it. |
