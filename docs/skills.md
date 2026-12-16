@@ -22,7 +22,9 @@ Open the same panel before a purchase or before loading a preset. A reference gu
 
 A race trait or a selected skill can change a general rule under a stated condition. The description tells players when the exception applies and what it changes. Knowing that a skill exists leaves room for scouting to reveal whether an opponent brought it.
 
-**Idea to test.** A skill can remove an enemy unit in one action if its health exceeds a threshold. Below or at that threshold, the skill has no effect. Is it worth concentrating so much health in one unit? Would knowing that the opponent has this skill change the decision?
+A unit that is weak on most turns may still be expensive. When several conditions line up, it could defeat almost the entire opposing squad. The player has to create that opportunity and recognize when to act. A useful test is whether the opponent can spot the danger and disrupt the plan.
+
+**Smaller example to test.** A skill can remove an enemy unit in one action if its health exceeds a threshold. At or below that threshold, the skill has no effect. Would scouting that skill change how the opponent builds a squad?
 
 ## Building different versions of one unit
 

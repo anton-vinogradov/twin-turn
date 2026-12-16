@@ -40,6 +40,8 @@ Units, skills and information about the opponent draw on the same starting budge
 
 Skills may be common to all races or specific to one. Units of the same type can carry different skills. Some skills are repeatable, others work once, and some trigger when the unit dies. A skill can activate another skill in its place. [Skill combinations](skills.md) and [area effects](turn.md#area-effects) illustrate the choices.
 
+A race or skill can grant an [exception to a general rule](skills.md#exceptions-to-a-rule). Under the right conditions, even a weak unit can decide the battle.
+
 ## Information about the opponent
 
 Players can inspect every possible ability. The opponent’s actual skills, religion and other private choices are hidden by default. Players can draw conclusions from visible events. Learning the opponent’s race alone leaves their skill choices hidden.
