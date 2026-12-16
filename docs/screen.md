@@ -18,6 +18,14 @@ Here’s one layout to try on turn seven. The board has 9 × 14 cells. In this e
 
 Each unit has a health bar. The header shows the timer and **3/4 orders**. Tap the count to select a manual unit that still needs an order. The automated Scout is outside that count. The opponent’s orders stay hidden.
 
+### Provisional choices in the mockup
+
+We used one unit type with 5 health to see whether players can distinguish orders and control modes by their markers. The following choices apply only to this screen test.
+
+- A Scout can move up to 3 steps around occupied cells and obstacles. Its attack targets a cell up to 4 steps away. Count horizontal and vertical steps for both.
+- Defense reduces damage for the current turn. Each manual Scout can analyze a visible enemy once per match to learn its skills after the turn. The automated Scout in this example grants the nearest ally a shield on death.
+- Tapping the timer simulates the deadline. Ready locks the plan immediately. Returning to the example lets us try another plan. The mockup stops before combat resolution.
+
 ## Change an order
 
 1. Tap a manual Scout. For this example, movement, attack, defense and analysis appear in an arc beside the Scout. The current action is highlighted. A separate control clears the order. The menu opens toward free space near the edge of the board.
