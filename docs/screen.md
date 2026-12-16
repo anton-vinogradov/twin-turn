@@ -18,6 +18,12 @@ Here’s one layout to try on turn seven. The board has 9 × 14 cells. In this e
 
 Each unit has a health bar. The header shows the timer and **3/4 orders**. Tap the count to select a manual unit that still needs an order. The automated Scout is outside that count. The opponent’s orders stay hidden.
 
+### Score and turn limit
+
+For the [points proposal](options.md#winning-on-points), keep both scores, the turn number, the limit and the planning timer visible from the start. For example, **You 3–2 Opponent · Turn 7/12 · 00:28**. The numbers are illustrative.
+
+Update both scores together after resolution. Briefly show the reason beside the change, such as “+1 for control”. Tapping the score shows the public scoring events. The clock measures the current turn. The turn counter shows how close the match is to ending.
+
 ### Provisional choices in the mockup
 
 We used one unit type with 5 health to see whether players can distinguish orders and control modes by their markers. The following choices apply only to this screen test.

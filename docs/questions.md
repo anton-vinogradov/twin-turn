@@ -10,7 +10,7 @@ The [core design](game-design.md#game-format) gives both preparation and play on
 
 - **A first match on a phone.** Can a newcomer finish a match within the target time using manual orders alone? Which choices can they learn as they play?
 - **Reading the opponent.** What clues does everyone get for free? What can paid scouting confirm while there’s still time to act on it?
-- **Initiative.** Both sides know how to win. What makes it worth taking the first risk if both players would prefer to wait?
+- **Initiative.** Does [playing for points](options.md#winning-on-points) reward taking the first risk? Can the score stay useful without giving away events hidden in the fog?
 - **Player control.** What should a player still decide during battle if they delegate most of their squad to scripts?
 - **Races.** When does the [predictability of Humans](races.md#humans--predictable-behavior) give them an advantage over an Orc horde or a stealthy Phantom? Can players anticipate the [exceptions](skills.md#exceptions-to-a-rule) available to each side?
 

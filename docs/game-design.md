@@ -93,3 +93,5 @@ We also want to explore **reactions to movement**. An enemy might cross a passag
 ## Victory
 
 Capture the opposing objective, provisionally called the HQ. Reaching it is insufficient. A player must destroy it or eliminate the entire opposing squad, which automatically captures its HQ. Simultaneous capture of both HQs is an open question.
+
+The match has a turn limit. If neither HQ falls by the end of the last turn, we’ll try [deciding the match on points](options.md#winning-on-points). Players should see the score and the turn limit throughout the battle. What earns points is still open.

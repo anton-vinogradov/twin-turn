@@ -20,9 +20,18 @@ The working name for the objective is the HQ. We could mark it with a flag and g
 
 ### Simultaneous capture · proposed playtest
 
-Once both sides have carried out their orders, the game checks both HQs at the same time. If only one player has captured the opposing HQ, that player wins. If both have captured the opposing HQ, the match ends in a draw. If neither has, the next turn begins.
+Once both sides have carried out their orders, the game checks both HQs at the same time. If only one player has captured the opposing HQ, that player wins regardless of the score, even on the last turn. If both have captured the opposing HQ, this test ends in a draw.
 
 For example, Anya’s last unit destroys Boris’s HQ and dies on the same turn. Boris’s HQ is destroyed, and Anya’s HQ falls automatically because she has lost her entire squad. Under this proposal, the match ends in a draw.
+
+### Winning on points
+
+**Proposal.** If both HQs stand after the last turn, the higher score wins. Try a draw for equal scores. Compare two ways to award at most one point per turn, using the same squads and map in separate matches.
+
+- **Control.** Mark a public zone near the center. A side earns a point if it alone occupies that zone after the turn resolves. An empty or contested zone scores nothing. Only control is public. The score reveals no unit count, identity or exact position.
+- **Pressure on the HQ.** Give the point to the side that took a larger share of the opposing HQ’s maximum health that turn. Equal shares earn no points. Test this only where damage to HQs is public.
+
+Start with control. It gives players a reason to advance before either HQ is in reach. Counting defeated units could reward an opponent for every weak Orc offspring. Check whether a player who falls behind can still threaten the HQ and whether the leader can simply wait out the clock. [How the score appears](screen.md#score-and-turn-limit)
 
 ## Agreeing on match settings
 
