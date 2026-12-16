@@ -82,7 +82,7 @@ Each Orc type has a stable ID that links it to its behavior, renderer, available
 
 - Keep cost, damage and maximum vision in the [balance settings](balance.md). A price change does not require a new unit type.
 - List the races, available skills and voting sequence in the match definition. A fourth race can reuse existing components.
-- Set the timing for each skill in its definition. The proposed choices are “At start”, “On entry” and “At finish”. A new way to find targets would need a separate rule.
+- Use the same [attack timing](game-design.md#attack-timing) for both control modes. A unit or skill can specify “At start”. Otherwise ordinary attacks use “At finish”. Test reactions against actual movement steps. Keep target selection separate from timing.
 - Store text by key in the `en` and `ru` directories. Save IDs in presets so changing the language or replacing an image leaves the squad intact.
 
 ## Skills and hidden information

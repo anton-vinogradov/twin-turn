@@ -32,6 +32,7 @@ Decide one question at a time. We can settle who enters C3 on the first step and
 | Decision | Why | Evidence or check |
 | --- | --- | --- |
 | Both players act simultaneously. | Players anticipate each other's choices. The first player to press Ready gains no advantage. | Reverse plan submission order. The outcome stays the same. |
+| [Attacks use final positions](game-design.md#attack-timing) unless the unit or skill specifies starting positions. | Movement can change who takes a hit. Players can check their own attack’s timing before committing. | Compare the start and finish on the [same cell](turn.md#area-effects). |
 | The script's vision is separate from the player's map. | Shorter scripts improve unit vision. This alone must not reveal terrain to the player. | Run different scripts along the same path. With other conditions equal, the player sees the same area. |
 | Unit behavior, graphics and voting steps can change independently. | We want to try different rules and visuals without rewriting other parts of the game. | The [component checks](architecture.md) describe what should stay the same after a replacement. |
 | Descriptions are available in English and Russian. | English is the primary language. Readers can follow the same rules in Russian. | Each page has a counterpart. Examples and decision status agree. |

@@ -16,7 +16,7 @@
 | Preset | Пресет | A saved selection, such as a squad of units and skills or a fortification layout. |
 | HQ | Штаб | The working name for the objective. Destroying it or eliminating its entire squad captures it. |
 | Bid | Ставка | A player’s preferred value for a match setting. |
-| Starting budget | Стартовый бюджет | The amount each player can spend on units and skills before battle. Both get the same amount. |
+| Starting budget | Стартовый бюджет | The tokens each player can spend on units, skills and information about the opponent before battle. Both get the same amount. |
 | Action tokens | Токены действий | Tokens an automated unit spends to act in battle. Their source, relationship to the starting budget and replenishment are open questions. |
 
 ## Turns and control

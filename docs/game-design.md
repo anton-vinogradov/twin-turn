@@ -2,13 +2,15 @@
 
 **English** · [Русский](ru/game-design.md) · [Design guide](README.md)
 
-Version 0.14 · Project foundations
+Version 0.15 · Project foundations
 
 Revisit a core premise only when we can explain what we got wrong and record the reason in the [decision log](decisions.md). Keep candidate rules in [design options](options.md) and tunable values in [balance](balance.md).
 
 ## Game format
 
 Twin Turn is a session-based tactical game for two players. All gameplay options are available from the first match. There is no grind. Players can keep their work between matches, including presets and scripts.
+
+Both players start with the same budget. How you spend it determines what your squad can do and what you can learn about your opponent. Each turn, you use that knowledge to anticipate their plan while they anticipate yours. Both plans play out together. What you see changes your next decision.
 
 The first target is iPhone in portrait orientation. We plan to test the mechanics in a browser and share game logic to keep the Android port inexpensive. English is the primary project language. The first release supports both English and Russian.
 
@@ -28,7 +30,7 @@ Humans can choose among many religions. Phantoms start with exactly two paths, w
 
 ## Squad building
 
-Once the budget is set, each player buys basic units and skills from their own budget. Each purchase has a price. Players can start from scratch or load a saved preset. Only presets at or below the budget appear. Players can spend the remaining tokens on additional purchases.
+Units, skills and information about the opponent draw on the same starting budget. Each player can build a squad from scratch or load a saved preset. Only presets the player can still afford appear. Players can spend the remaining tokens on additional purchases.
 
 ## Skills
 
@@ -36,7 +38,7 @@ Skills may be common to all races or specific to one. Units of the same type can
 
 ## Information about the opponent
 
-Players can inspect all possible abilities while deciding what to do. The opponent’s actual skills, religion and other private choices stay hidden. Players may infer them from visible events.
+Players can inspect every possible ability. The opponent’s actual skills, religion and other private choices are hidden by default. Players can draw conclusions from visible events. Learning the opponent’s race alone leaves their skill choices hidden.
 
 Players spend starting tokens on information directly or buy skills to obtain it. A purchase reveals only the information it covers. [Which information will players pay for?](playtests.md#scouting-an-opponent) That question remains open.
 
@@ -75,6 +77,12 @@ Players can change or cancel manual orders until their plan locks. When time run
 All actions on one side resolve together with all actions on the other. The outcome must be independent of submission order, player side and processing order. Players should understand why an action succeeded or failed within the limits of their information.
 
 [Turn resolution](turn.md) shows how movement, hits and losses might interact. Check the [status of each conflict](conflicts.md) and compare outcomes on the [same board](playtests.md).
+
+### Attack timing
+
+By default, attacks check positions **at the end of movement**. An attack checks **starting positions** instead when the unit or the skill used says so. For a strike on a cell, this determines which occupant takes the hit.
+
+We also want to explore **reactions to movement**. An enemy might cross a passage and leave it empty by the end of the turn. How a unit prepares to react is [still open](options.md#skipping-a-turn).
 
 ## Victory
 

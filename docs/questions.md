@@ -2,19 +2,18 @@
 
 **English** · [Русский](ru/questions.md) · [Design guide](README.md)
 
-The [core design](game-design.md) gives both players the same budget, keeps their plans secret and resolves them together. The questions below come from trying to play a full match under those rules. The order is a proposal for testing. None of the examples commits us to an outcome.
+Start with the [core design](game-design.md). The first questions concern how the ideas fit together. The examples below can wait until we try each part of a match.
 
-## Start with one attack
+## How the ideas fit together
 
-A Phantom stands on C3. A Scout targets it. During the same turn the Phantom moves to D3 and another unit enters C3. **What did the player aim at?**
-
-- If the order targets a **cell**, an end-of-movement hit lands on the newcomer.
-- If the order targets a **unit**, the game must decide whether the attack follows the Phantom to D3. What if the Phantom is now behind cover, outside range or hidden?
-- If the hit is checked **at the start**, the original Phantom can take damage even after moving away.
-
-We already have [three timings for area effects](turn.md#area-effects). We still need to distinguish the target of an ordinary attack from the time of the hit. Repeat the example with an ally protecting the newcomer. Which hit can the ally block? What if the newcomer is an ally?
-
-**First test.** Ask both players to predict the result from the [order icons](screen.md) before running the turn. Then ask them to explain what happened from their own replay. A player should be able to tell whether they selected a figure or a cell before confirming.
+| Ideas | What to check together |
+| --- | --- |
+| [Budget](game-design.md#squad-building) and [scouting](skills.md) | Does learning a fact change a decision while the player can still afford to act on it? |
+| [Races and religions](religions.md) and hidden choices | Once players know the opposing race, what is still worth scouting? Orcs share one faith, but their skills can vary. |
+| [Scripts](game-design.md#unit-control-and-fog-of-war) and fog | Can a Scout help its owner choose a route without sharing its private vision? |
+| [Movement and attacks](game-design.md#attack-timing) | A Phantom leaves C3 and another enemy takes its place. An ordinary strike on C3 hits the newcomer. A strike marked “At start” hits the Phantom. Can players tell from the order icon whether they aimed at the cell or at a specific unit? |
+| [Reactions](options.md#skipping-a-turn) and simultaneous turns | Can a unit react to a passing enemy within the shared turn while respecting its action limit and the rule for missing orders? |
+| [Results](turn.md#what-the-player-sees) and hidden information | Can both players explain the outcome from their own view without learning the other side’s secrets? |
 
 ## Before the first full battle
 

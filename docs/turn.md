@@ -60,13 +60,15 @@ The [movement conflicts](conflicts.md) page lists the proposed outcomes for each
 
 ## Area effects
 
-The player chooses an area during planning. The area stays fixed. Each skill has a timing label that determines **when to check whether a target is inside**. All damage is applied at the end of the turn.
+The player chooses a fixed area during planning. The [attack timing rule](game-design.md#attack-timing) tells us when to check who is inside. For a hit at the finish, use the cell each unit actually reached after collisions.
+
+“On entry” is a proposed reaction to movement. In this test, all damage takes effect together at the end of the turn, even when a hit was recorded earlier.
 
 | Timing | Targets affected | Example use |
 | --- | --- | --- |
 | At start | Units that started the turn inside the area, even if they later left | Strike a known position |
 | On entry | Units that crossed into the area from outside during movement | Cover a passage |
-| At finish | Units that ended the turn inside the area, including those forced to stop there | Anticipate where a unit will end up |
+| At finish · default | Units that ended movement inside the area, including those forced to stop there | Anticipate where a unit will end up |
 
 Each use of a skill can affect each eligible unit at most once. Moving within the area does not count as entering it. A unit that leaves and returns triggers the “On entry” effect. An attempt to enter that fails because of a collision does not count. The skill’s targeting rules separately determine whether it affects allies and structures.
 

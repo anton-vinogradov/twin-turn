@@ -103,7 +103,7 @@ A possible name for a futuristic setting is “Pulse”.
 
 The player selects an area covering several cells. When the skill triggers, a burst deals damage within that area. The shape of the area, the damage and whether players can target cells in the fog of war are still open.
 
-**Proposed playtest.** The player selects the cells while planning the turn. Each skill could specify [when to check for hits](turn.md#area-effects). For example, Pulse could hit units in the area at the end of movement. Other skills could check where units started or whether they entered the area along the way.
+**Proposed playtest.** Pulse follows the [usual attack timing](game-design.md#attack-timing). It hits units inside the chosen area at the end of movement. Compare it with a skill marked “At start” on the [same paths](turn.md#area-effects).
 
 ### How the skills could work together
 
@@ -138,7 +138,9 @@ Place a manual unit beside C3. One enemy enters C3 while another attacks the man
 | Small bonus | Under the same conditions, the unit takes slightly less damage this turn. |
 | Deliberate wait | The player assigns “Watch C3” before time runs out. The unit attacks once if an enemy enters C3. A timeout alone gives no benefit. |
 
-The reaction uses the unit’s one action. It grants no extra turn. A failed order, such as a blocked move, earns no bonus. Repeat with C3 empty. Does the bonus encourage players to leave units without orders?
+In the last example the reaction uses the unit’s one action. Whether a reaction always requires an order or can be a passive skill remains open. Under the current [timer rule](turn.md#orders-and-the-timer), running out of time never assigns an attack.
+
+In this test, a failed order, such as a blocked move, earns no bonus. Repeat with C3 empty. Does the bonus encourage players to leave units without orders?
 
 ## Vision and automated units
 
