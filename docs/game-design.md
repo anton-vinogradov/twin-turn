@@ -2,13 +2,15 @@
 
 **English** · [Русский](ru/game-design.md) · [Design guide](README.md)
 
-Version 0.15 · Project foundations
+Version 0.16 · Project foundations
 
 Revisit a core premise only when we can explain what we got wrong and record the reason in the [decision log](decisions.md). Keep candidate rules in [design options](options.md) and tunable values in [balance](balance.md).
 
 ## Game format
 
-Twin Turn is a session-based tactical game for two players. All gameplay options are available from the first match. There is no grind. Players can keep their work between matches, including presets and scripts.
+Twin Turn is a tactical duel. A match should take **10–30 minutes** from setup to the result. All gameplay options are available from the first match. There is no grind. Players can save presets and scripts between matches.
+
+**Easy to start, hard to master.** A newcomer should be able to play a full match with manual orders and no custom scripts or presets. Squad building, reading an opponent, tactical play, writing scripts and adapting during battle can each decide the outcome.
 
 Both players start with the same budget. How you spend it determines what your squad can do and what you can learn about your opponent. Each turn, you use that knowledge to anticipate their plan while they anticipate yours. Both plans play out together. What you see changes your next decision.
 
@@ -17,6 +19,8 @@ The first target is iPhone in portrait orientation. We plan to test the mechanic
 ## Match setup
 
 We’re considering a [vote on whether to reveal both races](options.md#revealing-races) before players bid on the budget.
+
+For the first playtest, only the opening votes and bids involve chance. Once battle starts, the same state and orders give the same result. [Skills with a chance of success](options.md#agreeing-on-match-settings) remain an open question.
 
 The starting budget in tokens is the first **numerical** setting. Each player bids their preferred value. For each numerical setting, the game flips a separate coin and randomly picks a value between the winner’s bid and the midpoint of the two bids. Matching bids give the agreed value. Both players get the same result and each spends their own budget.
 

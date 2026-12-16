@@ -26,7 +26,7 @@ For example, Anya’s last unit destroys Boris’s HQ and dies on the same turn.
 
 ## Agreeing on match settings
 
-One open question is whether this stage should be the only source of randomness in the game.
+The [first playtest](game-design.md#match-setup) limits chance to the opening votes and bids. A skill with a stated chance of success could be an exception later. Would that risk create a choice worth making before the turn?
 
 ### Revealing races
 

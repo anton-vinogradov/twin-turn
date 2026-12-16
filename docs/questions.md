@@ -6,9 +6,9 @@ The [core design](game-design.md) describes how a match works. These questions a
 
 ## What should decide a match?
 
-**How much can a player turn things around after a poor choice of squad?** Preparation matters in Twin Turn. We still need to decide how much room players have to outthink each other once the battle begins.
+The [core design](game-design.md#game-format) gives both preparation and play on the board a chance to decide a match. Can a player recover from a poor squad choice by reading the opponent and changing tactics?
 
-- **A first match on a phone.** What should a newcomer be able to do well without saved presets or scripts? How much uninterrupted time do we expect a player to have, including setup?
+- **A first match on a phone.** Can a newcomer finish a match within the target time using manual orders alone? Which choices can they learn as they play?
 - **Reading the opponent.** What clues does everyone get for free? What can paid scouting confirm while there’s still time to act on it?
 - **Initiative.** Both sides know how to win. What makes it worth taking the first risk if both players would prefer to wait?
 - **Player control.** What should a player still decide during battle if they delegate most of their squad to scripts?
