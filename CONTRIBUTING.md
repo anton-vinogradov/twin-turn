@@ -1,21 +1,31 @@
-# Как участвовать в Twin Turn
+# Contributing to Twin Turn
 
-Можно предложить правку правил, сообщить об ошибке или прислать изменения кода и игровых материалов. Перед работой прочитайте [лицензию Twin Turn](LICENSE.md).
+**English** · [Русский](CONTRIBUTING.ru.md)
 
-## Предложение или ошибка
+You can suggest a rule change, report a bug, or contribute code and game assets. Before you start, read the [Twin Turn license](LICENSE.md) in Russian. An [English reference translation](LICENSE.en.md) is available.
 
-Откройте [issue](https://github.com/anton-vinogradov/twin-turn/issues/new). Для замечания о балансе опишите бюджет, исходную расстановку, приказы обеих сторон и результат хода. Это поможет воспроизвести ситуацию.
+## Suggestions and bug reports
 
-## Изменения через pull request
+[Open an issue](https://github.com/anton-vinogradov/twin-turn/issues/new). For feedback on game balance, include the budget, starting positions, both players’ orders, and the outcome of the turn. This helps others reproduce the situation.
 
-1. Создайте форк на GitHub и отдельную ветку для изменения.
-2. Подготовьте правку и проверьте её локально. Сохраните сведения об авторстве и лицензиях. Не публикуйте сборки или игровые серверы из своего форка.
-3. Откройте pull request в ветку `main` основного репозитория. Опишите изменения и способ проверки.
-4. Перечислите сторонние материалы и зависимости, приложите ссылки на источники и лицензии. Если права принадлежат работодателю или другому лицу, предварительно получите необходимые разрешения.
-5. Подтвердите согласие с [разделом 4 лицензии](LICENSE.md#4-вклад-в-twin-turn) в шаблоне pull request. При нескольких авторах каждый подтверждает согласие за свой вклад со своего аккаунта в обсуждении pull request.
+## Scope and checks
 
-Автор сохраняет права на свою работу. Владелец проекта получает право дорабатывать и выпускать её в составе Twin Turn и её версий, включая коммерческие выпуски, без выплаты вознаграждения. Полные условия изложены в лицензии.
+Keep each pull request focused on one goal. Use the [architecture guide](docs/architecture.md) to identify affected modules and their public contracts.
 
-## Перед слиянием
+- **Documentation.** Keep the English and Russian versions in sync. For a wording fix, checking both versions and any edited links is enough. Skip the module fields.
+- **Game behavior.** Describe changes to established rules, rule variants under consideration, and balance parameters separately, where applicable.
+- **Compatibility.** Flag any public contract changes and their impact on existing consumers. Include a regression scenario with the expected outcome and note what you checked outside the changed module.
 
-Проверяющий сверяет авторов с подтверждениями в pull request и проверяет условия сторонних материалов. Если согласие отсутствует, состав авторов изменился или права неясны, сначала проясните их в обсуждении. Подтверждения должны охватывать итоговую версию правок.
+## Submitting a pull request
+
+1. Fork the repository on GitHub and create a branch for your change.
+2. Make your changes and test them locally. Keep all author credits and license notices intact. Do not publish builds or host public game servers from your fork.
+3. Open a pull request against the `main` branch of the original repository. Describe what you changed and how you tested it.
+4. List any third-party materials and dependencies, with links to their sources and licenses. If your employer or someone else holds the rights, obtain the necessary permissions before submitting.
+5. Confirm that you accept [Section 4 of the license](LICENSE.md#4-вклад-в-twin-turn) in the pull request template. If several authors contributed, each must confirm acceptance for their own contribution in the pull request discussion using their own account.
+
+You retain the rights to your work. The project owner may modify and release it as part of Twin Turn and its versions, including commercial releases, without paying you compensation. See the license for the full terms.
+
+## Before merging
+
+The reviewer checks that every author has confirmed acceptance in the pull request and reviews the terms for third-party materials. If any confirmation is missing, the list of authors has changed, or the rights are unclear, resolve the issue in the discussion before merging. The confirmations must cover the final version of the changes.

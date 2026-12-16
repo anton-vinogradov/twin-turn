@@ -1,52 +1,32 @@
-# Три расы Twin Turn
+# Twin Turn's Starting Races
 
-Предложение для обсуждения · [Основные правила](game-design.md#расы)
+**English** · [Русский](ru/races.md)
 
-На планете, где идёт бой, помехи стихают лишь на мгновение через равные промежутки времени. В эти короткие окна оба штаба одновременно передают приказы. Между сеансами связи автоматические юниты полагаются на свои скрипты. Так можно объяснить ритм игры самой историей мира.
+[Overview](game-design.md) · [Balance](balance.md) · [Options](options.md) · [Simultaneous turns](turn.md)
 
-## Литые
+## Design principles
 
-Каждый Литой — живой кристалл, который за свою жизнь успевает сменить десятки керамических тел. Из трещин разбитой оболочки виден свет целого ядра.
+Each player chooses a race for their own squad independently. The initial roster includes Orcs, Humans, and Phantoms, with room for more races later. Each race has its own skills alongside those available to everyone.
 
-**Один юнит — один боец.** Пока он жив, его атака сохраняет полную силу. Литой с последним очком здоровья так же опасен, как в начале боя.
+### Orcs · Growing the squad
 
-**Заслон.** Боец тратит ход на защиту соседней клетки. Если после перемещения на ней оказался союзник, Литой принимает на себя урон от всех атак, направленных в этого союзника в текущем ходу. Заслон не переносит урон по области. Перенаправленный урон нельзя передать дальше.
+Orcs reproduce during battle. Their offspring are weaker than adult Orcs but serve a distinct purpose in the squad. We’ll define that role when we design the units. The player decides when to act with the forces at hand and when to grow the squad.
 
-**Дилемма.** Сохранить раненого ветерана ценой действия здорового бойца или рискнуть и атаковать обоими? Соперник может предугадать защиту и выбрать другую цель.
+### Humans · Fireteam strength
 
-## Мириады
+Each Human unit is a fireteam that acts on a single order. A full fireteam deals heavy damage. Each casualty reduces its attack power. The player decides when to risk losing fighters and when to keep them safe for the next turn.
 
-Облако крошечных существ мыслит как одно целое. На поле стая занимает одну клетку. Её численность видна по плотности силуэта и цифре рядом с ним.
+### Phantoms · Timing the strike
 
-**Один юнит — целая стая.** В полном составе она наносит больше урона, чем Литой той же стоимости. Каждое выбывшее существо уменьшает силу следующей атаки.
+Phantoms rely on stealth and strike with certainty. The player chooses when to strike. The conditions for a guaranteed hit and how the opponent can prevent it remain open questions.
 
-**Перегруппировка.** Стая тратит действие, чтобы передать часть существ соседней стае того же типа. Например, если в каждой стае по три существа, после передачи в одной может остаться одно, а в другой собраться пять. Общее число существ сохраняется. Обе стаи должны оставаться на поле, а получатель не может превысить максимальную численность.
+## Ideas to test
 
-**Дилемма.** Где собрать сильную стаю, а где оставить слабую? Если соперник угадает, куда стянутся существа, один удачный удар по области может сорвать весь план.
+- **Orcs.** See how players’ decisions change if growing the squad takes time and the opponent can interfere.
+- **Humans.** Try moving fighters between fireteams while keeping the squad’s total headcount unchanged. Reinforcing one part of the battlefield would leave another weaker.
+- **Phantoms.** Check the conditions for a guaranteed hit at a specific point in the turn without a random roll. Until then, the opponent can still disrupt the strike.
+- **Control.** Test both manual and automated control for each race, regardless of its unique mechanics.
 
-## Отзвуки
+**Compare a fireteam with an individual fighter.** Pick two units that cost the same. The individual fighter keeps full attack power while alive. A full Human fireteam hits harder at first. After several casualties, the individual fighter hits harder. See whether this changes which unit players target early and late in the battle.
 
-Тело Отзвука на мгновение задерживается в месте, которое он уже покинул. На поле это выглядит как тонкий контур на прежней клетке.
-
-**Один юнит — две возможные точки атаки.** После перемещения Отзвук оставляет на исходной клетке след до конца следующего хода. След виден сопернику, если клетка открыта. У следа нет отдельного хода, здоровья или обзора.
-
-**Атака из следа.** Во время планирования Отзвук выбирает, откуда провести одну атаку — с текущей клетки или из следа. Дальность считают от выбранной клетки. Если при выполнении приказов соперник занимает клетку следа, след исчезает, а назначенная из него атака срывается. Переназначить её в тот же ход нельзя.
-
-**Дилемма.** После отхода можно ещё один ход угрожать прежнему участку поля. Соперник может занять след, но рискует оказаться как раз там, куда Отзвук целился с новой позиции.
-
-## Один ход у двух проходов
-
-К штабу ведут два узких прохода. Противник может пойти через любой из них. У защитника есть два юнита, и до подтверждения приказов он не знает, какой проход выберет соперник.
-
-| Раса | Пример решения | Чем рискует игрок |
-| --- | --- | --- |
-| Литые | Раненый боец держит левый проход, здоровый рядом прикрывает его заслоном. | Справа останется свободный путь. |
-| Мириады | Соседние стаи охраняют по одному проходу. Одна передаёт часть существ другой в расчёте на следующий ход. | Соперник может выбрать ослабленную сторону. |
-| Отзвуки | Боец ушёл слева направо. Его след ещё слева. Второй боец прикрывает штаб. | Если выбрать атаку из следа, соперник может сорвать её, заняв эту клетку. |
-
-## Что проверить в прототипе
-
-- **Общие правила.** Для первого теста у каждой расы есть ручные и автоматические юниты. Особое действие занимает место обычного, у автоматического юнита оно расходует токены. Стая выполняет один приказ всей группой. След не раскрывает туман и не расширяет обзор скрипта.
-- **Одновременный урон.** Рассчитать обе атаки по состоянию перед обменом ударами, затем применить потери вместе. Иначе урон стаи станет зависеть от того, чью атаку игра обработала первой.
-- **Читаемость.** При планировании ручных приказов игрок видит защищаемую клетку, ожидаемую численность своих стай после передачи и выбранное место атаки Отзвука. Соперник видит только результат в пределах своей видимости.
-- **Первый тест баланса.** Сравнить защиту двух проходов при равном бюджете. После партии поменять игроков сторонами и проверить, какие решения изменились из-за выбора расы.
+Timing matters for every race. When do offspring join the fight? When do casualties reduce a fireteam’s attack power? What happens to a guaranteed hit if the target moves? The [simultaneous turn options](turn.md) cover these questions.
