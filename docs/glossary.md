@@ -1,6 +1,6 @@
 # Twin Turn glossary
 
-**English** · [Русский](ru/glossary.md)
+**English** · [Русский](ru/glossary.md) · [Design guide](README.md)
 
 [Overview](game-design.md) · [Simultaneous turns](turn.md) · [Options](options.md) · [Balance](balance.md) · [Races](races.md)
 

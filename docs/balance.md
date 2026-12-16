@@ -1,6 +1,6 @@
 # Balance
 
-**English** · [Русский](ru/balance.md)
+**English** · [Русский](ru/balance.md) · [Design guide](README.md)
 
 [Overview](game-design.md) · [Options](options.md) · [Simultaneous turns](turn.md) · [Races](races.md)
 
@@ -18,9 +18,11 @@ Use this page to tune values while keeping the rules of a playtest fixed. Record
 | Area skills | Range, number of affected cells, effect strength | Targets hit per use and total damage dealt |
 | Automated units | Action token reserve and cost per action | Actions completed before tokens run out |
 | Script vision | Maximum vision and how much it shrinks as script steps increase | When the unit first detects an opponent on the same route with different scripts |
-| Orcs | Time to produce offspring and offspring health | Squad size over time and how often offspring get to act |
+| Orcs in a group | Strength gained per neighbor if testing that variant | How the same squad fares at different distances between units |
+| Orc offspring | Offspring health and, if the rules delay spawning, the length of that delay | Squad size over time and how often offspring get to act |
 | Humans | Starting fireteam size and attack power lost per casualty | Damage at full and reduced strength |
-| Phantoms | Detection range and time to secure a guaranteed hit | How often the opponent gets a chance to respond |
+| Phantom vulnerabilities | Health and, in the limited lifespan variant, number of turns | How many Phantoms live to strike and what removes the others from play |
+| Phantom strikes | Detection range and, if a guaranteed hit takes time to prepare, the preparation time | How often the opponent gets a chance to respond |
 
 ## Two examples
 

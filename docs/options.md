@@ -1,6 +1,6 @@
 # Design options and examples
 
-**English** · [Русский](ru/options.md)
+**English** · [Русский](ru/options.md) · [Design guide](README.md)
 
 [Game design](game-design.md) · [Balance](balance.md) · [Simultaneous turns](turn.md) · [Races](races.md)
 

@@ -2,26 +2,28 @@
 
 **English** · [Русский](README.ru.md)
 
-**Two players. One turn.** Both players build squads on equal budgets, plan against the same clock, then watch their orders play out together. A move can fail because another unit reached the same square at the same time. The player should be able to tell why.
+![A Human squad and three Phantoms face each other across a field of stone tiles.](docs/art/twin-turn.png)
 
-The game is in design. There is no playable build yet. We plan to test the rules in a browser, target iPhone first and share game logic with Android. English and Russian are both planned for the first release.
+**Two players. One turn.** Twin Turn is a tactical duel. You plan in secret, then both squads act at once.
 
-## Design guide
+You spot a gap in your opponent’s defenses. Do you send your best fighters straight for their HQ? By the time you find out whether it was a trap, your orders are already in motion.
 
-| What are you looking for? | English | Русский |
-| --- | --- | --- |
-| What defines Twin Turn? | [Core design](docs/game-design.md) | [Вводные](docs/ru/game-design.md) |
-| Where should I change the code? | [Architecture and interfaces](docs/architecture.md) | [Архитектура и интерфейсы](docs/ru/architecture.md) |
-| What do the terms mean? | [Glossary](docs/glossary.md) | [Словарь](docs/ru/glossary.md) |
-| How do the three races play? | [Races](docs/races.md) | [Расы](docs/ru/races.md) |
-| How might simultaneous orders interact? | [Turn resolution](docs/turn.md) | [Одновременный ход](docs/ru/turn.md) |
-| Which rules are still open? | [Design options](docs/options.md) | [Открытые решения](docs/ru/options.md) |
-| Which values can we tune? | [Balance](docs/balance.md) | [Баланс](docs/ru/balance.md) |
-| What should the first prototype test? | [Playtests](docs/playtests.md) | [Сценарии проверки](docs/ru/playtests.md) |
-| Why did we choose a rule? | [Decision log](docs/decisions.md) | [История решений](docs/ru/decisions.md) |
+## Build a squad around your plan
 
-## Working on the project
+You both start with the same budget. Every unit and skill is available from your first match. Save a squad you like, then adapt it to the next battle.
 
-English is the primary project language. Each design page links to its Russian counterpart. Update both together. Keep open questions and balance changes separate from changes to the core design.
+Give orders yourself or write scripts for some of your units before the match. In the fog of war, one of them might spot an opponent you can’t see yet. What would you trust it to do on its own?
 
-Twin Turn is available for study and contribution under a [limited license](LICENSE.md) with an [English reference translation](LICENSE.en.md). You may fork the project on GitHub and prepare and test proposed changes locally. Independent releases, redistribution and reuse in other projects require separate permission. See [Contributing](CONTRIBUTING.md) for the terms covering contributions to official releases.
+## Choose a side
+
+- **Humans** use familiar technology and fight in fireteams. Every casualty costs the team firepower.
+- **Orcs** multiply during battle. They grow stronger together and pull off increasingly outrageous feats.
+- **Phantoms** use advanced technology to hide and strike with certainty. Their rivals must find the weakness behind that advantage.
+
+## Follow development
+
+Twin Turn is in design. The cover is concept art. There’s no playable build yet. We plan to test battles in a browser, then launch on iPhone in English and Russian. Android is next.
+
+[Explore the game design](docs/README.md) · [Suggest an idea](https://github.com/anton-vinogradov/twin-turn/issues/new/choose) · [Contribute](CONTRIBUTING.md)
+
+You can study Twin Turn and contribute under the [project license](LICENSE.md) ([English translation](LICENSE.en.md)). Publishing your own build or reusing the project’s materials elsewhere requires separate permission.

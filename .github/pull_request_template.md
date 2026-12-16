@@ -5,6 +5,11 @@ Describe the goal and link to any related issue. Distinguish established rules, 
 Опишите цель и добавьте ссылку на задачу, если она есть. Разделите вводные, варианты правил и изменения баланса.
 -->
 
+<!--
+For a conflict rule, link its ID and scenario. Is this an experiment or a decision? If adopting a rule, link the evidence and the case to rerun.
+Для правила конфликта укажите номер и ссылку на сценарий. Это эксперимент или принятое решение? При переносе в постоянные добавьте основание и пример для повторной проверки.
+-->
+
 ## Modules and public contracts / Модули и публичные контракты
 
 <!--

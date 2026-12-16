@@ -1,6 +1,6 @@
 # Открытые решения и примеры
 
-[English](../options.md) · **Русский**
+[English](../options.md) · **Русский** · [К разделам](README.md)
 
 [Вводные](game-design.md) · [Баланс](balance.md) · [Одновременный ход](turn.md) · [Расы](races.md)
 

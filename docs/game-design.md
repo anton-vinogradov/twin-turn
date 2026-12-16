@@ -1,6 +1,6 @@
 # Twin Turn · Core design
 
-**English** · [Русский](ru/game-design.md) · [Design guide](../README.md)
+**English** · [Русский](ru/game-design.md) · [Design guide](README.md)
 
 Version 0.13 · Project foundations
 
@@ -50,7 +50,7 @@ Fewer script steps give an automated unit wider vision, up to a maximum. Action 
 
 Both players have the same limited time to plan. All actions on one side resolve together with all actions on the other. The outcome must be independent of submission order, player side and processing order. Players should understand why an action succeeded or failed within the limits of their information.
 
-[Turn resolution](turn.md) describes candidate rules for collisions, hits and losses. We compare them using [repeatable scenarios](playtests.md).
+[Turn resolution](turn.md) shows how movement, hits and losses might interact. Check the [status of each conflict](conflicts.md) and compare outcomes on the [same board](playtests.md).
 
 ## Victory
 

@@ -1,6 +1,6 @@
 # How to change one part of Twin Turn at a time
 
-**English** · [Русский](ru/architecture.md) · [Design guide](../README.md)
+**English** · [Русский](ru/architecture.md) · [Design guide](README.md)
 
 **Proposal for the first implementation.** Split the code along the lines of what we want to change independently. For example, we could change who controls an Orc, how it fights or how it looks. We haven’t written the game code yet.
 
@@ -16,7 +16,7 @@ An interface defines what a component receives and what it returns. That lets us
 
 ## What to build first
 
-1. **One turn without graphics.** Start with the [gridlock at C3](playtests.md). Give `TurnResolver` a fixed board and two plans. Let `CollisionRule` handle contested cells. Use the same orders to compare stopping for the turn with taking a fallback route.
+1. **One turn without graphics.** Start with the [gridlock at C3](playtests.md#c3). Give `TurnResolver` a fixed board and two plans. Use the same orders to compare stopping for the rest of the turn with trying a fallback cell on the next step.
 2. **One unit type with two ways to control it.** Connect `UnitBehavior` to two implementations of `OrderSource`. Give the player and the script different views through `PlayerView` and `UnitVision`. Given the same valid order, the unit should follow the same path.
 3. **A browser replay.** Give `BoardRenderer` and `UnitRenderer` a recording of the turn from one player’s perspective. Can the player tell why the unit on C5 stopped even though it never tried to enter C3?
 
@@ -93,7 +93,9 @@ A single module in `app` connects IDs to implementations. It checks for duplicat
 4. The game resolves the effects and checks for victory. Events record a reason and board coordinates. They contain no display text or pixel positions. Each player receives only the events they are allowed to see.
 5. The interface displays the result in the selected language. Skipping the replay or changing the graphics does not trigger a new calculation.
 
-Changing the order of movement and damage affects the whole turn. For that experiment, replace `TurnResolver`. If only the rule for contested cells changes, replace `CollisionRule` alone.
+Changing the order of movement and damage affects the whole turn. For that experiment, replace `TurnResolver`.
+
+`CollisionRule` resolves the contest for C3 on the current step ([MOVE-01](conflicts.md#move-01)). Whether the unit on C4 can try its fallback cell D4 on the next step is a separate decision ([MOVE-10](conflicts.md#move-10)). To test that option, the order must specify the fallback cell and `TurnResolver` must account for it when resolving the next step. Test both variants with all other rules unchanged.
 
 For example, we could add an Orc spawning rule in `units/orc` and draw the offspring in `view/units/orc`. If a spawn and a move can claim the same cell, both need a shared rule. We would update the step interface and add a test for that conflict. The shared code can resolve the conflict without checking whether the unit is an Orc.
 
@@ -106,7 +108,7 @@ Keep each rule, its implementation and its examples together. Other modules use 
 | New unit | Accept a valid order and reject an impossible one. Replay an earlier turn without the new unit and compare the outcome. |
 | Different graphics | Replay the same recorded turn with both renderers and with graphics off. Check that the outcome matches and that no hidden events reach the player. |
 | Additional voting step | Test matching bids, swap sides and replay the recorded draw. Remove the step and check the original sequence. |
-| Different collision rule | Repeat the [gridlock scenario](playtests.md) with the same orders. Reverse the order in which the game processes the sides. The unit outside the blockage should move in both runs. |
+| Different collision rule | Repeat the [gridlock scenario](playtests.md#c3) with the same orders. Reverse the order in which the game processes the sides. The unit outside the blockage should move in both runs. |
 | Interface change | Find every component that uses the interface and update them together. Run the same checks on each implementation. Verify that older presets still load. |
 
 Before a risky replacement, save the original example and expected outcome. If the new version changes an unrelated scenario, restore the previous implementation and investigate the difference.

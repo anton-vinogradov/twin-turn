@@ -1,10 +1,10 @@
 # First playtest and repeatable scenarios
 
-**English** · [Русский](ru/playtests.md)
+**English** · [Русский](ru/playtests.md) · [Design guide](README.md)
 
 [Overview](game-design.md) · [Simultaneous turns](turn.md) · [Options](options.md) · [Balance](balance.md) · [Races](races.md)
 
-**Status.** Proposed scope for the first playtest, written before implementation. The outcomes below are predictions. No game tests have run.
+**Status.** Proposed scope for the first playtest, written before implementation. Predictions and model results are listed separately. No game tests have run.
 
 ## One board, one turn
 
@@ -16,7 +16,6 @@ Keep the starting state, both locked plans, the rule version and the expected ou
 
 - **Symmetry.** Replay each turn with the plans submitted in reverse order, then shuffle the order in which units are processed. In a separate run, swap sides and rotate the board and plans 180°. After undoing that transformation, positions, damage and each player’s view must match the original.
 - **Fog.** Player 1’s automated unit at C4 can see B2. Its script moves to D4 if B2 is occupied. Player 2’s unit waits at B2, hidden from player 1. Assume movement reveals only the cells traversed. The unit moves to D4. Player 1 sees the path, while B2 stays hidden even in the replay.
-- **Saved presets.** Save a squad preset and a script for each starting race. Add a fourth race without changing existing costs. At the same budget, all three presets must still load with the original units, skills and scripts. The fourth race must also be selectable.
 
 ## Predictions under the proposed turn rules
 
@@ -24,10 +23,28 @@ Use the [movement and damage proposal](turn.md). For the [area test](turn.md#are
 
 | Case | Player 1 plan | Player 2 plan | Expected outcome |
 | --- | --- | --- | --- |
-| Gridlock | C4 → C3 (fallback D4), C5 → C4 | B3 → C3, D3 → C3, A1 → A2 | Three units contest C3 and stop. C4 remains occupied, so the follower stays on C5. Only A1 → A2 succeeds. |
+| Gridlock | C4 → C3 (fallback D4), C5 → C4 | B3 → C3, D3 → C3, A1 → A2 | Three units contest C3 and stop. C4 remains occupied, so the follower stays on C5. Only A1 → A2 succeeds on the first step. |
 | Area timing | B3 → C3 → D3, C5 → C4 → C3 | C3 → D3 → E3 | At start, hit the unit from C3. On entry, hit the units from B3 and C5 on successive steps. At finish, hit only the unit from C5. |
 | Damage exchange | Unit at C3 attacks D3 | Unit at D3 attacks C3 | Both attacks are lethal. Both land before losses are applied. Both units die. |
 
-## Compare two collision rules
+## C3
 
-Replay the gridlock with the same plans. The baseline ignores fallback orders. In the alternative, blocked units may try a preselected free neighbor on the next step. The unit at C4 moves to D4, while the follower at C5 has no fallback and stays put. Compare the extra movement with the time needed to specify the fallback. Check symmetry under both rules.
+**Question.** Does a fallback cell help a squad get through a blockage? Use the gridlock above. Keep the two plans and the first step identical. Change only [MOVE-10](conflicts.md#move-10).
+
+| Check | Expected outcome |
+| --- | --- |
+| First step in both versions | Under [MOVE-01](conflicts.md#move-01), C3 stays empty. C5 cannot enter C4. A1 reaches A2. |
+| A · Stop | No one else moves. |
+| B · Free fallback | On step two, C4 moves to D4. C5 stays put because it has no fallback. |
+| B · Two fallback orders | Give the unit at D3 the same fallback, D4. On step two both stop. D4 stays empty. Neither gets a third try. |
+| B · Hidden occupant | Go back to one fallback. Put a stationary, hidden opponent on D4. The planning hints stay the same. The unit at C4 cannot enter D4. The replay must not reveal the opponent. |
+
+**Movement model results.** A separate model reproduced the predicted positions for both options. When two units tried to enter D4 on the second step, both stayed put. When D4 was occupied, the attempt also failed. Swapping sides preserved the outcome. The model did not test planning hints, fog of war or replay clarity.
+
+**Check the explanation.** Hide B3 and D3 from the first player. Their unit on C5 can see that its ally stayed on C4. Ask why C5 stopped. “C4 was still occupied” is enough. Showing the number or positions of the hidden units would reveal too much.
+
+**Record the result.** For each version, record the positions after each step and what the players could explain. Also measure planning time and how often the same blockage recurs. We haven’t tested these choices with players yet.
+
+## When preset storage is ready
+
+- **Saved presets.** Save a squad preset and a script for each starting race. Add a fourth race without changing existing costs. At the same budget, all three presets must still load with the original units, skills and scripts. The fourth race must also be selectable.

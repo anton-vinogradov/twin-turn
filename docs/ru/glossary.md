@@ -1,6 +1,6 @@
 # Словарь Twin Turn
 
-[English](../glossary.md) · **Русский**
+[English](../glossary.md) · **Русский** · [К разделам](README.md)
 
 [Вводные](game-design.md) · [Одновременный ход](turn.md) · [Варианты](options.md) · [Баланс](balance.md) · [Расы](races.md)
 

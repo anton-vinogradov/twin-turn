@@ -8,6 +8,12 @@ You can suggest a rule change, report a bug, or contribute code and game assets.
 
 [Open an issue](https://github.com/anton-vinogradov/twin-turn/issues/new). For feedback on game balance, include the budget, starting positions, both players’ orders, and the outcome of the turn. This helps others reproduce the situation.
 
+## Proposing a rule
+
+Use the [rule proposal](https://github.com/anton-vinogradov/twin-turn/issues/new?template=rule.md) for a single question. Write in English or Russian. An untested idea is welcome.
+
+For example, [MOVE-10](docs/conflicts.md#move-10) asks what a unit can do after it stops. Link the [C3 scenario](docs/playtests.md#c3) and explain which outcome you want to compare. For a pull request, [choose the right page](docs/decisions.md#which-page-should-change) and keep the rule temporary until we [record a decision](docs/decisions.md#how-a-rule-becomes-permanent).
+
 ## Scope and checks
 
 Keep each pull request focused on one goal. Use the [architecture guide](docs/architecture.md) to identify affected modules and their public contracts.
