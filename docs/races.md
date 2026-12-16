@@ -8,15 +8,15 @@
 
 Each player chooses a race for their own squad independently. The initial roster includes Orcs, Humans, and Phantoms, with room for more races later. Each race has its own skills alongside those available to everyone.
 
-### Humans · Keep the fireteam together
+### Humans · Familiar technology
 
-Humans use technology players can recognize. Their equipment works in familiar ways.
-
-Each Human unit is a fireteam that acts on a single order. A full fireteam hits hard. Every casualty makes its next attack weaker. Do you risk losing fighters now or keep the team at full strength for the next turn?
+Human equipment works in ways players recognize. We’ll design a distinct tactical mechanic for Humans separately.
 
 ### Orcs · Gather the horde
 
 Orcs are strange even by the standards of this world. When they gather into a horde, even their wildest ideas can work. The same units are stronger as a horde than they are scattered across the board.
+
+Some Orc units are groups of fighters. A group occupies one cell and acts on one order. Only these units lose attack power as they take damage. Several units together form a horde.
 
 Orcs reproduce during battle. Their offspring are weaker than adults and have a role of their own. We still need to decide what that role is. A player who gathers everyone in one place gains strength there and leaves less of the board covered.
 
@@ -33,11 +33,11 @@ The [cover](art/twin-turn.png) is an early concept. When we design the units for
 ## Ideas to test
 
 - **Orcs.** Try the same squad together and spread out. Should nearby units boost one another or unlock a joint action? Does each unit keep its own orders in a horde? Should offspring count towards the size of the horde? Separately, see what happens if spawning takes time and an opponent can interrupt it.
-- **Humans.** Try moving fighters between fireteams while keeping the squad’s total headcount unchanged. Reinforcing one part of the battlefield would leave another weaker.
+- **Horde strength.** Compare two ways of counting the same squad. Does a group of five Orcs contribute one unit or five fighters to the horde? Counting fighters could make each loss weaken both the group and its neighbors.
 - **Phantom vulnerabilities.** Try limited lifespans first, then low health alone. A time limit makes waiting costly. Low health makes it dangerous to be spotted. Compare both together only after testing each separately.
 - **Phantom strikes.** Check the conditions for a guaranteed hit at a specific point in the turn without a random roll. Until then, the opponent can still disrupt the strike.
 - **Control.** Test both manual and automated control for each race, regardless of its unique mechanics.
 
-**Compare a fireteam with an individual fighter.** Pick two units that cost the same. The individual fighter keeps full attack power while alive. A full Human fireteam hits harder at first. After several casualties, the individual fighter hits harder. See whether this changes which unit players target early and late in the battle.
+**Compare an Orc group with a single fighter.** Pick two units that cost the same. The individual fighter keeps full attack power while alive. In this example, a fresh Orc group hits harder. As it takes damage, the individual fighter gains the advantage. Compare them in isolation first. Then [repeat the test in a horde](playtests.md#orc-groups-and-hordes).
 
-Timing matters for every race. When do offspring join the fight? When do casualties reduce a fireteam’s attack power? What happens to a guaranteed hit if the target moves? The [simultaneous turn options](turn.md) cover these questions.
+Timing matters for every race. When do offspring join the fight? When does damage reduce an Orc group’s attack power? What happens to a guaranteed hit if the target moves? The [simultaneous turn options](turn.md) cover these questions.

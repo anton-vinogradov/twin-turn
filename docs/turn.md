@@ -28,7 +28,7 @@ Here is one sequence to try.
 2. **Lock-in.** When both players select Ready or time expires, the game uses the latest plan it has acknowledged for each player. A manual unit without an order waits. An automated unit’s script chooses one order from what the unit could see at the start of the turn. Opposing orders remain hidden until planning ends for everyone. Once a player selects Ready, they cannot revise their plan.
 3. **Movement.** Each move order specifies a path. At each step, all moving units simultaneously attempt to advance one cell. A manually controlled unit can take several steps along a single path in one turn. After its last step, it stays in place.
 4. **Hits.** For each effect, the game checks actual unit positions at the relevant moment to determine who is hit. Both sides get to carry out all valid actions for the turn, even if their units take lethal damage.
-5. **Outcome.** The game adds up damage from all hits and applies it simultaneously. Only then does it reduce fireteam strength, remove defeated units and check the [victory conditions](game-design.md). For the first test, capturing both HQs in the same turn results in a draw.
+5. **Outcome.** The game adds up damage from all hits and applies it simultaneously. Only then does it reduce the attack power of damaged Orc groups, remove defeated units and check the [victory conditions](game-design.md). For the first test, capturing both HQs in the same turn results in a draw.
 
 These calculations give neither side priority. On screen, both sides move together. Swap the two sides, rotate the board and orders by 180°, then rotate the result back. The outcome should be the same.
 
@@ -74,7 +74,7 @@ For these tests, the effect can hit any unit on C3. This isolates timing from fr
 | Case | Expected outcome for the first test |
 | --- | --- |
 | Two units deal lethal damage to each other | Both attacks land. Both units die. |
-| A fireteam attacks and loses some members | The attack uses its strength before casualties. The reduction takes effect next turn. |
+| An Orc group attacks and takes damage | The attack uses the group’s strength before it took damage. The reduction takes effect next turn. |
 | A moving unit takes a lethal hit on its starting cell | It completes its movement. The replay shows the hit at the start and the death at the end. |
 | A script detects an opponent in the fog | The script receives its unit’s own view without opposing orders. The player uncovers only the area along the actual path under the usual movement rules. |
 | Time runs out with orders missing for some units | The game keeps the orders it acknowledged. Manual units without orders wait. Scripts choose orders from each unit’s view at the start of the turn. Selecting Ready earlier gives no advantage. |
@@ -82,10 +82,10 @@ For these tests, the effect can hit any unit on C3. This isolates timing from fr
 ## Questions for future tests
 
 - **Orcs.** Do we count the Orcs in a horde before or after movement? When do offspring appear relative to movement and damage? Can they save the HQ if the last adult Orc dies? What if a new Orc would appear in the same cell another unit tries to enter?
-- **Humans.** Does regrouping change fireteam strength before attack damage is calculated or only on the next turn? What happens if the fireteams also take losses?
+- **Orc groups.** If damage weakens a group, does it also affect the surrounding horde? Who counts if offspring appear nearby on the same step?
 - **Phantoms.** If a Phantom has a limited lifespan, can it still strike on its last turn? When does a Phantom lock onto its target? How do movement, loss of sight and defense affect a guaranteed hit? What does the player learn about a hidden attacker?
 - For the first test, a script chooses one order based on the board at the start of the turn. If an automated unit can take multiple actions, decide which steps refresh its view, when it spends tokens and how much a failed order costs.
 - Diagonal movement, different speeds, forced movement and repeated collisions need separate examples.
 - If a skill can interrupt an action, specify which unfinished actions it cancels and how to handle two actions that interrupt each other.
-- Test how traps, defense, healing, regrouping and the simultaneous destruction of fortifications interact. Decide separately how players select targets in the fog.
+- Test how traps, defense, healing and the simultaneous destruction of fortifications interact. Decide separately how players select targets in the fog.
 - For online matches, define what happens if a player disconnects, a final edit arrives late or a plan is sent twice. The outcome should be reproducible from the initial state and both accepted plans.

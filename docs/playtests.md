@@ -45,6 +45,17 @@ Use the [movement and damage proposal](turn.md). For the [area test](turn.md#are
 
 **Record the result.** For each version, record the positions after each step and what the players could explain. Also measure planning time and how often the same blockage recurs. We haven’t tested these choices with players yet.
 
+## Orc groups and hordes
+
+Test how a unit’s health and the presence of other Orcs affect its attack. Keep the target, distance and order fixed. Run the same group through four cases.
+
+| Group condition | Alone | In a horde |
+| --- | --- | --- |
+| Full health | Record the original attack power | Identify the advantage the horde gives the group |
+| After taking damage | The group deals less damage than at full health | Check the loss of attack power with the same neighbors. Record separately whether their strength changed. |
+
+If neighbors also lost strength, check how the game calculates [horde strength](races.md). Repeat with an individual fighter who lacks this trait under the same conditions.
+
 ## When preset storage is ready
 
 - **Saved presets.** Save a squad preset and a script for each starting race. Add a fourth race without changing existing costs. At the same budget, all three presets must still load with the original units, skills and scripts. The fourth race must also be selectable.
