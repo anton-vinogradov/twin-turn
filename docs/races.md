@@ -8,13 +8,15 @@
 
 Each player chooses a race for their own squad independently. The initial roster includes Orcs, Humans, and Phantoms, with room for more races later. Each race has its own skills alongside those available to everyone.
 
+**First browser match.** Humans face Orcs with the same orders and stats. The horde’s belief belongs to a later playtest. Phantoms sit this one out. When we return to them, the T’au are a reference for how advanced technology might reward coordination at range. Their own look and rules are still open.
+
 ### Humans · Predictable behavior
 
 Humans use familiar technology and follow straightforward rules. Predictability makes it easier to coordinate the squad. A player can work out how much health a unit would have left after a known amount of damage and trace the cells it would cross if the path were clear. Hidden obstacles and conflicting orders can still disrupt the plan.
 
 ### Orcs · Gather the horde
 
-Orcs are strange even by the standards of this world. When they gather into a horde, even their wildest ideas can work. The same units are stronger as a horde than they are scattered across the board.
+The horde brings together all sorts of Orcs, each stranger than the last. There’s a certain charm to their madness. Hand them two things that could never work together and they’re already arguing over what to name the third. Somehow, together they make it work. The same units are stronger as a horde than they are scattered across the board.
 
 Some Orc units are groups of fighters. A group occupies one cell and acts on one order. Only these units lose attack power as they take damage. Several units together form a horde.
 
@@ -27,6 +29,8 @@ Phantom technology is far ahead of anything the other races have. It lets them s
 We still need to choose the vulnerabilities, the conditions for a guaranteed hit and what can prevent it. The player has to judge when waiting for a better opportunity becomes too costly.
 
 ## Faith of the horde
+
+When enough Orcs gather and believe the same thing, it becomes true. How many have to believe it, which beliefs count and what happens if the horde scatters are open questions.
 
 All Orcs share one faith. An Orc player has no religion to select. The horde expresses its faith through a shared cry.
 
@@ -41,6 +45,8 @@ The [religion examples](religions.md#orcs) explore how that call and response mi
 ## How the races look
 
 The [cover](art/twin-turn.png) is an early concept. When we design the units for each race, we’ll update the characters on the cover. For Humans, try asking players what each piece of equipment does just by looking at it.
+
+Alongside the Orc chief and fighters is a mechanic in a red helmet and copper goggles. **An idea for later.** Let the mechanic wire a radio into the field kitchen. The chief calls the fighters to dinner. “On our way!” comes the chorus from the pot. That’s how the rumor started that Orcs eat each other.
 
 ## Ideas to test
 
