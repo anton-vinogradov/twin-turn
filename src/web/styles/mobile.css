@@ -1,0 +1,128 @@
+@media(max-width:1100px){
+  #game{--edge:2.2vw}
+  nav{gap:4px}
+  nav .trailer-link{margin-right:0}
+  nav button{width:38px;height:38px}
+  .stats .health{display:none}
+  .stats b{margin-left:auto}
+  #north{right:2vw}
+  .hint{font-size:15px}
+  #dock .counter{font-size:15px}
+}
+@media(max-width:950px){nav .trailer-link{width:38px;padding:0}nav .trailer-link span{display:none}}
+@media(max-aspect-ratio:11/10), (max-width:740px) and (orientation:portrait){
+  #game{--safe:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--edge:4vw;
+    --usable:calc(100dvh - var(--safe) - var(--bottom));
+    --field:min(calc(100vw - 42px),calc(var(--usable) - 305px),660px);
+    --top:calc(var(--safe) + (var(--usable) - var(--field) - 155px)*.87);
+    min-height:calc(570px + var(--safe) + var(--bottom))}
+  .sky{top:calc(var(--safe) + 35px);bottom:auto;height:calc(var(--top) - var(--safe) - 33px);background-size:100% 100%,100% max(50vw,100%);background-position:center,center 27%;background-image:linear-gradient(#050c15b5,transparent 25%,#040c1333 53%,#06101a 99%),url(../art/sky.webp)}
+  .embers{background:radial-gradient(ellipse at 30% 60%,#17384c44,transparent 66%)}
+  header{top:calc(var(--safe) + 5px);height:44px}
+  .logo{font-size:clamp(16px,4.2vw,27px)}
+  nav{gap:0}
+  nav button,nav .trailer-link{background:none;border:0;width:clamp(34px,9vw,44px);height:43px;padding:0;font-size:16px}
+  nav .trailer-link span{display:none}
+  nav .trailer-link .icon{width:1.28em}
+  .clock{top:calc(var(--safe) + 58px);width:clamp(124px,32vw,200px);clip-path:polygon(0 0,100% 0,100% 84%,90% 100%,10% 100%,0 84%)}
+  .clock-line{height:77px;flex-direction:column;gap:5px;font-size:21px}
+  .divider{display:none}
+  .time{justify-content:center}
+  .side{bottom:auto;top:calc(var(--top) - 86px);width:34%}
+  #north{right:var(--edge)}
+  .identity{gap:6px;margin-bottom:4px}
+  #north .identity{flex-direction:row-reverse;text-align:right}
+  .identity h2{font-size:clamp(18px,5vw,28px)}
+  .identity small{font-size:11px;letter-spacing:.1em;line-height:1}
+  .emblem{width:32px}
+  .stats{display:none}
+  #axes span{font-size:11px}
+  #axes .row{left:-17px}
+  #axes .col{top:-22px}
+  #frame{box-shadow:0 0 0 1px #546978,0 0 0 4px #0e171c,0 0 0 5px #55636c,0 8px 24px #02070cdb}
+  #frame:before,#frame:after{left:-3px;right:-3px;height:3px}
+  #frame:before{top:-3px}#frame:after{bottom:-3px}
+  #dock{height:55px;gap:5px}
+  #dock .primary,#dock .wide{padding:0 .65em;font-size:16px}
+  #dock .counter{font-size:14px;padding:0 .6em;gap:.42em}
+  #dock:has(.yes) .counter span,#dock:has(.soft) .counter span{display:none}
+  .hint{height:60px;font-size:clamp(14px,3.8vw,18px)}
+  .bubble button{min-width:59px;font-size:13px}
+  .bubble.confirm button{min-width:47px}
+  .bubble .icon{font-size:17px}
+  .mark .icon,.mark.alert .icon{min-width:15px;min-height:15px;right:0;top:0}
+  footer{bottom:calc(var(--bottom) + 9px)}
+  footer button{font-size:14px;padding:0 3px}
+  .sheet{font-size:15px;padding:22px 16px}
+  .sheet h2{font-size:21px}
+  .result h2{font-size:32px}
+  .actions{gap:12px}
+  .actions .primary{font-size:14px;min-width:130px;padding:0 12px}
+}
+@media(max-aspect-ratio:11/10) and (max-height:740px){
+  #game{--field:min(calc(100vw - 40px),max(276px,calc(var(--usable) - 288px)));--top:calc(var(--safe) + (var(--usable) - var(--field) - 152px)*.98)}
+  .clock{top:calc(var(--safe) + 52px);width:104px}
+  .clock-line{height:60px;font-size:17px}
+  .side{top:calc(var(--top) - 72px)}
+  .hint{height:49px}
+  footer{bottom:var(--bottom)}
+}
+@media(min-aspect-ratio:11/10) and (max-height:665px){
+  #game{--field:min(53vw,calc(100dvh - 164px));--top:calc((100dvh - var(--field) - 26px) / 2);min-height:350px;--edge:2vw}
+  header{top:3px}
+  .logo{font-size:18px}
+  .clock{top:5px;width:205px}
+  .clock-line{height:36px;font-size:17px}
+  #axes .col{top:-23px}
+  #axes span{font-size:11px}
+  .identity{gap:4px}
+  .stats{display:none}
+  .identity h2{font-size:19px}
+  .hint{height:41px;font-size:13px}
+  #dock{height:42px}
+  #dock .primary,#dock .wide{min-height:39px;font-size:15px;padding:0 .8em}
+  #dock .counter{font-size:13px;padding:0 .6em}
+  #dock:has(.soft) .counter span{display:none}
+  footer{bottom:5px}
+  footer button{font-size:13px}
+  .bubble button{min-height:44px;min-width:49px;font-size:12px}
+  .bubble .icon{font-size:15px}
+}
+@media(max-aspect-ratio:11/10) and (max-height:620px){
+  #game{--top:calc(var(--safe) + 137px);--field:min(calc(100vw - 40px), max(276px, calc(var(--usable) - 280px)))}
+  .logo{font-size:15px;gap:2px}
+  .clock{top:calc(var(--safe) + 47px);width:94px}
+  .side{top:calc(var(--top) - 67px)}
+  .identity h2{font-size:15px}
+  .emblem{width:24px}
+  #dock{height:46px}
+  #dock .counter span{display:none}
+  #dock .primary{min-height:44px}
+  .hint{height:47px;font-size:13px}
+}
+@media(min-aspect-ratio:11/10) and (max-width:760px){
+  #game{--edge:1vw}
+  nav button,nav .trailer-link{width:32px;border:0;background:none}
+  .logo{font-size:15px}
+  #north{right:1vw}
+  .identity{flex-direction:column;align-items:flex-start}
+  #north .identity{align-items:flex-end;text-align:right}
+  .identity h2{font-size:16px}
+  #dock .counter span{display:none}
+}
+@media(min-aspect-ratio:11/10) and (max-height:500px){
+  #game{--field:min(53vw,max(224px,calc(100dvh - 141px)));--top:calc((100dvh - var(--field) - 19px)/2);min-height:370px}
+  .clock{top:2px;width:180px}
+  .clock-line{height:29px;font-size:16px}
+  header{height:38px}
+  .hint{font-size:11px;height:36px}
+  #dock .counter span{display:none}
+  #dock .primary,#dock .wide{font-size:12px}
+  #dock .counter{font-size:12px;padding:0 3px}
+  #dock{gap:4px;height:37px}
+  .stats,.divider{display:none}
+  #dock .soft:not(.wide){height:36px;width:32px}
+  .bubble button{min-width:45px;padding:4px 5px}
+  .inspect{min-width:0;font-size:11px}
+  .mark .icon,.mark.alert .icon{min-width:12px;min-height:12px}
+}

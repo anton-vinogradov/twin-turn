@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080e13">
+  <meta name="description" content="Twin Turn — two commanders, one simultaneous turn. Play a short tactical duel against the machine.">
+  <title>Twin Turn</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2356e8ff' d='M1 4h19L6 36v-22H1zM39 36H20L34 4v22h5z'/%3E%3C/svg%3E">
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <main id="game">
+    <div class="sky"></div><div class="embers"></div>
+    <header>
+      <div class="logo"><svg viewBox="0 0 54 42" aria-hidden="true"><path fill="#f3fbff" d="M5 4h24l-4 9h-5l-9 22-6-10 5-12H1z"/><path fill="#ffb238" d="M31 4h22l-4 9H37L26 39l-6-10z"/></svg><i>TWIN <b>TURN</b></i></div>
+      <nav id="controls"></nav>
+    </header>
+    <section class="clock" id="clock">
+      <div class="clock-line"><div id="turn"></div><span class="divider"></span><div class="time"><span id="time-icon"></span><span id="time"></span></div></div>
+      <div class="time-track"><div id="gauge"></div></div>
+    </section>
+    <section id="south" class="side south"></section>
+    <section id="north" class="side north"></section>
+    <div id="console">
+      <div id="frame">
+        <div class="board">
+          <div class="terrain"></div><div id="grid"></div><div id="axes"></div>
+          <div id="figures"></div>
+          <svg id="paths" viewBox="0 0 500 500" aria-hidden="true"></svg>
+          <div id="marks"></div><div id="effects"></div>
+          <div id="context"></div>
+        </div>
+      </div>
+      <div class="hint" id="hint" role="status"></div>
+      <section id="dock"></section>
+    </div>
+    <footer><span id="foot-left"></span><span id="foot-right"></span></footer>
+  </main>
+  <dialog id="modal"></dialog>
+  <template id="trailer-en">TRAILER-EN</template>
+  <template id="trailer-ru">TRAILER-RU</template>
+  <script>/* SCRIPT */</script>
+  <template id="licenses">FONT-LICENSES</template>
+</body>
+</html>

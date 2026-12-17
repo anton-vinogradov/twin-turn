@@ -4,7 +4,7 @@
 
 ## Development stages
 
-**Stage 1 complete.** The [first battle](first-battle.md) runs from recorded plans. **Next up** is a browser match [against a bot](bot.md) on the same board. The player will be able to edit orders and finish a match. There’s no interactive build yet.
+**Stage 2 · [v0.1.0](release-0.1.md).** Lead the Humans against [bot-controlled Orcs](bot.md) in a browser. Each side has three fighters and an HQ on a 7 × 7 board. The [5 × 5 replay](first-battle.md) still checks the same turn rules. **Next up** are fog of war and scouting.
 
 This is a proposed order of work. Each stage adds to the last. Keep the previous checks running. The [core design](game-design.md) describes the full game. A test may isolate a smaller part of it.
 
@@ -52,7 +52,7 @@ Keep [balance values](balance.md) and [implementation details](architecture.md) 
 ## Develop the game
 
 - [How we make decisions](decisions.md) covers proposing, testing and adopting one rule at a time.
-- [Architecture](architecture.md) describes the proposed interfaces and what to check after a change.
+- [Architecture](architecture.md) maps the current modules, planned interfaces and checks for each change.
 - [Contributing](../CONTRIBUTING.md) covers issues, pull requests and the [project license](../LICENSE.en.md).
 
 English is the primary project language. Each page links to its Russian counterpart. Update both in the same change.

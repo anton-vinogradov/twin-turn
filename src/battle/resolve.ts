@@ -47,7 +47,7 @@ export function resolveTurn(
   checkStart(state, rules)
   const orders = collectOrders(state, plans, rules)
   const moves = [...orders.values()].filter(order => order.kind === 'move')
-  const movement = resolveMovement(rules.board, state.pieces.toSorted(byId), moves)
+  const movement = resolveMovement(rules.board, [...state.pieces].sort(byId), moves)
   const effects = resolveEffects(movement.pieces, orders, rules)
   const next = { completedTurns: state.completedTurns + 1, pieces: effects.pieces }
   return {

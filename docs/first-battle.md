@@ -2,7 +2,7 @@
 
 **English** · [Русский](ru/first-battle.md) · [Development stages](README.md#development-stages)
 
-**Implemented in stage 1.** The [recorded plans](../src/scenarios/first-battle.ts) exercise the rules below. The next stage replaces one plan with the player’s choices and the other with the [bot’s](bot.md). This small case does not measure the length or balance of a full match.
+**Stage 1 · recorded battle.** The [recorded plans](../src/scenarios/first-battle.ts) still check the rules below. The [browser match against a bot](bot.md) uses the same rules with a larger board and squads. This small case does not measure the length or balance of a full match.
 
 ## Replay the battle
 

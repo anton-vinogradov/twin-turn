@@ -4,9 +4,22 @@
 
 A player should be able to read the plan from a screenshot. Both halves of the board fit in portrait view, with the opponent at the top. An icon on each friendly unit shows its order. Tap the unit to see its actions right beside it.
 
-**First browser match.** Use the [small board and three orders](first-battle.md#one-turn). Show health, unassigned units, confirmed orders, routes or targets, time remaining and the turn count. Reuse the editing flow below. The larger example adds fog, scripts and skills for later tests.
+## Browser match
 
-## Read the board
+**v0.1.0 · provisional controls.** In the [match against the bot](bot.md), you command the blue fighters. Tap an Orc or either HQ to inspect it. You can study the board before the [planning clock](balance.md#first-battle-values) starts.
+
+1. Select a blue fighter to start the first countdown. **Orders** cycles through fighters marked **!** who still need an order. Once all have orders, it cycles through the whole squad.
+2. Choose **Move**, **Attack** or **Defend** beside the fighter. Follow the hint below the board. Tap a highlighted cell to preview a route or an attack. Defense needs no target.
+3. If several routes reach the same cell, use **Other route** to cycle through them. To step out and back, choose the fighter’s own cell.
+4. Tap the target again or tap **Confirm** beside it or below the board. The order icon changes on the fighter. To replace the order, select that fighter again. **Cancel** discards the preview. **Clear** removes the confirmed order.
+
+**Ready** or the deadline [locks the plan](turn.md#orders-and-the-timer). Both squads move together, then attacks land. **Skip** ends playback early. Each new countdown starts after playback. Opening a dialog, watching a replay or hiding the tab pauses the planning clock in this local match.
+
+**Battle log** lists completed turns, newest first. Check why a fighter stopped, which attacks missed and how much damage a shield absorbed. Replay a turn without changing the current plan. **New battle** resets the board and clears the log after confirmation. The top bar offers help, pause, sound, language and the trailer. During planning, Esc closes the selection or pauses the match if nothing is selected.
+
+**Route order.** Prefer paths with a free first step. Break ties by stepping forward, then sideways toward the center, sideways away, then back. In the center column, left precedes right. An occupied cell may clear during the turn. [Compare two paths to one cell](playtests.md#two-paths-to-one-cell).
+
+## Mockup for later stages
 
 Here’s one layout to try on turn seven. The board has 9 × 14 cells. In this example both HQ locations are known. The opponent’s HQ is on E2 and yours is on E13. Fog still hides parts of both halves. A hidden HQ should leave no marker.
 
@@ -34,7 +47,7 @@ We used one unit type with 5 health to see whether players can distinguish order
 - Defense reduces damage for the current turn. Each manual Scout can analyze a visible enemy once per match to learn its skills after the turn. The automated Scout in this example grants the nearest ally a shield on death.
 - Tapping the timer simulates the deadline. Ready locks the plan immediately. Returning to the example lets us try another plan. The mockup stops before combat resolution.
 
-## Change an order
+### Change an order
 
 1. Tap a manual Scout. For this example, movement, attack, defense and analysis appear in an arc beside the Scout. The current action is highlighted. A separate control clears the order. The menu opens toward free space near the edge of the board.
 2. Tap an action to see [its limits and effects](skills.md). Choose a destination or target if needed. A dashed preview shows the change. The icon on the unit still shows the assigned order.
@@ -42,7 +55,7 @@ We used one unit type with 5 health to see whether players can distinguish order
 
 **Timer test.** Start replacing the shield on D11 with analysis. Let time expire before confirming. D11 still defends, F12 skips and E7 follows its script. Repeat after explicitly clearing the shield. Now D11 also skips. [Orders and the timer](turn.md#orders-and-the-timer)
 
-## What the player knows
+### What the player knows
 
 The opponent is playing Phantoms. Analysis confirmed the Faithful on turn six. The Phantom on G6 has 3 of 4 health. Its skills are unknown. Tapping the figure shows possible skills and marks only those confirmed by scouting.
 
@@ -50,7 +63,7 @@ The dashed marker on H4 records a sighting on turn five. The warning on E8 recor
 
 The player learns about terrain along the actual path. The script’s private view must never change route hints, target counts, sounds or replay explanations. [Test route scouting on a small board](playtests.md#scouting-a-route)
 
-## Screenshot test
+### Screenshot test
 
 Hide the descriptions and ask someone to trace the move and attack, find the defender and identify the Scout waiting for orders. Can they tell what happened on H4 and E8 and what’s still unknown?
 

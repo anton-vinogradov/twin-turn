@@ -4,7 +4,19 @@
 
 [Overview](game-design.md) · [Simultaneous turns](turn.md) · [Options](options.md) · [Balance](balance.md) · [Races](races.md)
 
-The [first battle](first-battle.md) and [movement tests](../test/movement.test.ts) run in the engine. The [bot checks](bot.md#checks) are for the next stage. The examples below isolate individual rules and may use different values. Model results and player feedback are separate.
+The [first battle](first-battle.md), [movement tests](../test/movement.test.ts) and [bot checks](bot.md#checks) run in the engine. The examples below isolate individual rules and may use different values. Model results and player feedback are separate.
+
+## Two paths to one cell
+
+Start a [browser match](bot.md) in v0.1.0. Order D5 → C5 and B6 → B5 → C5. Leave the third fighter idle. Tap Ready. Start over and use [Other route](screen.md#browser-match) to send the second fighter through C6 instead.
+
+**Expected and reproduced in the engine.** The first fighter reaches C5 on step one. The second stops on B5 or C6 on step two because C5 is already occupied. The bot’s attack on D5 misses in both runs. Check whether a player can explain the stop from the replay and distinguish it from [two fighters arriving together](conflicts.md#move-01).
+
+## Editing at the deadline
+
+On turn one, confirm defense on D5. Preview an attack on D3 and let the [clock](turn.md#orders-and-the-timer) run out. Start over and use **Clear** to remove defense before previewing that attack. On the third run, confirm the attack in time.
+
+**Expected and reproduced in the engine.** The bot always attacks D5. With the shield still assigned, both fighters keep 3 health. After clearing it, D5 has 1 health and D3 has 3. After confirming the replacement, both have 1. Check that the icon on the fighter shows which order is in force while the player edits.
 
 ## Small board tests
 

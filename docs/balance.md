@@ -4,11 +4,11 @@
 
 [Overview](game-design.md) · [Options](options.md) · [Simultaneous turns](turn.md) · [Races](races.md)
 
-Use this page to tune values while keeping the rules of a playtest fixed. Record changes to how a mechanic works in [Options](options.md). All numbers below are illustrative.
+Use this page to tune values while keeping the rules of a playtest fixed. Record changes to how a mechanic works in [Options](options.md). The numbers are provisional.
 
 ## First battle values
 
-Use this single set for the [four-turn example](first-battle.md#four-turns-to-replay) and the [first bot](bot.md). Keep it fixed while checking the rules. Other examples have their own values.
+The [recorded battle](first-battle.md#four-turns-to-replay) uses two fighters per side on a 5 × 5 board. The [browser match in v0.1.0](bot.md) uses three per side on a 7 × 7 board to leave room for a flank. Both scenarios use the same combat values. Only the browser runs a planning clock.
 
 | What | Test values |
 | --- | --- |
@@ -16,7 +16,8 @@ Use this single set for the [four-turn example](first-battle.md#four-turns-to-re
 | Movement | 1 or 2 steps |
 | Attack | Range 1 or 2 cells, 2 damage |
 | Defense | Absorb up to 2 damage per turn |
-| Time | 12 shared turns, 30 seconds to plan each turn |
+| Turn limit | 12 shared turns |
+| [Browser timer](screen.md#browser-match) | 30 seconds to plan each turn, warning with 5 seconds left |
 
 ## Parameters to test
 

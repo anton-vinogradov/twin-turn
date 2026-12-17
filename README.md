@@ -2,22 +2,22 @@
 
 **English** · [Русский](README.ru.md)
 
-![A Human squad and three Phantoms face each other across a field of stone tiles.](docs/art/twin-turn.png)
+**[Play in your browser](https://anton-vinogradov.github.io/twin-turn/?lang=en)** · [Download for offline play](https://github.com/anton-vinogradov/twin-turn/releases/download/v0.1.0/Twin-Turn.html) · [Controls](docs/screen.md)
 
-**Two players. One turn.** Twin Turn is a tactical duel against another player or a [bot](docs/bot.md). You plan in secret, then both squads act at once.
+**Two players. One turn.** You send two fighters down the flanks, leaving one alone in the center. If the Orcs take the bait, you can reach their HQ. What if they’re already waiting for you on the wings?
 
-You spot a gap in your opponent’s defenses. Do you send your best fighters straight for their HQ? By the time you find out whether it was a trap, your orders are already in motion.
+[![A match against the bot. Two Humans slip past the Orcs and strike the HQ together.](docs/art/first-strike.gif)](https://anton-vinogradov.github.io/twin-turn/?lang=en)
 
-## Build a squad around your plan
+In the [first release](docs/release-0.1.md), you lead three Humans against three Orcs. The bot has already picked its orders when you select your first fighter. Both squads act at once. Destroy the red HQ or wipe out the Orcs within 12 turns.
+
+## What we have planned for the full game
 
 You both start with the same budget. Every unit and skill is available from your first match. Save a squad you like, then adapt it to the next battle.
 
 Give orders yourself or write scripts for some of your units before the match. In the fog of war, one of them might spot an opponent you can’t see yet. What would you trust it to do on its own?
 
-## Choose a side
-
 - **Humans** rely on familiar technology. How will you use it to outsmart a stronger or stealthier opponent?
-- **Orcs** multiply during battle. Once they gather into a horde, they grow stronger and their wildest ideas start to work.
+- **Orcs** multiply during battle. When enough of them gather and believe the same ridiculous idea, it comes true.
 - **Phantoms** use advanced technology to hide and strike with certainty. Their rivals must find the weakness behind that advantage.
 
 ## Inside Twin Turn
@@ -34,13 +34,9 @@ Follow a match from bidding to victory in the [core design](docs/game-design.md)
 
 ## Follow development
 
-The [first battle](docs/first-battle.md) runs in the terminal. With Node.js 24 you can replay four turns from the repository root without installing packages.
+Fog of war and scouting are next. We plan to release on iPhone first, then Android. You can already try the browser version on your phone. We’re keeping the [first cover sketch](docs/art/twin-turn.png) for the next round of faction design.
 
-```sh
-node tools/replay.ts
-```
-
-The next step is a browser match against a bot. We plan to release on iPhone first, then Android. The cover is concept art.
+[Build the game](docs/release-0.1.md#rebuild) · [Replay the first battle in a terminal](docs/first-battle.md) · [Trailer storyboard](docs/release-0.1.md#the-first-trailer)
 
 [Suggest an idea](https://github.com/anton-vinogradov/twin-turn/issues/new/choose) · [Contribute](CONTRIBUTING.md)
 

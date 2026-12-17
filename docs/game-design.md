@@ -2,7 +2,7 @@
 
 **English** · [Русский](ru/game-design.md) · [Design guide](README.md)
 
-Version 0.19 · Project foundations
+Design revision 0.19 · Full game · [Current browser release](release-0.1.md)
 
 Revisit a core premise only when we can explain what we got wrong and record the reason in the [decision log](decisions.md). Keep candidate rules in [design options](options.md) and tunable values in [balance](balance.md).
 
@@ -16,7 +16,7 @@ The [basic tactics](tactics.md) should make sense in the first match. With exper
 
 Both players start with the same budget. How you spend it determines what your squad can do and what you can learn about your opponent. Each turn, you use that knowledge to anticipate their plan while they anticipate yours. Both plans play out together. What you see changes your next decision.
 
-The first target is iPhone in portrait orientation. We plan to test the mechanics in a browser and share game logic to keep the Android port inexpensive. English is the primary project language. The first release supports both English and Russian.
+The first mobile target is iPhone in portrait orientation. We test the mechanics in a browser and plan to share game logic to keep the Android port inexpensive. English is the primary project language. The first release supports both English and Russian.
 
 ## Match setup
 

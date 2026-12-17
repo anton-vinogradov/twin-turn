@@ -74,6 +74,8 @@ In each row, test the same effect on C3 with three different timings. Units from
 
 ## What the player sees
 
+These are goals for the full game. The [browser match](screen.md#browser-match) uses an open board and a log of completed turns.
+
 - **Before resolution**, the [battle screen](screen.md) shows the timer, order icons, chosen paths and targets. A distinct frame marks automated units without revealing which order a script will choose. The game can highlight conflicts between known friendly orders. Hidden obstacles, opposing plans and the script’s private view do not affect these hints.
 - **During resolution**, all visible units move together. Markers appear only for hits the player is allowed to see. When one of the player’s units stops, the rest of its path fades.
 - **After the turn**, the player can see damage to visible targets, replay the turn step by step and select a unit for a short explanation. Examples include “Step 2. Two units tried to enter C3” and “You ended the turn on C4.” If the explanation would reveal hidden information, “Path interrupted” is enough. The replay uses the visibility each player had at the time of each event.

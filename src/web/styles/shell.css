@@ -1,0 +1,36 @@
+@font-face{font-family:Russo;src:url(../../../node_modules/@fontsource/russo-one/files/russo-one-latin-400-normal.woff2)}
+@font-face{font-family:Russo;src:url(../../../node_modules/@fontsource/russo-one/files/russo-one-cyrillic-400-normal.woff2);unicode-range:U+0400-052F}
+@font-face{font-family:Exo;src:url(../../../node_modules/@fontsource-variable/exo-2/files/exo-2-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Exo;src:url(../../../node_modules/@fontsource-variable/exo-2/files/exo-2-cyrillic-wght-normal.woff2);font-weight:100 900;unicode-range:U+0400-052F}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--cyan:#5be6ff;--red:#ff6946;--gold:#ffbf4a;--white:#f4f8fc;--panel:#07121df5;--line:#9cbac95c;--display:Russo,Impact,sans-serif}
+body{margin:0;color:var(--white);background:#070e15;font:550 16px Exo,Arial,sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+button{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;outline-offset:-3px;border:0;background:none;margin:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:.55em;transition:background-color .12s,filter .12s}
+button:disabled{cursor:default}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--gold)}
+.icon{width:1.28em;height:1.28em;flex:none;vertical-align:middle}
+h2{font:400 27px var(--display);margin:0;text-transform:uppercase}
+.south{--team:var(--cyan);--light:0,201,255}
+.north{--team:var(--red);--light:255,63,24}
+#game{--field:min(calc(100dvh - 232px),52vw,850px);--edge:clamp(22px,3vw,74px);--top:calc((100dvh - var(--field) - 30px) / 2);--tile:calc(var(--field) / var(--n));position:relative;isolation:isolate;width:100%;height:100dvh;min-height:520px;overflow:hidden}
+.sky,.embers{z-index:-1;position:absolute;inset:0;pointer-events:none}
+.sky{background:linear-gradient(to bottom,#010913cf,transparent 16%,transparent 55%,#050f1acc 84%,#050b10 100%),url(../art/sky.webp) center center/100% 100%}
+.embers{background:linear-gradient(90deg, #003a541f,transparent 25%,#09111b55 50%, transparent 75%,#5c160a0d)}
+header,footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+header{height:48px;top:21px}
+.logo{display:flex;align-items:center;gap:.24em;font:400 clamp(23px,2.1vw,36px)/1 var(--display);letter-spacing:-.025em;filter:drop-shadow(0 2px 6px #030b13)}
+.logo svg{width:1.6em}
+.logo i{font-style:normal;transform:skewX(-11deg)}
+.logo b{color:var(--gold);font-weight:400}
+nav{display:flex;align-items:center;gap:6px}
+nav button,.quit,.soft{border:1px solid var(--line);background:#0b141fd9;font-weight:700;width:43px;height:43px;border-radius:4px}
+nav .trailer-link{width:auto;padding:0 15px;color:var(--gold);border-color:#cf994952;background:linear-gradient(130deg,#372618f5,#181b21db);margin-right:6px}
+nav .trailer-link .icon{width:1em}
+footer{bottom:20px;pointer-events:none}
+footer button{pointer-events:auto;font-weight:600;height:45px;padding:0 8px;color:#c0d0db}
+footer .icon{color:#8eacbf}
+@media (hover:hover){
+  button:hover{filter:brightness(1.25)}
+  nav button:hover,.bubble button:hover,button.soft:hover,.quit:hover{background-color:#223c51}
+}
+button:active{filter:brightness(.85)}

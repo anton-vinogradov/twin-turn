@@ -3,14 +3,21 @@
   "private": true,
   "type": "module",
   "license": "SEE LICENSE IN LICENSE.md",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "test": "node --test test/*.test.ts",
     "replay": "node tools/replay.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build": "node tools/build.ts"
   },
   "devDependencies": {
+    "@fontsource-variable/exo-2": "5.3.1",
+    "@fontsource/russo-one": "5.3.1",
     "@types/node": "24.10.1",
+    "esbuild": "0.27.4",
     "typescript": "5.9.3"
-  }
+  },
+  "version": "0.1.0"
 }

@@ -2,7 +2,7 @@
 
 **English** · [Русский](ru/questions.md) · [Design guide](README.md)
 
-The [first battle](first-battle.md) runs with trial rules. We can connect the [bot](bot.md) next. Address the remaining questions at the [stage](README.md#development-stages) that needs each answer.
+The [first battle](first-battle.md) and the [browser match against a bot](bot.md) share trial rules. Before adding fog, decide what each side can see and remember. Address the remaining questions at the [stage](README.md#development-stages) that needs each answer.
 
 ## What should decide a match?
 
