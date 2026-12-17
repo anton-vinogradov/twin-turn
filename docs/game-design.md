@@ -2,7 +2,7 @@
 
 **English** · [Русский](ru/game-design.md) · [Design guide](README.md)
 
-Version 0.17 · Project foundations
+Version 0.18 · Project foundations
 
 Revisit a core premise only when we can explain what we got wrong and record the reason in the [decision log](decisions.md). Keep candidate rules in [design options](options.md) and tunable values in [balance](balance.md).
 
@@ -11,6 +11,8 @@ Revisit a core premise only when we can explain what we got wrong and record the
 Twin Turn is a tactical duel. A match should take **10–30 minutes** from setup to the result. All gameplay options are available from the first match. There is no grind. Players can save presets and scripts between matches.
 
 **Easy to start, hard to master.** A newcomer should be able to play a full match with manual orders and no custom scripts or presets. Squad building, reading an opponent, tactical play, writing scripts and adapting during battle can each decide the outcome.
+
+The [basic tactics](tactics.md) should make sense in the first match. With experience, players learn when to break from a familiar plan, how to combine exceptions to the rules and how to spot an opponent doing the same.
 
 Both players start with the same budget. How you spend it determines what your squad can do and what you can learn about your opponent. Each turn, you use that knowledge to anticipate their plan while they anticipate yours. Both plans play out together. What you see changes your next decision.
 

@@ -19,6 +19,7 @@ Keep [balance values](balance.md) and [implementation details](architecture.md) 
 
 | Question | Read |
 | --- | --- |
+| When should I change my plan? How can abilities interact? | [Basic tactics](tactics.md) |
 | How do Orcs, Humans and Phantoms play differently? | [Races](races.md) |
 | How might two plans play out together? | [Simultaneous turns](turn.md) |
 | Which conflicts have an agreed outcome? | [Permanent and temporary rules](conflicts.md) |

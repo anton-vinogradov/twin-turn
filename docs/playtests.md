@@ -92,6 +92,21 @@ Use the [proposed skill rules](skills.md) for these checks. Each row describes a
 | Repeatable skill invokes a single-use skill | The spent charge stays unavailable on the next attempt. Only the owner sees why. |
 | Both last units die together | Each on-death effect triggers once. Swapping sides preserves final positions, casualties and the outcome. |
 
+## The wounded Scout
+
+**Proposed test for [withdrawal or bait](tactics.md).** Anya attacks C3. A hit would kill Boris’s Scout. Boris orders it from C3 to the empty cell D3. Its only ally stays on E3. Both orders lock before either player sees the other’s plan.
+
+Try one version of [protection on death](skills.md#building-different-versions-of-one-unit). When the Scout dies, an ally sharing an edge with its final cell gains protection for the next turn. Use the proposed [turn sequence](turn.md#from-plan-to-outcome) in all four cases.
+
+| Anya’s attack on C3 | Scout without the skill | Scout with the skill |
+| --- | --- | --- |
+| At finish | C3 is empty. The Scout survives on D3. | Same result. No protection. |
+| At start | The attack hits. The Scout reaches D3 and dies there. | The Scout dies on D3. Its ally on E3 gains protection for the next turn. |
+
+Repeat the last case with the ally on E2 instead. The Scout still dies on D3. The ally is now diagonally across from it and gains no protection.
+
+Put the ally back on E3 and let Anya choose her target again. In one match, she only knows the skill exists. In another, her scouting confirmed it on the previous turn. Is it worth leaving the Scout alive to deny its ally protection? What order would Boris give if he expected her to do that?
+
 ## Orc groups and hordes
 
 Test how a unit’s health and the presence of other Orcs affect its attack. Keep the target, distance and order fixed. Run the same group through four cases.

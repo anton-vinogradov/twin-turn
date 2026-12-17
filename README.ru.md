@@ -28,7 +28,7 @@
 | --- | --- |
 | До боя | [Идея голосования за открытие рас](docs/ru/options.md#открытие-рас) · [Бюджет](docs/ru/options.md#пример-с-токенами) · [Пресеты и расстановка](docs/ru/options.md#расстановка-и-пресеты) |
 | Твой отряд | [Расы](docs/ru/races.md) · [Религии](docs/ru/religions.md) · [Навыки и разведка](docs/ru/skills.md) · [Скрипты и туман войны](docs/ru/game-design.md#управление-юнитами-и-туман-войны) |
-| На поле | [Экран планирования](docs/ru/screen.md) · [Одновременный ход](docs/ru/turn.md) · [Конфликты движения](docs/ru/conflicts.md) · [Условия победы](docs/ru/game-design.md#цель-боя) |
+| На поле | [Базовые тактики](docs/ru/tactics.md) · [Экран планирования](docs/ru/screen.md) · [Одновременный ход](docs/ru/turn.md) · [Конфликты движения](docs/ru/conflicts.md) · [Условия победы](docs/ru/game-design.md#цель-боя) |
 | Правила на проверке | [Варианты](docs/ru/options.md) · [Сценарии проверки](docs/ru/playtests.md) · [Баланс](docs/ru/balance.md) · [Принятые решения](docs/ru/decisions.md) |
 | Разработка | [Интерфейсы компонентов](docs/ru/architecture.md) · [Словарь на двух языках](docs/ru/glossary.md) · [Все разделы](docs/ru/README.md) |
 

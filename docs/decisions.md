@@ -31,6 +31,7 @@ If the game supports both timings, only this skill’s timing and its expected r
 
 | Change | Where it belongs |
 | --- | --- |
+| Explore when a player might choose to sacrifice a wounded unit. | [Tactics](tactics.md). Link to the skills involved and [check them separately and together](playtests.md#the-wounded-scout) before tuning their values. |
 | Give both players more time to plan. | [Balance](balance.md). Only the number of seconds changes. |
 | Try a different outcome for a blocked move. | [Temporary rules](conflicts.md#temporary-rules) and a [repeatable scenario](playtests.md). |
 | Try a different sequence for damage and movement. | [Turn resolution](turn.md). Check every affected permanent rule. |
