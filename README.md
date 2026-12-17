@@ -4,7 +4,7 @@
 
 ![A Human squad and three Phantoms face each other across a field of stone tiles.](docs/art/twin-turn.png)
 
-**Two players. One turn.** Twin Turn is a tactical duel. You plan in secret, then both squads act at once.
+**Two players. One turn.** Twin Turn is a tactical duel against another player or a [bot](docs/bot.md). You plan in secret, then both squads act at once.
 
 You spot a gap in your opponent’s defenses. Do you send your best fighters straight for their HQ? By the time you find out whether it was a trap, your orders are already in motion.
 
@@ -22,7 +22,7 @@ Give orders yourself or write scripts for some of your units before the match. I
 
 ## Inside Twin Turn
 
-Start with the [core design](docs/game-design.md) for a walk through a match, or see [which rules we still need](docs/questions.md) to play one from start to finish.
+Follow a match from bidding to victory in the [core design](docs/game-design.md). The [development stages](docs/README.md#development-stages) show what we plan to build next and [what remains open](docs/questions.md).
 
 | Explore | Go straight to |
 | --- | --- |
@@ -34,7 +34,7 @@ Start with the [core design](docs/game-design.md) for a walk through a match, or
 
 ## Follow development
 
-Twin Turn is in design. The cover is concept art. There’s no playable build yet. We plan to test battles in a browser, then launch on iPhone in English and Russian. Android is next.
+Twin Turn is in design. The cover is concept art. There’s no playable build yet. We plan to play the [first battle](docs/first-battle.md) against a bot in a browser, then launch on iPhone in English and Russian. Android is next.
 
 [Suggest an idea](https://github.com/anton-vinogradov/twin-turn/issues/new/choose) · [Contribute](CONTRIBUTING.md)
 
