@@ -43,7 +43,7 @@ Points for control would give players a reason to advance even if the position i
 
 ## Agreeing on match settings
 
-The [first playtest](game-design.md#match-setup) limits chance to the opening votes and bids. A skill with a stated chance of success could be an exception later. Would that risk create a choice worth making before the turn?
+The [starting budget](game-design.md#match-setup) is the first numerical setting. The race vote and planning time are proposals. Test setup separately from a battle with prepared squads. For now, only votes and bids involve chance. We could later test whether a skill with a stated chance of success gives players a worthwhile choice.
 
 ### Revealing races
 
@@ -55,9 +55,9 @@ The [first playtest](game-design.md#match-setup) limits chance to the opening vo
 | Yes / No or No / Yes | Flip one fair coin. Heads reveals both races, tails keeps both hidden. |
 | Yes / Yes | Reveal both races. This is an assumption for the test. |
 
-**If both races are revealed**, players choose their races in secret during the same step. Once both choices are locked, show them together. Only then do players bid on the budget. The game shows the races alone. It reveals no religion or skill choices, though knowing the opponent plays Orcs lets a player infer their [shared faith](races.md#faith-of-the-horde).
+**Reveal.** Both players choose their races in secret. Once both choices are locked, show the races together, then take budget bids. The game reveals no skills or beliefs, though a player facing Orcs can infer their [shared faith](races.md#faith-of-the-horde).
 
-**If both races stay hidden**, go straight to the usual budget bids. Players choose their races independently as before.
+**Keep hidden.** Go straight to the budget bids. For this test, both players lock their races in private once the budget is known. The game keeps those choices hidden throughout setup.
 
 ### Example token bids
 
@@ -72,12 +72,10 @@ If both players bid the same amount, the outcome is already known. We still need
 
 ### When to submit bids
 
-The token budget is the first numerical setting. Planning time could be the second. If we test both, compare two ways to collect the bids.
+If we add planning time as the second numerical setting, compare two ways to collect bids. In both tests, keep each bid private until both players have confirmed it.
 
 - **One at a time.** Both players bid on the budget, see the result and then bid on planning time.
-- **Together.** Both players submit both numbers in private. Once both players confirm, the game resolves each setting separately.
-
-In either test, the proposed race vote and any reveal happen before the numerical bids.
+- **Together.** Both players submit both numbers at once. The game resolves each setting separately.
 
 ### How players might choose their bids
 
@@ -85,7 +83,11 @@ Will players bid exactly what they want or deliberately shift the range? Suppose
 
 ## Building a squad
 
+**Setup test.** Once both players have a budget and a race, each locks in a faith where there’s a choice. In matches with revealed races, each player can then [buy information about the opponent’s faith](skills.md#when-to-pay-for-information) or pass. Both build their squads with the tokens they have left. Once both squads are locked, players deploy them.
+
 ### Example with a budget of 120 tokens
+
+Assume the player has all 120 tokens left and each preset suits their race.
 
 | Preset cost | What the player sees |
 | --- | --- |
@@ -93,12 +95,15 @@ Will players bid exactly what they want or deliberately shift the range? Suppose
 | 120 tokens | The preset is available and uses the entire budget. |
 | 130 tokens | The preset is hidden when building a squad for this match. |
 
-For example, the 90-token preset includes two units at 40 tokens each and one skill at 10. The remaining 30 could buy one more unit for 30 or two skills for 10 and 20. These prices are illustrative.
+The 90-token preset includes two units at 40 tokens each and one skill at 10. The remaining 30 could buy another unit for 30 or two skills for 10 and 20.
+
+Now spend 10 on information first. With 110 tokens left, the 120-token preset disappears. The 90-token preset leaves 20. Loading a preset must preserve earlier purchases and locked choices.
 
 ### Ideas to test
 
 - Show the remaining budget beside each preset so players can compare options before choosing.
 - Apply extra purchases to the current squad only. Update the saved preset only if the player chooses to do so.
+- Check the same squad built by hand and from a preset. What if the player spent everything on skills and has no units to deploy? The minimum requirements for a squad are still open.
 
 ## Skill examples
 
@@ -106,13 +111,11 @@ Both skills are still under discussion. We have yet to decide whether they shoul
 
 ### Full reconnaissance
 
-A possible name for a futuristic setting is “Orbital Scan”.
+**Proposed skill.** Use “Orbital Scan” once per battle. After both sides have carried out their orders, the player receives a snapshot of all enemy units, the HQ, fortifications and traps. Mark the turn of the scan. Later movement in the fog stays hidden. Automated units keep their own vision.
 
-The idea is to reveal everything the opponent has at once. That much information could cost a substantial share of the budget. The exact price is open. We also need to decide whether the scan reveals the opponent’s purchased skills and scripts as well as objects on the board.
+In this test, the scan leaves faith, skills and scripts private. Should a more expensive scan also cover equipped skills or scripts? Compare it with [analysis of a single unit](skills.md#when-to-pay-for-information).
 
-**Proposed playtest.** Once per battle, after both sides have carried out their orders, the player receives a snapshot of the board. It shows the opponent’s units, HQ, fortifications and traps. The snapshot records positions at the time of the scan. Subsequent movement in the fog of war stays hidden. Automated units still see only as far as their scripts allow.
-
-**Pricing options.** The scan could cost a fixed amount or a share of the budget. With percentage pricing, the game would have to recalculate preset costs after the draw. Check how often players buy the scan at different budgets.
+**Pricing options.** The scan could cost a fixed amount or a substantial share of the starting budget. With percentage pricing, recalculate preset costs after the draw. Check how often players buy the scan at different budgets.
 
 ### Area attack
 
@@ -120,17 +123,19 @@ A possible name for a futuristic setting is “Pulse”.
 
 The player selects an area covering several cells. When the skill triggers, a burst deals damage within that area. The shape of the area, the damage and whether players can target cells in the fog of war are still open.
 
-**Proposed playtest.** Pulse follows the [usual attack timing](game-design.md#attack-timing). It hits units inside the chosen area at the end of movement. Compare it with a skill marked “At start” on the [same paths](turn.md#area-effects).
+**Proposed skill test.** Pulse follows the [usual attack timing](game-design.md#attack-timing). It hits units inside the chosen area at the end of movement. Compare it with a skill marked “At start” on the [same paths](turn.md#area-effects).
 
 ### How the skills could work together
 
-At the end of the turn, a scan reveals several enemy units close together. On the next turn, the player must decide whether to target the cells in the snapshot or predict where the squad will move. This lets us test the value of full information in a game with simultaneous turns.
+An end-of-turn scan reveals several enemy units close together. For this example, allow Pulse to target cells in the fog. On the next turn, should the player aim at the last known positions or predict where the squad will move? The scan tells them nothing about the opponent’s next orders.
 
 ## Deployment and presets
 
+**Deployment test.** Each player places their squad on their own side in private. Check that the game highlights the same cells if the opponent moves a hidden unit or trap. Who chooses the terrain and HQ locations? What can players see before buying units?
+
 ### Phone controls · proposed playtest
 
-Players should be able to deploy their squad quickly and fix mistakes easily before the match starts.
+Players should be able to place units quickly and fix mistakes before confirming deployment.
 
 - Place a strip of available units below the board. The board can fill the screen width, and the strip leaves the bottom row visible.
 - Tap a unit in the strip, then tap a highlighted cell. Offer drag and drop as well.
@@ -143,7 +148,7 @@ Store the squad roster and fortification layout separately. A squad preset could
 
 For example, the “Mobile Squad” preset links to the “Center” layout. The preset card shows a preview of the layout and the cost of each part. Tapping “Apply both” loads the squad and places the fortifications. The player can also switch layouts or use the squad alone.
 
-If both purchases come from the same budget and the player can afford the squad alone but not the combined cost, the squad stays on the list. The game shows how many more tokens the layout would require and offers a choice of switching layouts or proceeding without one.
+If both purchases share a budget, check the combined cost against the tokens left after earlier purchases. If the squad alone fits, keep it on the list. Show how many more tokens the layout requires and let the player switch layouts or proceed without one.
 
 ## Skipping a turn
 
@@ -169,9 +174,9 @@ In the [route test](playtests.md#scouting-a-route), a trap on the path might per
 
 ### A fork in the path
 
-An enemy stands beyond a fork on the left. The cell is hidden by the fog of war but lies within an automated unit’s vision. The script spots the enemy and takes the right path. The player sees the terrain revealed along that route. The enemy on the left stays hidden unless movement reveals its cell.
+At the start of the turn, a script can see a hidden enemy on the left. It takes the right path only when the left is occupied. Before resolution, the player’s hints must look the same whichever path the script will take. Afterward the player can infer why it turned right. The cell on the left stays hidden unless movement reveals it.
 
-The reverse can also happen. A skill reveals an enemy in a distant cell to the player. The player can use that information when giving a manual order. If the cell lies outside an automated unit’s vision, its script cannot see the enemy.
+The reverse can also happen. A skill revealed a distant enemy last turn. The player can use that sighting to plan a manual order. If the cell lies outside the automated unit’s vision, its script cannot see the enemy.
 
 ### Scenarios to test
 
@@ -188,12 +193,11 @@ The reverse can also happen. A skill reveals an enemy in a distant cell to the p
 
 - Do fortifications and traps come out of the squad budget, or do they have a separate allowance?
 - Should fortification layouts save trap positions? Should squad presets save units’ starting cells?
-- Does the player use a skill directly, or does a specific unit use it? How often can it be used per battle?
+- If a [squad skill](skills.md#building-different-versions-of-one-unit) is used, does it take up a unit’s action?
 - How should steps count in a script with branches? How should the step count affect the area a unit can see?
 - Do automated units draw action tokens from the starting budget or receive them separately? When do units regain tokens?
 - Can an automated unit take several actions in one turn, spend its tokens over several turns, or both?
-- When a unit leaves a cell, does the terrain remain visible? Can the player still see what happens there?
-- When do opponents first see each other’s squad composition and deployment?
-- Can a player intervene after locking in a plan?
+- What can a stationary unit see? Does fog return when a unit leaves? What stays on the player’s map after a sighting?
+- When does each player first see the opposing squad and its starting positions?
+- Can a player take back [Ready](turn.md#orders-and-the-timer) while the opponent is still planning?
 - Does capturing both HQs on the same turn always result in a draw?
-- Does the HQ have a fixed cell, or does the player choose one during deployment?

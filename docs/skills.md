@@ -2,19 +2,19 @@
 
 **English** · [Русский](ru/skills.md) · [Design guide](README.md)
 
-Players can inspect every ability a unit type could have. Scouting reveals which ones an opponent actually brought to this match. Two units that look alike can carry different skills.
+Players can inspect every ability a unit type could have. Two units that look alike can carry different skills. Scouting can confirm which ones the opponent chose.
 
 **Open question — what information is worth paying for?** First check whether learning something about the opponent changes an order. Then compare three ways of getting that information [in the same situation](playtests.md#scouting-an-opponent).
 
 ## What players can inspect in battle
 
-Players need time to understand both sides’ options before planning ends. They can inspect every skill, even when it’s unavailable. Here’s one way to handle that on the [planning screen](screen.md).
+On the [planning screen](screen.md), players can inspect even an unavailable skill. Here’s one way to do that.
 
 1. Tap one of your manual units. Icons for movement, attack, defense and skills appear beside it. Tapping an automated unit lets you inspect it without issuing orders.
 2. Tap an ability to see its range and area on the board. The details panel shows the cost, remaining uses, conditions, timing and effect. It explains why an ability is unavailable and lets you preview alternatives. Inspection never issues an order or spends tokens.
 3. Confirm an action. Its icon stays on the unit and the board shows the route or target. Closing the preview without confirming preserves the previous order.
 
-An opponent’s panel shows the **possible** skills for that unit type. Scouting marks **confirmed** information separately and shows the turn it was learned. Never show an unknown skill as absent. The number of hidden skills, their readiness and remaining uses may also be private.
+For an opposing unit, distinguish **possible** skills from **confirmed** ones. Show when the player learned each fact. Unknown means the skill might be present. Icon counts, availability, remaining uses and targeting hints must give nothing away. A replay uses only what the player knew at the time.
 
 Open the same panel before a purchase or before loading a preset. A reference guide lists all options outside a match. Inspection works with taps alone, without a long press or hover.
 
@@ -24,11 +24,11 @@ A race trait or a selected skill can change a general rule under a stated condit
 
 A unit that is weak on most turns may still be expensive. When several conditions line up, it could defeat almost the entire opposing squad. The player has to create that opportunity and recognize when to act. A useful test is whether the opponent can spot the danger and disrupt the plan.
 
-**Smaller example to test.** A skill can remove an enemy unit in one action if its health exceeds a threshold. At or below that threshold, the skill has no effect. Would scouting that skill change how the opponent builds a squad?
+**Smaller example to test.** A skill can remove an enemy unit in one action if its health exceeds a threshold. At or below that threshold, the skill has no effect. Would a player still send their healthiest unit forward if analysis confirmed the skill last turn?
 
 ## Building different versions of one unit
 
-A unit can carry repeatable, single-use and on-death skills. Several independent choices shape its loadout.
+Track a skill’s trigger and its number of uses separately. “On death” tells us when the skill triggers. “Once per battle” limits its uses.
 
 | Question | Options to test |
 | --- | --- |
@@ -43,25 +43,29 @@ A unit can carry repeatable, single-use and on-death skills. Several independent
 
 For example, one unit can protect an ally once on command. Another leaves protection behind for an ally when it dies. They share the same appearance. Is it worth finding out which one you face?
 
-For the first test, change skills during squad building and save them in presets. Changing a loadout during battle remains open. Choosing an effect of a purchased skill is a separate decision.
+For the skill test, choose skills during squad building and save them in presets. Changing a loadout during battle remains open. Choosing an effect of a purchased skill is a separate decision.
 
 ## When to pay for information
 
-Players can spend part of their starting budget on information directly or on a skill. Both leave fewer tokens for units. Shared match settings are free to see.
+**Agreed.** Direct purchases and scouting skills draw from the same starting budget as units. Both players know the shared match settings for free. Buying a skill gives the player a way to gather information later.
 
-| Option | What the player buys | What can still change |
+**Purchase test.** Use [revealed races](options.md#revealing-races). Once both players have locked in their faith, compare three ways to learn about the opponent. Keep the option to spend nothing on scouting. Against Orcs, their shared faith is already known. Test interest in their skills instead.
+
+| Purchase | When the player learns something | What can still change |
 | --- | --- | --- |
-| Before battle | An already locked choice such as religion. In this version both players commit to a faith first. | Squad composition and skills bought with the remaining budget. |
-| Analysis skill | A chance to check a parameter or a particular unit’s loadout during battle. | Next turn’s orders. The result arrives after both plans resolve. |
-| A choice of skills | The right to use one of several known skills, such as analysis or protection. | While planning, choose protection if the information is already known. |
+| Information about faith | Immediately, before [building the squad](options.md#building-a-squad). The opponent’s skills haven’t been chosen yet. | Buy units and skills with the remaining tokens. The race and faith stay fixed. |
+| Analysis skill | After both plans resolve on the turn the skill is used. Check one parameter or a particular unit’s equipped skills, as specified by the skill. | Give different orders next turn. |
+| Reserve, a single-use skill | Choose analysis or protection during planning. Analysis gives its result after the turn. | If the answer is already known, choose protection. Once the plan locks, the choice is final. |
 
-Specify what each purchase reveals. A snapshot of enemy positions doesn’t automatically disclose [faith](religions.md), scripts or equipped skills. Analysis never shows pending orders. Itemized costs and the opponent’s unspent budget must not give away purchases.
+**What stays private?** Analysis reveals only the stated facts. If it confirms that a unit carries Reserve, it doesn’t reveal which effect the player picked. The opponent’s pending orders, purchase history and unspent tokens stay private. A [board scan](options.md#full-reconnaissance) shows positions at one moment.
+
+**What if the race is hidden?** A [faith](religions.md) unique to one race gives that race away. For this test, skip the pre-battle sale of faith information for both players. The offers and prices must look the same whichever race the opponent picked. Whether to sell that information in such matches remains open.
 
 ## Testing replacements and deaths
 
-This is a proposal for the first playtest. Values and timing remain open.
+These are proposals for testing skills. Values and timing remain open.
 
-- **Replacement.** Lock the choice with the plan. A single-use skill called Reserve grants one use of analysis or protection. Only the chosen effect occurs. Spend one charge, with no extra action or chain of replacements. Players can’t read the analysis result and switch to protection in the same turn.
+- **Replacement.** Reserve applies only the chosen effect. Spend one charge, with no extra action or chain of replacements. Check that the player cannot read the analysis result and switch to protection in the same turn.
 - **Repeated use.** If we let a repeatable skill invoke a separately purchased single-use skill, it still consumes that one charge. Calling it again cannot restore the charge.
 - **Death.** Collect all on-death effects from units lost in the same phase. Resolve them together before checking victory. Each on-death skill triggers once per death of its owner.
 
