@@ -2,11 +2,11 @@
 
 **English** · [Русский](ru/tactics.md) · [Design guide](README.md)
 
-**First set to try.** A newcomer should be able to pick a plan from the board alone. An experienced player looking at the same board might spot a trap, set one or bluff. Both have access to the same tools from their [first match](game-design.md#game-format).
+**Agreed principle.** A newcomer should be able to pick a plan from the board alone. An experienced player looking at the same board might spot a trap, set one or bluff. Both have access to the same tools from their [first match](game-design.md#game-format).
 
 ## When to change the plan
 
-These are choices players can make with ordinary orders. Any [race](races.md) can try them.
+We’ll start with five tactics. Any [race](races.md) can use all five with ordinary orders.
 
 | Plan | Why choose it? | What might change your mind? |
 | --- | --- | --- |
