@@ -1,8 +1,8 @@
-# What’s missing from a complete match?
+# Open questions by stage
 
 **English** · [Русский](ru/questions.md) · [Design guide](README.md)
 
-The [core design](game-design.md) describes how a match works. These questions are open. Start with the experience we want, then use the examples below to test it.
+The first two [stages](README.md#development-stages) have trial rules. We can start with the [battle calculation](first-battle.md) and connect the [bot](bot.md). Address the remaining questions as the corresponding mechanics come into scope.
 
 ## What should decide a match?
 
@@ -29,15 +29,13 @@ The [core design](game-design.md#game-format) gives both preparation and play on
 
 ## Before the first full battle
 
-| Situation | Decision we need |
-| --- | --- |
-| [Choosing a squad](options.md#building-a-squad) | One player spends the entire budget on skills. Can a squad start empty or without a way to damage the HQ? When do players commit to a hidden race and faith relative to buying information? |
-| [Deploying](options.md#deployment-and-presets) | Both players surround their HQs with obstacles neither squad can break. Is that a legal setup? Who chooses the terrain and HQ locations, and what does each player know before buying a squad? |
-| [Watching a passage](game-design.md#unit-control-and-fog-of-war) | A stationary Scout watches an enemy cross an adjacent cell and disappear. What did the Scout see? Which parts of the terrain, units and traps remain on the map or in the replay next turn? |
-| [Executing orders](turn.md) | Two attacks hit a defending unit. Does defense apply once to the total or to each hit? If a trap blocks a route, can a unit still finish moving? |
-| [Ending the battle](game-design.md#victory) | Both HQs stand and both squads survive, but the only units left are automated and out of tokens with no way to regain them. Can either side still win? How does the match end if the same position keeps recurring? |
-
-A useful first milestone is a small match with two legal starting positions, one ordinary attack, movement and defense. Play it from deployment through a result, then swap sides. Keeping the same numbers makes it easier to tell which rule changed the outcome.
+| Stage | What to try first | What remains open |
+| --- | --- | --- |
+| 1. [Outcome](turn.md#from-plan-to-outcome) | Compare a capture, simultaneous captures and a draw at the limit. | Keep both types of draw? Which turn limits make waiting too attractive? |
+| 2. [Bot and timer](bot.md) | The player edits or cancels an order when the bot is ready. Check the last assigned action at timeout. | Does immediate lock-in on Ready work well? When does the bot get too predictable? |
+| 3. [Fog](game-design.md#unit-control-and-fog-of-war) | A Scout stays put. An enemy crosses an adjacent cell and disappears. Compare the map, the bot’s input and the replay. | What is visible at deployment, on each step and after leaving? How can players distinguish old sightings of units, terrain and traps from current facts? |
+| 4. [Squad building](options.md#building-a-squad) | Check what remains after buying information and loading a preset. Try spending everything on skills. | What makes a squad legal? Can it lack a way to damage the HQ? Can we sell information about faith with races hidden? |
+| 4. [Deployment](options.md#deployment-and-presets) | Both HQs are surrounded by barriers neither squad can break. | Who sets the map and HQs? What is public before shopping? Which layouts do we reject? Which budget covers fortifications and traps? What positions belong in presets? When can a trap stop movement? |
 
 ## When adding scripts and skills
 
@@ -45,6 +43,8 @@ A useful first milestone is a small match with two legal starting positions, one
 - **How does a script resolve a tie?** Place two equally good targets at the same distance. Reverse the order of the unit list, then rotate the board and swap sides. What should decide the target? What happens when no instruction applies or there are too few tokens?
 - **Who spends an action?** A [squad skill](skills.md) can substitute for another skill. Can its owner also order every manual unit? Decide when to spend a charge if the target disappears.
 - **When does the last unit count as dead?** An Orc dies, produces offspring and triggers a skill that defeats the last enemy. Can a second death trigger more effects? Resolve this case before checking both HQs. [Related turn examples](turn.md#interaction-tests)
+- **Script complexity.** How do we count steps in a branch? How does that change vision? [Script options](options.md#vision-and-automated-units)
+- **Action tokens.** Where do automated units get tokens, when do they replenish and how many actions can a unit take per turn? When only spent automated units remain, should the match end early or run to the limit? What about repeated positions in the full game?
 
 ## Before two players connect
 
@@ -52,6 +52,10 @@ A useful first milestone is a small match with two legal starting positions, one
 2. **The last order.** A call interrupts a player just after they tap to replace an order. The connection returns after the deadline. Which order was accepted? How does the player find out? Repeat with a duplicate submission and an explicit cancellation. [Local timer rules](turn.md#orders-and-the-timer) cover only the orders already accepted.
 3. **The next turn.** One player skips the animation, the other watches the replay. When does the shared clock start? What can a returning player review without pausing the opponent?
 4. **Leaving and reviewing.** How does the game distinguish surrender from a dropped connection? Which secrets survive the end of the match? Check that a player using English and one using Russian can each explain the result from their side of the board.
+
+## Before the mobile releases
+
+Play one match on iPhone and in the browser, then repeat on Android. Which board lets players edit orders one-handed? What persists when a solo match goes into the background, and what continues online? Compare board sizes and planning time in the [phone test](playtests.md#tactics-on-a-phone).
 
 ## Where the answers go
 

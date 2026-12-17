@@ -191,13 +191,4 @@ The reverse can also happen. A skill revealed a distant enemy last turn. The pla
 
 ## Open questions
 
-- Do fortifications and traps come out of the squad budget, or do they have a separate allowance?
-- Should fortification layouts save trap positions? Should squad presets save units’ starting cells?
-- If a [squad skill](skills.md#building-different-versions-of-one-unit) is used, does it take up a unit’s action?
-- How should steps count in a script with branches? How should the step count affect the area a unit can see?
-- Do automated units draw action tokens from the starting budget or receive them separately? When do units regain tokens?
-- Can an automated unit take several actions in one turn, spend its tokens over several turns, or both?
-- What can a stationary unit see? Does fog return when a unit leaves? What stays on the player’s map after a sighting?
-- When does each player first see the opposing squad and its starting positions?
-- Can a player take back [Ready](turn.md#orders-and-the-timer) while the opponent is still planning?
-- Does capturing both HQs on the same turn always result in a draw?
+See the [questions for each stage](questions.md) before testing fog, setup, skills and scripts.
