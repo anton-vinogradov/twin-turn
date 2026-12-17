@@ -10,7 +10,7 @@ This is a proposed order of work. Each stage adds to the last. Keep the previous
 
 | Stage | What to add | How to tell it works |
 | --- | --- | --- |
-| 1. Battle rules | [Resolve](architecture.md) two recorded plans without a screen. Start with fixed squads on an open board. | Replay the [four turns](first-battle.md#four-turns-to-replay), swap sides and check both kinds of draw. |
+| 1. Battle rules | [Resolve](architecture.md#start-by-resolving-one-turn) two recorded plans without a screen. Start with fixed squads on an open board. | Replay the [four turns](first-battle.md#four-turns-to-replay), swap sides and check both kinds of draw. |
 | 2. Play the bot | Connect the [bot](bot.md) and [portrait view](screen.md). Offer move, attack, defend, cancel and Ready in English and Russian. | Finish and restart a match in the browser. Edit an order just before timeout. The bot’s plan stays the same. |
 | 3. Fog and scouting | Give each side its own view of the same board. Filter plans, hints and replay. | Change a [hidden enemy](playtests.md#tactics-on-a-phone). Neither the screen nor the bot gives it away. Scouting can change the next plan. |
 | 4. Match setup | Add [votes](options.md#revealing-races), buying a squad, presets and deployment for both sides. | From equal budgets, both sides field legal squads. The list hides squads over budget and shows what remains after a purchase. |

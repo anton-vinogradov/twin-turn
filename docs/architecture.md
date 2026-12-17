@@ -2,136 +2,80 @@
 
 **English** · [Русский](ru/architecture.md) · [Design guide](README.md)
 
-**Proposal for the first implementation.** Split the code along the lines of what we want to change independently. For example, we could change who controls an Orc, how it fights or how it looks. We haven’t written the game code yet.
+**Implementation proposal.** Start with a single function that resolves a turn. We can test it without a screen, call it from the browser and later reuse it in online matches. The responsibilities below can start as ordinary functions in the same application.
+
+[Development stages](README.md#development-stages) · [First battle](first-battle.md) · [Playing against a bot](bot.md)
 
 ## Where to make a change
 
-**Add a unit.** Give the unit an ID, set its parameters and choose its skills. If the unit follows familiar rules, reuse an existing implementation of `UnitBehavior`. For new behavior, write another implementation of the same interface. Test it on the board with graphics turned off.
-
-**Change how a unit looks.** An artist can replace the image. If the drawing method changes too, a developer can plug in a different `UnitRenderer`. Replay the same turn with both versions. Positions, casualties and the outcome of the battle should match even with animations off.
-
-**Add a voting step.** Implement `VoteStep` and choose where it belongs in the list of steps. The new step checks both votes and returns a single result for both players. It tells the screen which input fields to show. Reuse an existing input control when it fits.
-
-An interface defines what a component receives and what it returns. That lets us swap implementations and test them against the same examples. All components can run in one application.
-
-## What to build first
-
-1. **One turn without graphics.** Start with the [gridlock at C3](playtests.md#c3). Give `TurnResolver` a fixed board and two plans. Use the same orders to compare stopping for the rest of the turn with trying a fallback cell on the next step.
-2. **One unit type with two ways to control it.** Connect `UnitBehavior` to two implementations of `OrderSource`. Give the player and the script different views through `PlayerView` and `UnitVision`. Given the same valid order, the unit should follow the same path.
-3. **A browser replay.** Give `BoardRenderer` and `UnitRenderer` a recording of the turn from one player’s perspective. Can the player tell why the unit on C5 stopped even though it never tried to enter C3?
-
-Add voting, purchases, deployment and preset storage when we start testing match setup. Until then, we can supply the starting positions and plans by hand.
-
-## Proposed interfaces
-
-The directory and interface names below are open for discussion. We’ll create each module when we write the code that uses it.
-
-| Directory | Interface | Inputs and responsibilities |
+| Change | Where to make it | What to preserve |
 | --- | --- | --- |
-| `setup/votes` | `VoteStep` | Checks each player’s input separately. Resolves one match setting from two votes or bids and, when needed, a recorded draw. |
-| `setup/squads` | `SquadRule` | Checks squad composition, race, purchases and remaining budget. Applies the same checks to a squad built by hand or loaded from a preset. |
-| `setup/deployment` | `DeploymentRule` | Checks starting positions against the squad and the available cells. Lists any violations. |
-| `units` | `UnitBehavior` | Takes the unit’s state and an order. Describes the action the unit can take and how it works. It cannot move nearby units or deduct health on its own. |
-| `control` | `OrderSource` | Uses one source per unit for the shared turn. In manual mode it accepts the player’s order. In automated mode it runs the script and rejects manual orders. Both modes use the same order format. |
-| `turn/actions` | `ActionRule` | Checks whether the unit can act. Enforces the one-action limit in manual mode and accounts for action tokens in automated mode. |
-| `vision/unit` | `UnitVision` | Uses position and script complexity to determine what an automated unit can see. Keeps this information from the player. |
-| `vision/player` | `PlayerView` | Applies fog rules to the board and events. Uses actual paths to reveal terrain in both modes. Keeps the script’s view private, including in replays and explanations of why units stopped. |
-| `turn` | `TurnResolver` | Takes the board state and both plans. Returns the new state and turn events. Only this component sets the starting state for the next turn. |
-| `turn/movement` | `CollisionRule` | Takes the starting positions and all attempted moves for one step. Returns the moves that succeed and the reasons other units stop. |
-| `skills` | `SkillRule` | Checks the target selection and describes the effect. Common and race-specific skills use the same interface. |
-| `turn/effects` | `EffectResolver` | Checks effects against actual paths and positions. Returns the combined outcome of hits, defense, losses and the arrival of new units. |
-| `turn/victory` | `VictoryRule` | Checks both HQs and squads at the end of the turn. Determines who wins, whether the game is a draw or whether play continues. |
-| `view/units` | `UnitRenderer` | Receives only visible state and events. Uses the same silhouette in both modes. Each friendly unit displays its assigned action’s icon, a symbol for no order or a distinct frame for [automated control](screen.md). |
-| `view/board` | `BoardRenderer` | Uses only `PlayerView` and the player’s own manual orders. Draws the visible board, fog and effects. Connects order markers to destinations and targets without text. Converts board coordinates to screen coordinates for each player. |
-| `view/votes` | `VoteInput` | Displays the available voting fields and returns the player’s choice. A new input method would need its own implementation. |
-| `storage` | `PresetStore` | Saves and loads squad compositions, layouts and script references. After loading, the game checks each preset against the current rules. |
+| Unit behavior | Describe what a unit can attempt in `UnitBehavior`. A new type that behaves like an existing one only needs data. | Shared collision rules and rendering |
+| Unit appearance | Replace the image or change how `UnitRenderer` draws it. | Turn outcome and information available to the player |
+| How the opponent chooses orders | Change how `BotPlanner` builds a plan. | What the side can see, its limits and order validation |
+| Contested cell | Change `CollisionRule` for one step. `TurnResolver` controls the sequence of steps and when damage applies. | Movement away from the conflict |
+| New vote | Add a `VoteStep` to the sequence. Reuse existing controls for familiar inputs. | Rules for the other votes |
+| Price or damage | Update [balance values](balance.md). | Unit behavior for the same values |
 
-## What the interfaces could look like
+The application connects implementations by ID and gives each component only the dependencies it uses. For example, collision rules know nothing about art, translations or presets.
 
-This TypeScript sketch uses short names for the data types. All state snapshots are read-only.
+## Start by resolving one turn
+
+`TurnResolver` takes a battle snapshot, two locked plans and the rules and balance values selected for the match. It returns **the new state, events by step and the outcome**. If the battle continues, the next turn starts from this state. The [first battle](first-battle.md) starts with two squads already in position.
+
+Keep the inputs read-only. TypeScript is a candidate for this first test. The function contract could look like this.
 
 ```ts
-interface UnitBehavior {
-  plan(unit: UnitSnapshot, order: Order, rules: UnitRules): Validation<Intent>
-}
-
-interface CollisionRule {
-  resolve(board: BoardSnapshot, moves: readonly MoveIntent[]): StepResult
-}
-
-interface UnitRenderer {
-  draw(unit: VisibleUnit, frame: VisibleFrame): void
-}
-
-interface VoteStep<Bid, Result> {
-  readonly input: InputSpec
-  validate(value: unknown): Validation<Bid>
-  resolve(bids: readonly [Bid, Bid], draw: RecordedDraw | null): Result
-}
+type TurnResolver = (
+  state: BattleSnapshot,
+  plans: readonly [LockedPlan, LockedPlan],
+  rules: MatchRules
+) => { state: BattleSnapshot, events: readonly BattleEvent[], outcome: Outcome }
 ```
 
-The unit on C4 can try to move to C3. Its `plan` method returns that intent or explains why the order is invalid. The `resolve` method in `CollisionRule` considers all attempts to enter C3 together. The renderer needs only the visible part of the result. If a hidden opponent blocked the path, its coordinates stay out of `VisibleFrame`.
+| Part of the calculation | Input | Output |
+| --- | --- | --- |
+| `UnitBehavior` | Unit, its rules, the order and information available during planning | A valid intent or a reason for rejection. The unit leaves the board unchanged. |
+| `CollisionRule` | Board at the start of a step and all attempted moves for that step | Successful moves and reasons for stops |
+| `EffectResolver` | Actions and actual positions at the [time of attack](game-design.md#attack-timing) | Hits, damage after defense and losses for both sides together |
+| `VictoryRule` | Both HQs, surviving units, turn number and turn limit | A win for one side, a draw or another turn under the selected scenario rules |
 
-In the proposed [race vote](options.md#revealing-races), `VoteStep` returns a yes or no before budget bidding. Only a split vote needs a recorded coin toss. If the result is yes, match setup collects both race choices privately and reveals them together once both are locked. If the result is no, bidding starts immediately.
+Both sides act from the same starting state. The order in which plans arrive or units are processed has no effect. Events carry the step, identifiers, cells and reasons. The calculation runs independently of the clock, language, screen coordinates and animation.
 
-For the budget, `RecordedDraw` records who won the coin toss and the draw within the interval. A replay uses that record. Matching bids can skip the draw. We can collect numerical bids together or separately without changing the budget formula.
+For example, [MOVE-01](conflicts.md#move-01) resolves the contest for [C3](playtests.md#c3) on the current step. Testing a [fallback cell](conflicts.md#move-10) later will require a field in the order and another attempt on the next step. The first step should stay the same.
 
-## What to store as data
+## Connect the browser and the bot
 
-Each Orc type has a stable ID that links it to its behavior, renderer, available skills and translation key. Two Orcs of the same type can look identical and have different skills. Store the control mode and selected skills against each unit’s instance ID. Use that same ID to address orders.
+The local application holds the battle state, collects plans and resolves each turn once. It keeps an assigned order separate from unfinished edits. It handles confirmation and timeouts under the [turn rules](turn.md). Each side’s plan stays private even on a fully visible board.
 
-- Keep cost, damage and maximum vision in the [balance settings](balance.md). A price change does not require a new unit type.
-- List the races, available skills and voting sequence in the match definition. A fourth race can reuse existing components.
-- Use the same [attack timing](game-design.md#attack-timing) for both control modes. A unit or skill can specify “At start”. Otherwise ordinary attacks use “At finish”. Test reactions against actual movement steps. Keep target selection separate from timing.
-- Store text by key in the `en` and `ru` directories. Save IDs in presets so changing the language or replacing an image leaves the squad intact.
+- **`PlayerView`** gives each side the board and events it can see. Players see their own orders separately. Planning hints use only information available to that player.
+- **`BoardRenderer` and `UnitRenderer`** draw the [board and orders](screen.md). Both sides share cell coordinates. The display puts the player’s side at the bottom and maps touches back to board cells. A replay uses the events already calculated.
+- **`BotPlanner`** gets the same view at the start of the turn as a human playing the [bot’s side](bot.md). It builds a plan for its side by issuing orders to manual units. It has no access to the opponent’s orders or hidden state. Both participants follow the same action rules and time limit. Once purchases are available, the same budget limits apply to the bot. A unit script comes later and makes decisions for that unit alone.
 
-## Skills and hidden information
+## What to add as the game grows
 
-Track three [skill properties](skills.md) separately. Who has the skill? What triggers it? How often can it be used? For example, “on death” specifies a trigger, while “once per battle” sets a limit.
-
-- `SkillRule` checks the trigger, remaining uses and target. A skill that reveals an opponent’s religion needs only that information. It gets neither the opponent’s plan nor the full board.
-- `PlayerView` includes the races if match setup revealed them. It shows other private choices only when the player buys that information or uses a skill to learn it. Learning an opponent’s religion does not reveal their hidden skills. Apply the same check to hints and replays.
-
-**Two proposals to test**
-
-1. If one skill activates another in its place, `EffectResolver` applies only the replacement effect. Count one use and charge the cost once.
-2. If units on both sides die together, collect their on-death effects from the same state and resolve them together before checking victory. Reverse the order of the sides and compare the results.
-
-## How the components work together
-
-A single module in `app` connects IDs to implementations. It checks for duplicate IDs and missing dependencies before the match starts. Each component receives only the dependencies it uses. For example, the collision rule knows nothing about artwork, translations or saved games.
-
-1. The app records the rules version, balance settings and voting results for the match. The timer determines when to stop accepting plans. The turn resolver never reads the clock.
-2. The player sees their map. A script sees only what its unit can see. Orders from both sources go through the same unit and skill checks.
-3. The game collects all intended actions from the same board state. The collision rule evaluates the moves together. Updating the shared board one unit at a time would favor whichever unit the game processes first.
-4. The game resolves the effects and checks for victory. Events record a reason and board coordinates. They contain no display text or pixel positions. Each player receives only the events they are allowed to see.
-5. The interface displays the result in the selected language. Skipping the replay or changing the graphics does not trigger a new calculation.
-
-Changing the order of movement and damage affects the whole turn. For that experiment, replace `TurnResolver`.
-
-`CollisionRule` resolves the contest for C3 on the current step ([MOVE-01](conflicts.md#move-01)). Whether the unit on C4 can try its fallback cell D4 on the next step is a separate decision ([MOVE-10](conflicts.md#move-10)). To test that option, the order must specify the fallback cell and `TurnResolver` must account for it when resolving the next step. Test both variants with all other rules unchanged.
-
-For example, we could add an Orc spawning rule in `units/orc` and draw the offspring in `view/units/orc`. If a spawn and a move can claim the same cell, both need a shared rule. We would update the step interface and add a test for that conflict. The shared code can resolve the conflict without checking whether the unit is an Orc.
-
-## Checks before merging a change
-
-Keep each rule, its implementation and its examples together. Other modules use only the public interface. Keep shared code limited to the data that modules exchange. Circular imports make it harder to remove a module, so add an automated check for them when coding begins.
-
-| Change | Check |
+| Stage | What to connect to the existing battle |
 | --- | --- |
-| New unit | Accept a valid order and reject an impossible one. Replay an earlier turn without the new unit and compare the outcome. |
-| Control mode | Run the same move in both modes. Check that the player uncovers the same terrain even if the script sees farther. A manual order sent to an automated unit must have no effect. |
-| Different graphics | Replay the same recorded turn with both renderers and with graphics off. Check that the outcome matches and that no hidden events reach the player. |
-| Additional voting step | Test matching bids, swap sides and replay the recorded draw. Remove the step and check the original sequence. |
-| Race vote | Test all four vote pairs and both outcomes of a split vote. Check when bidding opens and what each player sees before the second race choice is locked. |
-| [Plan on the board](playtests.md#tactics-on-a-phone) | Keep the player’s view and orders fixed. Change a hidden HQ location, an opposing plan or a script’s private observations. The action menu beside the unit, icons, lines and hints must stay identical. |
-| Different collision rule | Repeat the [gridlock scenario](playtests.md#c3) with the same orders. Reverse the order in which the game processes the sides. The unit outside the blockage should move in both runs. |
-| Interface change | Find every component that uses the interface and update them together. Run the same checks on each implementation. Verify that older presets still load. |
+| Fog of war | Filter the board and events in `PlayerView` by visibility at each step. Apply the same restrictions to the bot, hints, explanations and replay. |
+| Match settings | `VoteInput` presents the specified fields and returns a player’s choice. `VoteStep` validates each vote and combines the two votes with any recorded draw into one result. For unequal budget bids, record the coin toss winner and the value drawn. Replays use that record. |
+| Squad building and deployment | `SquadRule` checks race, purchases and remaining budget. `DeploymentRule` checks cells and returns a deployment or errors. Together they produce a starting position in the same format as the first battle. Squads and layouts loaded from `PresetStore` pass the same checks as manual choices. |
+| Races and skills | `SkillRule` checks the owner, trigger, remaining uses and target. It passes the effect to the shared calculation. [Scouting](skills.md) requests only the permitted information. Learning the opponent’s religion alone reveals no skills. |
+| Automated units | `OrderSource` selects one source of orders per unit. `UnitVision` gives a script only its unit’s view, based on position and script complexity, regardless of fog. `ActionRule` checks the action limit or token cost. Both modes use the same order format and reveal terrain to the player along the actual path. |
+| Online play | Move plan collection, timing and resolution to a trusted part of the application. Return the existing events for repeated requests for the same turn’s result. Send each client only what its side may see. |
+| Phones | Reuse the battle calculation. Check touch controls, rendering speed and resuming from the background on iPhone, then repeat on Android. [Capacitor](https://capacitorjs.com/docs) is one option for both platforms. The technology stack remains open. |
 
-Before a risky replacement, save the original example and expected outcome. If the new version changes an unrelated scenario, restore the previous implementation and investigate the difference.
+## What to keep as data
 
-## When to choose the tools
+A unit type links to behavior, available skills, artwork and a translation key. Each individual unit has its own identifier, control mode and selected skills. Orders refer to that individual. Presets store identifiers, including script references. Switching between `en` and `ru` or replacing artwork leaves the squad intact.
 
-For the first test, we propose writing the turn resolver in TypeScript and running it outside the browser. We can test the interface in a browser on an iPhone. Then we can compare the options on the device. How fast do they draw the board? How easy are the touch controls to use? How well does the app resume from the background?
+The match specifies the available races, voting sequence and versions of the rules and balance values. Check for duplicate identifiers and missing links when wiring up the application. For example, if a newborn Orc and a moving unit can claim the same cell, define a shared rule for the conflict and add a test. How Orcs reproduce stays in the Orc rules.
 
-[Capacitor](https://capacitorjs.com/docs) is one option for iOS and Android builds. We haven’t chosen a graphics library or a mobile wrapper yet.
+## How to verify a change
+
+For a [repeatable scenario](playtests.md), save the starting position, plans, rules, parameters and expected result. Compare state, events and what each side sees. Add checks as each mechanic arrives.
+
+- **Resolution.** Check a legal and an impossible order. Reverse the order of processing the plans, then swap sides and rotate the board. In the C3 example the unrelated unit still reaches A2.
+- **Display.** Render one record with both versions of the artwork and compare with the result without graphics. Change hidden information while keeping the [player’s view](playtests.md#tactics-on-a-phone) the same. Menus, highlights and explanations must give nothing away.
+- **Setup.** Check equal bids and a replay with a recorded draw. For the [vote on revealing races](options.md#revealing-races), check every pair of votes, both outcomes of a split vote and when the races become visible. Disable the step and check the previous sequence.
+- **Skills and scripts.** Check [skill replacement and simultaneous deaths](skills.md). Compare one route in both modes. The script’s view stays private and the automated unit rejects manual orders.
+- **Shared interface.** Identify all callers and check every implementation, the previous scenario and loading old presets. Keep tests alongside the rule and check for circular dependencies between modules.
