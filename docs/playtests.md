@@ -1,10 +1,10 @@
-# First playtest and repeatable scenarios
+# Repeatable scenarios
 
 **English** · [Русский](ru/playtests.md) · [Design guide](README.md)
 
 [Overview](game-design.md) · [Simultaneous turns](turn.md) · [Options](options.md) · [Balance](balance.md) · [Races](races.md)
 
-**Status.** Proposed scope for the first playtest, written before implementation. Predictions and model results are listed separately. No game tests have run.
+Start with the [first battle](first-battle.md) and [bot checks](bot.md#checks). The examples below isolate other rules, often with different values. Predictions and model results are separate. No game tests have run.
 
 ## Small board tests
 

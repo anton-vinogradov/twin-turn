@@ -4,6 +4,8 @@
 
 A player should be able to read the plan from a screenshot. Both halves of the board fit in portrait view, with the opponent at the top. An icon on each friendly unit shows its order. Tap the unit to see its actions right beside it.
 
+**First browser match.** Use the [small board and three orders](first-battle.md#one-turn). Show health, unassigned units, confirmed orders, routes or targets, time remaining and the turn count. Reuse the editing flow below. The larger example adds fog, scripts and skills for later tests.
+
 ## Read the board
 
 Here’s one layout to try on turn seven. The board has 9 × 14 cells. In this example both HQ locations are known. The opponent’s HQ is on E2 and yours is on E13. Fog still hides parts of both halves. A hidden HQ should leave no marker.

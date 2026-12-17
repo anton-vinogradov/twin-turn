@@ -6,6 +6,18 @@
 
 Use this page to tune values while keeping the rules of a playtest fixed. Record changes to how a mechanic works in [Options](options.md). All numbers below are illustrative.
 
+## First battle values
+
+Use this single set for the [four-turn example](first-battle.md#four-turns-to-replay) and the [first bot](bot.md). Keep it fixed while checking the rules. Other examples have their own values.
+
+| What | Test values |
+| --- | --- |
+| Durability | 3 health per unit, 4 per HQ |
+| Movement | 1 or 2 steps |
+| Attack | Range 1 or 2 cells, 2 damage |
+| Defense | Absorb up to 2 damage per turn |
+| Time | 12 shared turns, 30 seconds to plan each turn |
+
 ## Parameters to test
 
 | Area | Values to vary | What to measure |

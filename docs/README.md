@@ -2,6 +2,25 @@
 
 **English** · [Русский](ru/README.md) · [About the game](../README.md)
 
+## Development stages
+
+**Next to build — the [first battle](first-battle.md).** We have a test position, orders, values and expected results. There is no playable build yet. The first playable target is a browser match [against a bot](bot.md).
+
+This is a proposed order of work. Each stage adds to the last. Keep the previous checks running. The [core design](game-design.md) describes the full game. A test may isolate a smaller part of it.
+
+| Stage | What to add | How to tell it works |
+| --- | --- | --- |
+| 1. Battle rules | [Resolve](architecture.md) two recorded plans without a screen. Start with fixed squads on an open board. | Replay the [four turns](first-battle.md#four-turns-to-replay), swap sides and check both kinds of draw. |
+| 2. Play the bot | Connect the [bot](bot.md) and [portrait view](screen.md). Offer move, attack, defend, cancel and Ready in English and Russian. | Finish and restart a match in the browser. Edit an order just before timeout. The bot’s plan stays the same. |
+| 3. Fog and scouting | Give each side its own view of the same board. Filter plans, hints and replay. | Change a [hidden enemy](playtests.md#tactics-on-a-phone). Neither the screen nor the bot gives it away. Scouting can change the next plan. |
+| 4. Match setup | Add [votes](options.md#revealing-races), buying a squad, presets and deployment for both sides. | From equal budgets, both sides field legal squads. The list hides squads over budget and shows what remains after a purchase. |
+| 5. Tactical choices | Add one [race trait](races.md), [faith](religions.md) or [skill](skills.md) at a time. | Check a [basic tactic](tactics.md), each exception, their combination and a possible response. Then tune [values](balance.md). |
+| 6. Unit scripts | Run a script on a unit that also works under manual control. | Replay [route scouting](playtests.md#scouting-a-route). The script spends tokens and keeps its private view on either side. |
+| 7. Two players online | Exchange plans, enforce a common deadline and handle [reconnection](questions.md#before-two-players-connect). | Both players finish the same turn once after a reconnect. Each can explain the result from their own view. |
+| 8. Mobile releases | Test touch controls on iPhone during browser development. Package for iPhone first, then Android. | Replay the same match across platforms, change languages and resume after an interruption. Check the [full match length](balance.md) including setup. |
+
+Before starting a stage, choose one example, resolve the [questions that affect it](questions.md) or mark a trial rule. Record the observed result with the example. Update the next step here when the checks pass. Use the [decision process](decisions.md) to adopt a rule.
+
 ## From the whole game to one example
 
 | Level | What belongs here | Example |
