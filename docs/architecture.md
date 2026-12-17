@@ -2,7 +2,7 @@
 
 **English** · [Русский](ru/architecture.md) · [Design guide](README.md)
 
-**Implementation proposal.** Start with a single function that resolves a turn. We can test it without a screen, call it from the browser and later reuse it in online matches. The responsibilities below can start as ordinary functions in the same application.
+**Stage 1 runs in TypeScript.** The turn resolver works without a screen. A browser and later an online match can call the same function. The links below point to the working parts. The interface, bot and later stages are plans.
 
 [Development stages](README.md#development-stages) · [First battle](first-battle.md) · [Playing against a bot](bot.md)
 
@@ -13,32 +13,36 @@
 | Unit behavior | Describe what a unit can attempt in `UnitBehavior`. A new type that behaves like an existing one only needs data. | Shared collision rules and rendering |
 | Unit appearance | Replace the image or change how `UnitRenderer` draws it. | Turn outcome and information available to the player |
 | How the opponent chooses orders | Change how `BotPlanner` builds a plan. | What the side can see, its limits and order validation |
-| Contested cell | Change `CollisionRule` for one step. `TurnResolver` controls the sequence of steps and when damage applies. | Movement away from the conflict |
+| Contested cell | Change `CollisionRule` for one step. `resolveTurn` controls the sequence of steps and when damage applies. | Movement away from the conflict |
 | New vote | Add a `VoteStep` to the sequence. Reuse existing controls for familiar inputs. | Rules for the other votes |
 | Price or damage | Update [balance values](balance.md). | Unit behavior for the same values |
 
-The application connects implementations by ID and gives each component only the dependencies it uses. For example, collision rules know nothing about art, translations or presets.
+As we add implementations, the application will connect them by ID and give each component only the dependencies it uses. For example, collision rules know nothing about art, translations or presets.
 
 ## Start by resolving one turn
 
-`TurnResolver` takes a battle snapshot, two locked plans and the rules and balance values selected for the match. It returns **the new state, events by step and the outcome**. If the battle continues, the next turn starts from this state. The [first battle](first-battle.md) starts with two squads already in position.
+[`resolveTurn`](../src/battle/resolve.ts) takes a battle snapshot, two locked plans and the rules and balance values selected for the match. It returns **the new state, events by step and the outcome**. If the battle continues, the next turn starts from this state. The [first battle](first-battle.md) starts with two squads already in position.
 
-Keep the inputs read-only. TypeScript is a candidate for this first test. The function contract could look like this.
+[Types](../src/battle/types.ts) describe the inputs and result. Inputs stay unchanged. The [scenario](../src/scenarios/first-battle.ts) supplies the initial pieces, parameters and orders.
 
 ```ts
-type TurnResolver = (
+function resolveTurn(
   state: BattleSnapshot,
   plans: readonly [LockedPlan, LockedPlan],
-  rules: MatchRules
-) => { state: BattleSnapshot, events: readonly BattleEvent[], outcome: Outcome }
+  rules: MatchRules,
+): TurnResult
 ```
+
+The snapshot counts completed turns. The first plans belong to turn 1. Each plan names its side and turn and addresses units by stable IDs. Use `orderIssue` to check a single order before lock-in. An invalid locked order, a second order for the same unit, a wrong turn number or a turn after the battle ends rejects the entire call. It throws and leaves the input state intact.
+
+The event log groups movement by step, then lists actions and total damage per target. IDs sort each group for replay comparisons and give no priority. Zero remaining health in a damage event marks a loss. The piece disappears from the next snapshot.
 
 | Part of the calculation | Input | Output |
 | --- | --- | --- |
-| `UnitBehavior` | Unit, its rules, the order and information available during planning | A valid intent or a reason for rejection. The unit leaves the board unchanged. |
-| `CollisionRule` | Board at the start of a step and all attempted moves for that step | Successful moves and reasons for stops |
-| `EffectResolver` | Actions and actual positions at the [time of attack](game-design.md#attack-timing) | Hits, damage after defense and losses for both sides together |
-| `VictoryRule` | Both HQs, surviving units, turn number and turn limit | A win for one side, a draw or another turn under the selected scenario rules |
+| `UnitBehavior` · [`orderIssue`](../src/battle/orders.ts) | Unit, its rules, the order and information available during planning | A reason for rejection or `null` if the order is legal. |
+| `CollisionRule` · [`resolveStep`](../src/battle/movement.ts) | Board at the start of a step and all attempted moves for that step | Successful moves and reasons for stops |
+| `EffectResolver` · [`resolveEffects`](../src/battle/effects.ts) | Actions and actual positions at the [time of attack](game-design.md#attack-timing) | Hits, damage after defense and losses for both sides together |
+| `VictoryRule` · [`outcomeOf`](../src/battle/victory.ts) | Both HQs, surviving units, turn number and turn limit | A win for one side, a draw or another turn under the selected scenario rules |
 
 Both sides act from the same starting state. The order in which plans arrive or units are processed has no effect. Events carry the step, identifiers, cells and reasons. The calculation runs independently of the clock, language, screen coordinates and animation.
 

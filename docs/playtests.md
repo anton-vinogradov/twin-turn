@@ -4,7 +4,7 @@
 
 [Overview](game-design.md) · [Simultaneous turns](turn.md) · [Options](options.md) · [Balance](balance.md) · [Races](races.md)
 
-Start with the [first battle](first-battle.md) and [bot checks](bot.md#checks). The examples below isolate other rules, often with different values. Predictions and model results are separate. No game tests have run.
+The [first battle](first-battle.md) and [movement tests](../test/movement.test.ts) run in the engine. The [bot checks](bot.md#checks) are for the next stage. The examples below isolate individual rules and may use different values. Model results and player feedback are separate.
 
 ## Small board tests
 

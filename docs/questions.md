@@ -2,7 +2,7 @@
 
 **English** · [Русский](ru/questions.md) · [Design guide](README.md)
 
-The first two [stages](README.md#development-stages) have trial rules. We can start with the [battle calculation](first-battle.md) and connect the [bot](bot.md). Address the remaining questions as the corresponding mechanics come into scope.
+The [first battle](first-battle.md) runs with trial rules. We can connect the [bot](bot.md) next. Address the remaining questions at the [stage](README.md#development-stages) that needs each answer.
 
 ## What should decide a match?
 

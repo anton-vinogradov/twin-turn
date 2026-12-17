@@ -34,7 +34,13 @@ Follow a match from bidding to victory in the [core design](docs/game-design.md)
 
 ## Follow development
 
-Twin Turn is in design. The cover is concept art. There’s no playable build yet. We plan to play the [first battle](docs/first-battle.md) against a bot in a browser, then launch on iPhone in English and Russian. Android is next.
+The [first battle](docs/first-battle.md) runs in the terminal. With Node.js 24 you can replay four turns from the repository root without installing packages.
+
+```sh
+node tools/replay.ts
+```
+
+The next step is a browser match against a bot. We plan to release on iPhone first, then Android. The cover is concept art.
 
 [Suggest an idea](https://github.com/anton-vinogradov/twin-turn/issues/new/choose) · [Contribute](CONTRIBUTING.md)
 

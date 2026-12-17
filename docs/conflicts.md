@@ -23,6 +23,8 @@ For the [first battle](first-battle.md), use **MOVE-01 through MOVE-09 and optio
 
 **Check after each step.** No cell holds more than one unit. Each unit either stayed put or entered the passable adjacent cell it chose for this step. Shuffling the orders leaves the positions and the set of blocked units unchanged.
 
+When a unit is part of both a contest and a swap, report the contested cell as its reason for stopping. Both conflicts still block movement.
+
 ### MOVE-01
 
 **Who gets a contested cell?** If two or more units try to enter it on the same step, none enters. Each stays where it started that step. Numbers give neither side priority. The occupant of the contested cell can still leave if its own move succeeds.

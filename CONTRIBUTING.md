@@ -14,6 +14,12 @@ Use the [rule proposal](https://github.com/anton-vinogradov/twin-turn/issues/new
 
 For example, [MOVE-10](docs/conflicts.md#move-10) asks what a unit can do after it stops. Link the [C3 scenario](docs/playtests.md#c3) and explain which outcome you want to compare. For a pull request, [choose the right page](docs/decisions.md#which-page-should-change) and keep the rule temporary until we [record a decision](docs/decisions.md#how-a-rule-becomes-permanent).
 
+## Run the battle tests
+
+Use Node.js 24 from the repository root. Run `node --test` for the whole suite or `node --test test/movement.test.ts` for the collision rules alone. The tests and [text replay](docs/first-battle.md#replay-the-battle) use no installed packages.
+
+For strict TypeScript checks, run `pnpm install --frozen-lockfile` and `pnpm typecheck`. If you change the recorded plans, update both language versions in the same change. The tests compare the orders and starting positions with the documents.
+
 ## Scope and checks
 
 Keep each pull request focused on one goal. Use the [architecture guide](docs/architecture.md) to identify affected modules and their public contracts.

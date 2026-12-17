@@ -2,7 +2,11 @@
 
 **English** · [Русский](ru/first-battle.md) · [Development stages](README.md#development-stages)
 
-**Proposed test.** Can we resolve a complete battle from two sets of orders and explain the result? Start with recorded plans. Then let a player face a [bot](bot.md) on the same board. The test is short on purpose. It tells us little about the length or balance of a full match.
+**Implemented in stage 1.** The [recorded plans](../src/scenarios/first-battle.ts) exercise the rules below. The next stage replaces one plan with the player’s choices and the other with the [bot’s](bot.md). This small case does not measure the length or balance of a full match.
+
+## Replay the battle
+
+From the repository root with Node.js 24, run `node tools/replay.ts` for English or `node tools/replay.ts --ru` for Russian. Each board shows IDs and remaining health. A cross marks an attempted step that failed. Use `node tools/replay.ts --json` to export the scenario version, initial board, rules, both locked plans and results by turn. The replay shows both sides of this open test board.
 
 ## Starting position
 
@@ -25,13 +29,13 @@ Each surviving unit can receive one order. Apply the [timer and cancellation rul
 | Attack | A different cell within range. Add horizontal and vertical distance. Empty cells are legal. Intervening pieces do not block the attack. | Hit an opposing unit or HQ on that cell at the end of movement. Otherwise miss. |
 | Defend | The acting unit itself. | Subtract defense once from all damage to the unit this turn, down to zero. Defense expires at the end of the turn. |
 
-Reject paths off the board or through an HQ and orders outside the limits before confirmation. Keep the last confirmed order. A valid path can still fail during movement.
+Reject paths off the board or through an HQ and orders outside the limits before confirmation. Keep the last confirmed order. A valid path can still fail during movement. Stepping out and back is legal and costs both steps.
 
 Follow the [turn sequence](turn.md#from-plan-to-outcome) through the outcome. It covers simultaneous losses, capture and what to do on the last turn. Repeating a position does not end this test early.
 
 ## Four turns to replay
 
-Reset once at the start. The table identifies each unit by its cell at the start of that turn. In the game the unit keeps its own ID. Each row gives two hidden plans for one shared turn. Results are predictions.
+Reset once at the start. The table identifies each unit by its cell at the start of that turn. In the game the unit keeps its own ID. Each row gives two hidden plans for one shared turn. The [replay test](../test/first-battle.test.ts) checks these results.
 
 | Turn | South | North | Expected after resolution |
 | --- | --- | --- | --- |
@@ -46,4 +50,4 @@ Reset once at the start. The table identifies each unit by its cell at the start
 - Start a separate final turn with both HQs intact and two units per side. South holds B2 and D2, North holds B4 and D4. All four attack the opposing HQ. Both fall and the result is a draw. Repeat with North defending instead. South wins on the last turn.
 - Let both sides skip every turn from the starting position. Both HQs stand at the limit. The result is a draw. Starting over clears orders, damage and the result.
 
-**Model check.** A separate calculation reproduced all four turns in both languages, including after reversing the sides and varying the order of processing. The last-turn and skipped-turn cases above also matched. These results still need to be checked against the game.
+**Observed in the engine.** North won on turn four with 2 HQ health left. The [last-turn and draw tests](../test/outcome.test.ts) passed. The [documentation check](../test/spec.test.ts) compares both language versions of the deployment and orders with the recording. The results match the earlier model. The rules remain provisional until playtesting.

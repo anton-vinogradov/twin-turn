@@ -4,7 +4,7 @@
 
 ## Development stages
 
-**Next to build — the [first battle](first-battle.md).** We have a test position, orders, values and expected results. There is no playable build yet. The first playable target is a browser match [against a bot](bot.md).
+**Stage 1 complete.** The [first battle](first-battle.md) runs from recorded plans. **Next up** is a browser match [against a bot](bot.md) on the same board. The player will be able to edit orders and finish a match. There’s no interactive build yet.
 
 This is a proposed order of work. Each stage adds to the last. Keep the previous checks running. The [core design](game-design.md) describes the full game. A test may isolate a smaller part of it.
 
