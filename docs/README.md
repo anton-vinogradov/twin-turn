@@ -4,16 +4,16 @@
 
 ## Development stages
 
-**Stage 3 · [Fog and scouting](fog.md).** Try the same [match against the bot](bot.md) with limited vision. The open board from [v0.1.0](release-0.1.md) remains the default. The [5 × 5 replay](first-battle.md) still checks the same turn rules. **Next up** is match setup.
+**Stage 3 · [Fog and scouting](fog.md).** Try the same [match against the bot](bot.md) with limited vision. The open board from [v0.1.0](release-0.1.md) remains the default. The [5 × 5 replay](first-battle.md) still checks the same turn rules. **Next up** is a [test of two starting positions](playtests.md#one-orc-two-starts).
 
-This is a proposed order of work. Each stage adds to the last. Keep the previous checks running. The [core design](game-design.md) describes the full game. A test may isolate a smaller part of it.
+The [design stages](design-stages.md) explain what we still need to learn from players. The table below shows a proposed order of development. Keep earlier checks running as we work toward the [full game](game-design.md).
 
 | Stage | What to add | How to tell it works |
 | --- | --- | --- |
 | 1. Battle rules | [Resolve](architecture.md#start-by-resolving-one-turn) two recorded plans without a screen. Start with fixed squads on an open board. | Replay the [four turns](first-battle.md#four-turns-to-replay), swap sides and check both kinds of draw. |
 | 2. Play the bot | Connect the [bot](bot.md) and [portrait view](screen.md). Offer move, attack, defend, cancel and Ready in English and Russian. | Finish and restart a match in the browser. Edit an order just before timeout. The bot’s plan stays the same. |
 | 3. [Fog and scouting](fog.md) | Give each side its own view of the same board. Filter plans, hints and replay. | Change a [hidden enemy](playtests.md#tactics-on-a-phone). Neither the screen nor the bot gives it away. Scouting can change the next plan. |
-| 4. Match setup | Add [votes](options.md#revealing-races), buying a squad, presets and deployment for both sides. | From equal budgets, both sides field legal squads. The list hides squads over budget and shows what remains after a purchase. |
+| 4. [Match setup](design-stages.md#stage-4-in-four-trials) | Test deployment, one purchase, budget bids and presets separately. | Both sides can field legal squads on the same budget. The starting layout and purchases influence how they play. |
 | 5. Tactical choices | Add one [race trait](races.md), [faith](religions.md) or [skill](skills.md) at a time. | Check a [basic tactic](tactics.md), each exception, their combination and a possible response. Then tune [values](balance.md). |
 | 6. Unit scripts | Run a script on a unit that also works under manual control. | Replay [route scouting](playtests.md#scouting-a-route). The script spends tokens and keeps its private view on either side. |
 | 7. Two players online | Exchange plans, enforce a common deadline and handle [reconnection](questions.md#before-two-players-connect). | Both players finish the same turn once after a reconnect. Each can explain the result from their own view. |

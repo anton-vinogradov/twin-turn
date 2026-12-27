@@ -38,7 +38,7 @@ Follow a match from bidding to victory in the [core design](docs/game-design.md)
 
 ## Follow development
 
-Match setup and deployment are next. We plan to release on iPhone first, then Android. You can already try the browser version on your phone. We’re keeping the [first cover sketch](docs/art/twin-turn.png) for the next round of faction design.
+Our [next design test](docs/design-stages.md) asks whether moving a single Orc changes your opening plan. We plan to release on iPhone first, then Android. You can already try the browser version on your phone. We’re keeping the [first cover sketch](docs/art/twin-turn.png) for the next round of faction design.
 
 [Build the game](docs/release-0.1.md#rebuild) · [Replay the first battle in a terminal](docs/first-battle.md) · [Trailer storyboard](docs/release-0.1.md#the-first-trailer)
 

@@ -29,6 +29,8 @@ The [core design](game-design.md#game-format) gives both preparation and play on
 
 ## Before the first full battle
 
+For stage 4, start with [four small trials](design-stages.md#stage-4-in-four-trials). Save questions about faith, barriers and traps for the first test that includes them.
+
 | Stage | What to try first | What remains open |
 | --- | --- | --- |
 | 1. [Outcome](turn.md#from-plan-to-outcome) | Compare a capture, simultaneous captures and a draw at the limit. | Keep both types of draw? Which turn limits make waiting too attractive? |

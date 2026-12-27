@@ -72,6 +72,8 @@ After installing dependencies, run `pnpm build`. The [build script](../tools/bui
 
 ## What to add as the game grows
 
+**Proposal for [stage 4](design-stages.md#stage-4-in-four-trials).** Today `MatchSession` creates the fixed skirmish itself. For 4A, pass in the starting position once both sides lock their layouts. Only then build each side’s view and ask the bot for its first plan. Replay the existing start unchanged. For 4B, let the [squad display](../src/web/hud.ts) read the starting count from the squad instead of assuming three. Keep hidden enemy totals out of the player’s view.
+
 | Stage | What to connect to the existing battle |
 | --- | --- |
 | Match settings | `VoteInput` presents the specified fields and returns a player’s choice. `VoteStep` validates each vote and combines the two votes with any recorded draw into one result. For unequal budget bids, record the coin toss winner and the value drawn. Replays use that record. |

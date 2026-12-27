@@ -6,6 +6,46 @@
 
 The [first battle](first-battle.md), [movement tests](../test/movement.test.ts) and [bot checks](bot.md#checks) run in the engine. The examples below isolate individual rules and may use different values. Model results and player feedback are separate.
 
+## Three plans against the bot
+
+**Engine results at [36e487b](https://github.com/anton-vinogradov/twin-turn/tree/36e487be7402bd6a1c5e07cfe134eb305c1e2551).** Start a fresh match for each cell. Play South without scanning. Let the bot make its usual decisions, including when to scan.
+
+| South’s plan | Open board | Fog |
+| --- | --- | --- |
+| Give no orders. | Squad lost on turn 4 | Squad lost on turn 5 |
+| Defend with every survivor every turn. | Draw on turn 12 | HQ lost on turn 7 |
+| Repeat the [first trailer](release-0.1.md#the-first-trailer) with the default routes. | Enemy HQ destroyed on turn 4 | Enemy HQ destroyed on turn 4 |
+
+The bot sees different targets in the two modes. These results tell us which turns to revisit with players. They don’t establish the right price for a scan or the right strength for a shield.
+
+## Reading a flank
+
+**Two players on paper, still to try.** Stop after turn one of the [first trailer](release-0.1.md#the-first-trailer) on the open board. South has a wounded fighter in the center. Can North afford to let that fighter live to stop the rush?
+
+- South leaves D5 idle and moves from F4 to E3. The fighter on B4 can rush through C4 to C3 or fire at B3.
+- North fires from B3 at C3 and from F3 at F4. The fighter on D3 can join the volley on C3 or finish off the fighter on D5.
+
+Write down one choice each and predict the opponent’s move before revealing either plan. **Engine check.** Two shots on C3 kill the rushing fighter. If South fires instead, both shots miss and the center survives. A shot at D5 always takes the center in this example but lets the flanker through with 1 HP if they rush.
+
+Swap sides. Ask what the other player stood to gain and what you would change next turn. If both people just guessed, try a position with a clearer threat.
+
+## One Orc, two starts
+
+**Stage 4A, engine comparison only.** Repeat the [fog opening](fog.md) twice. Keep the usual start in the first run. In the second, move only the Orc from B2 to C2 before play. The browser has no layout picker yet.
+
+On turn one move B6 → B5 and D5 → D6. Leave F6 idle. Preserve the bot’s usual scan. Without a scan, South sees identical positions and events in both runs. A scan reveals the left Orc on B3 or C3. The others are on D4 and F3.
+
+For turn two keep the bot’s plan fixed within each run. Defend D6 and leave F6 idle. The fighter on B5 has one shot. Where will the Orc be when it lands?
+
+| Scan shows | What the bot does | Fire at B3 | Fire at C4 |
+| --- | --- | --- | --- |
+| B3 | Stays and fires back. | Hit | Miss |
+| C3 | Advances to C4. | Miss | Hit |
+
+**What South sees.** The table shows the engine’s result. At impact, B3 is back in fog. The log says “Result unknown” for either shot at that cell. South can see C4 and the result there. The scan showed the Orc’s position, leaving the player to predict its next move.
+
+**With players, still to try.** Use two prepared views of the same turn. Ask where to aim from the ordinary view, then show the scan and ask again. Keep the bot’s order hidden. Show the outcome only after both answers. Vary which layout people see first. Record what they learned and whether that changed their plan. This checks how they use a snapshot. The [purchase trial](design-stages.md#stage-4-in-four-trials) asks what they would give up to get one.
+
 ## Blind fire
 
 Try [both openings](fog.md#try-two-openings). On turn two compare defending with firing back at B3 and D4. On turn three stay in place.

@@ -2,7 +2,7 @@
 
 **English** · [Русский](ru/game-design.md) · [Design guide](README.md)
 
-Design revision 0.19 · Full game · [Current browser release](release-0.1.md)
+Design revision 0.19 · Full game · [First browser release](release-0.1.md) · [Fog trial](fog.md)
 
 Revisit a core premise only when we can explain what we got wrong and record the reason in the [decision log](decisions.md). Keep candidate rules in [design options](options.md) and tunable values in [balance](balance.md).
 
