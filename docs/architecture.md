@@ -2,7 +2,7 @@
 
 **English** · [Русский](ru/architecture.md) · [Design guide](README.md)
 
-**Stage 3.** The recorded battle and both browser modes share the same TypeScript turn resolver. The resolver, bot and match session all run without a screen.
+**Stage 4A.** The recorded battle and all browser modes share the same TypeScript turn resolver. The resolver, bot and match session all run without a screen.
 
 [Development stages](README.md#development-stages) · [First battle](first-battle.md) · [Playing against a bot](bot.md)
 
@@ -16,6 +16,7 @@
 | [Fog and scouting](fog.md) | Change how [vision](../src/match/vision.ts) builds each side’s view. | The actual turn outcome, earlier observations and open mode |
 | Suggested route | Reorder legal paths in [`routesFor`](../src/match/paths.ts). | All legal options and the route the player confirmed |
 | Preview and confirmation | Update the [editor](../src/web/planning.ts) and [markers on the board](../src/web/board.ts). | The last confirmed order until explicitly replaced or cleared |
+| [Hidden deployment](screen.md#hidden-deployment) | Change the [starting cells](../src/scenarios/skirmish.ts), [how choices lock](../src/match/deployment.ts) or the [preview controls](../src/web/deployment.ts). | Original start, privacy of the opponent’s choice and combat rules |
 | Locking orders and ending planning | Update [`MatchSession`](../src/match/session.ts). | North’s locked plan and a single resolution per turn |
 | Showing a turn | Change [playback](../src/web/playback.ts) or [sound](../src/web/sound.ts). | Recorded events, clock and live plan during replay |
 | Contested cell | Change `CollisionRule` for one step. `resolveTurn` controls the sequence of steps and when damage applies. | Movement away from the conflict |
@@ -58,6 +59,8 @@ For example, [MOVE-01](conflicts.md#move-01) resolves the contest for [C3](playt
 
 ## Connect the browser and the bot
 
+In deployment mode `Deployment` holds the bot’s sealed choice. It builds the preview from both HQs and South’s fighters. Only on confirmation does `lock()` pass both layouts to `MatchSession` so the bot can plan its first turn. Repeated confirmation returns the same match. Without deployment, the original start still applies.
+
 `MatchSession` owns the current board, plans, outcome and [planning timer](balance.md#first-battle-values). The [browser](screen.md) keeps unfinished edits separate. The choice of artwork for Humans and Orcs has no effect on resolution.
 
 By default both sides see the whole board. With `new MatchSession('fog')`, the session keeps the full board private. [`initialView`](../src/match/vision.ts) builds a separate `PlayerView` for each side at deployment. After resolution, the session calls `observeTurn` once for each side using the same result. Each `PlayerTurn` contains only the positions and events that side could observe at the time.
@@ -68,11 +71,11 @@ By default both sides see the whole board. With `new MatchSession('fog')`, the s
 
 The [browser entry point](../src/web/main.ts) connects taps and elapsed planning time to the session. For each completed turn it keeps South’s starting view, South’s turn record and whether time ran out. [Playback](../src/web/playback.ts) reads those events for both the animation and the explanations in the [battle log](../src/web/dialogs.ts). A replay never calls the bot or resolver again.
 
-After installing dependencies, run `pnpm build`. The [build script](../tools/build.ts) packages the game, artwork, fonts and trailer in `dist/index.html`. Open the file directly or serve it from a static site. The battle runs locally.
+After installing dependencies, run `pnpm build`. The [build script](../tools/build.ts) packages the game, artwork, fonts and trailers in `dist/index.html`. Open the file directly or serve it from a static site. The battle runs locally.
 
 ## What to add as the game grows
 
-**Proposal for [stage 4](design-stages.md#stage-4-in-four-trials).** Today `MatchSession` creates the fixed skirmish itself. For 4A, pass in the starting position once both sides lock their layouts. Only then build each side’s view and ask the bot for its first plan. Replay the existing start unchanged. For 4B, let the [squad display](../src/web/hud.ts) read the starting count from the squad instead of assuming three. Keep hidden enemy totals out of the player’s view.
+**Proposal for [stage 4B](design-stages.md#stage-4-in-four-trials).** Let the [squad display](../src/web/hud.ts) read the starting count from the squad instead of assuming three. Keep hidden enemy totals out of the player’s view.
 
 | Stage | What to connect to the existing battle |
 | --- | --- |
@@ -96,6 +99,7 @@ For a [repeatable scenario](playtests.md), save the starting position, plans, ru
 - **Resolution.** Check a legal and an impossible order. Reverse the order of processing the plans, then swap sides and rotate the board. In the C3 example the unrelated unit still reaches A2.
 - **Local match.** [Bot tests](../test/bot.test.ts) cover priorities, collisions, side swaps and the flank. [Session tests](../test/session.test.ts) cover private orders, edits at the deadline, playback, the turn limit and a fresh start. [Route tests](../test/paths.test.ts) check that every legal path is selectable. Compare [two routes in the browser](playtests.md#two-paths-to-one-cell).
 - **Fog.** [Vision tests](../test/vision.test.ts) compare observations at each step. [Session tests in fog](../test/fog-session.test.ts) cover the bot’s view, scan timing and what the player can learn from a replay.
+- **Deployment.** [Check all four combinations](../test/deployment.test.ts). Repeat [two openings in the browser](playtests.md#one-orc-two-starts).
 - **Display.** Render one record with both versions of the artwork and compare with the result without graphics. Change hidden information while keeping the [player’s view](playtests.md#tactics-on-a-phone) the same. Menus, highlights and explanations must give nothing away.
 - **Setup.** Check equal bids and a replay with a recorded draw. For the [vote on revealing races](options.md#revealing-races), check every pair of votes, both outcomes of a split vote and when the races become visible. Disable the step and check the previous sequence.
 - **Skills and scripts.** Check [skill replacement and simultaneous deaths](skills.md). Compare one route in both modes. The script’s view stays private and the automated unit rejects manual orders.

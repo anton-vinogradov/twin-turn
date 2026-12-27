@@ -25,7 +25,7 @@ Both sides learn what they could see **at the time**. The map updates after each
 2. Repeat with Scan queued. The picture now shows B3, D4 and F3. The first two are within range of your fighters. The Orcs have also taken their own snapshot.
 3. On turn 2 fire back from B5 and D6, or defend both positions. Which plan keeps your squad intact? Replay the first turn and check when the enemy positions became known.
 
-The fixed setup makes the opening repeatable. Once players know it by heart, try a different path. The next test will change deployment. Scan pricing, traps, scripts and private unit vision belong to later stages.
+The fixed setup makes the opening repeatable. Once you know it by heart, try [hidden deployment](screen.md#hidden-deployment). Scan pricing, traps, scripts and private unit vision belong to later stages.
 
 ## Blind fire trailer
 

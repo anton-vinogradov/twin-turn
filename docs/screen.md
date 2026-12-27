@@ -4,6 +4,16 @@
 
 A player should be able to read the plan from a screenshot. Both halves of the board fit in portrait view, with the opponent at the top. An icon on each friendly unit shows its order. Tap the unit to see its actions right beside it.
 
+## Hidden deployment
+
+**Stage 4A · trial.** [Play with deployment](https://anton-vinogradov.github.io/twin-turn/?mode=deploy&lang=en) or tap **Deployment** at the bottom of the screen on turn one in either fixed match. If the clock has started or a scan is queued, confirm the switch. Each side has three fighters and an HQ. The [bot](bot.md) has already chosen its positions in secret. You can see your squad and both HQs while you choose. The clock is stopped.
+
+1. Tap **Flank** or cell F6. Your right fighter can reach F4 on the first turn.
+2. Try **Center** or cell E6. Now the fighter can reach E4 but falls one step short of F4. The others stay put. Switch as often as you like.
+3. Tap **Deploy** to lock both layouts. The Ready button ignores a second tap for 350 ms to prevent skipping turn one. The [fog rules](fog.md) apply. Selecting your first fighter starts the clock.
+
+**New battle** takes you back to deployment. To play from the original positions, tap **Open board** or **Fixed fog battle** at the bottom of that screen.
+
 ## Browser match
 
 **v0.1.0 · provisional controls.** In the [match against the bot](bot.md), you command the blue fighters. Tap an Orc or either HQ to inspect it. You can study the board before the [planning clock](balance.md#first-battle-values) starts.
@@ -15,9 +25,9 @@ A player should be able to read the plan from a screenshot. Both halves of the b
 
 **Ready** or the deadline [locks the plan](turn.md#orders-and-the-timer). Both squads move together, then attacks land. **Skip** ends playback early. Each new countdown starts after playback. Opening a dialog, watching a replay or hiding the tab pauses the planning clock in this local match.
 
-**Battle log** lists completed turns, newest first. Check why a fighter stopped, which attacks missed and how much damage a shield absorbed. Replay a turn without changing the current plan. **New battle** resets the board and clears the log after confirmation. The top bar offers help, pause, sound, language and the trailer. During planning, Esc closes the selection or pauses the match if nothing is selected.
+**Battle log** lists completed turns, newest first. Check why a fighter stopped, which attacks missed and how much damage a shield absorbed. Replay a turn without changing the current plan. **New battle** starts a fresh match and clears the log after confirmation. The top bar offers help, pause, sound, language and the trailer. During planning, Esc closes the selection or pauses the match if nothing is selected.
 
-**[Fog playtest](fog.md).** The Fog switch below the board on phones or above New battle on desktop starts a fresh match. Once the timer starts or a scan is queued, switching asks for confirmation. Tap Scan independently of fighter orders. A check mark confirms the choice. Tap again to cancel. After scanning, the button shows the turn of the snapshot. In sight counts only visible Orcs. Tap the fog or a ? marker to inspect what you know about that cell.
+**[Fog playtest](fog.md).** The Fog switch below the board on phones or above New battle on desktop starts a fresh match. Switching asks for confirmation if you have deployed, started the timer or queued a scan. Tap Scan independently of fighter orders. A check mark confirms the choice. Tap again to cancel. After scanning, the button shows the turn of the snapshot. In sight counts only visible Orcs. Tap the fog or a ? marker to inspect what you know about that cell.
 
 **Route order.** Prefer paths with a free first step. Break ties by stepping forward, then sideways toward the center, sideways away, then back. In the center column, left precedes right. An occupied cell may clear during the turn. [Compare two paths to one cell](playtests.md#two-paths-to-one-cell).
 

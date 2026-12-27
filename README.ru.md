@@ -2,13 +2,17 @@
 
 [English](README.md) · **Русский**
 
-**[Играть с туманом](https://anton-vinogradov.github.io/twin-turn/?mode=fog&lang=ru)** · [Открытое поле](https://anton-vinogradov.github.io/twin-turn/?lang=ru) · [Скачать v0.1.0](https://github.com/anton-vinogradov/twin-turn/releases/download/v0.1.0/Twin-Turn.html) · [Управление](docs/ru/screen.md)
+**[Играть с расстановкой](https://anton-vinogradov.github.io/twin-turn/?mode=deploy&lang=ru)** · [Туман](https://anton-vinogradov.github.io/twin-turn/?mode=fog&lang=ru) · [Открытое поле](https://anton-vinogradov.github.io/twin-turn/?lang=ru) · [Скачать v0.1.0](https://github.com/anton-vinogradov/twin-turn/releases/download/v0.1.0/Twin-Turn.html) · [Управление](docs/ru/screen.md)
 
 **Два игрока. Один ход.** Ты отправляешь двоих в обход. В центре остаётся один боец. Если орки ударят по нему, ты успеешь добраться до штаба. А если они уже ждут тебя на флангах?
 
 [![Партия с ботом. Люди обходят орков с двух сторон и одновременно бьют по штабу.](docs/art/first-strike.ru.gif)](https://anton-vinogradov.github.io/twin-turn/?lang=ru)
 
 В [первой версии](docs/ru/release-0.1.md) ты командуешь тремя людьми против трёх орков. Бот уже отдал приказы, когда ты выбираешь первого бойца. Оба отряда ходят одновременно. Разруши красный штаб или уничтожь вражеский отряд за 12 ходов.
+
+**[Скрытая расстановка](docs/ru/screen.md#скрытая-расстановка)**
+
+Прикрыть правый фланг или подтянуть бойца к центру? Орки уже заняли позиции. Скан покажет, где они сейчас. Сумеешь угадать, куда они шагнут? [Смотреть «На опережение»](https://anton-vinogradov.github.io/twin-turn/?mode=deploy&lang=ru#trailer).
 
 **[Туман войны · пробный режим](docs/ru/fog.md)**
 
@@ -38,7 +42,7 @@
 
 ## Как идёт разработка
 
-В [следующей пробе](docs/ru/design-stages.md) проверим, изменишь ли ты свой план, если один орк начнёт бой на соседней клетке. Первую мобильную версию планируем для iPhone, затем для Android. Пока можно играть в браузере на телефоне. [Первый эскиз обложки](docs/art/twin-turn.png) сохранили для работы над расами.
+В [пробе 4A](docs/ru/design-stages.md) проверяем, изменишь ли ты свой план, если один орк начнёт бой на соседней клетке. Первую мобильную версию планируем для iPhone, затем для Android. Пока можно играть в браузере на телефоне. [Первый эскиз обложки](docs/art/twin-turn.png) сохранили для работы над расами.
 
 [Собрать игру](docs/ru/release-0.1.md#сборка) · [Повторить первый бой в терминале](docs/ru/first-battle.md) · [Сценарий ролика](docs/ru/release-0.1.md#первый-ролик)
 

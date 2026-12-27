@@ -1,4 +1,4 @@
-import type { MatchMode } from '../match/session.ts'
+import type { PlayMode } from './modes.ts'
 import type { Outcome } from '../battle/types.ts'
 import { $, button } from './common.ts'
 import { icon } from './icons.ts'
@@ -16,7 +16,7 @@ function show(title: string, body: string, actions: string, style = '') {
   modal.scrollTop = 0
 }
 
-export function help(fog: boolean) {
+export function help(fog: boolean, deploying: boolean) {
   const tips = [
     ['move', t('Move one or two steps along the grid. If two fighters reach a cell together, both stop short.',
       'Пройдите до двух клеток по горизонтали или вертикали. Если двое одновременно идут в одну клетку, оба остановятся перед ней.')],
@@ -31,36 +31,62 @@ export function help(fog: boolean) {
   show(t('How to play','Как играть'),
     '<p>'+t('Destroy the red HQ or wipe out the Orcs. Both squads act at once. If neither side wins in 12 turns, it’s a draw.',
       'Разрушьте красный штаб или уничтожьте всех орков. Отряды ходят одновременно. Если за 12 ходов никто не победит, будет ничья.')+'</p>'+
+    (deploying ? '<div class="tip scan">'+icon('formation')+'<span>'+
+      t('Tap Flank or Center, or tap F6 or E6 on the board. The Orcs have already picked their positions in secret. Deploy locks yours. The timer starts when you select a fighter in battle.',
+        'Выберите «Фланг» или «Центр» кнопкой или на поле. Орки уже заняли позиции втайне от вас. Нажмите «В бой», чтобы подтвердить расстановку. Таймер запустится при выборе бойца в бою.')+'</span></div>' : '')+
     extra+tips.map(([glyph,line]) => '<div class="tip '+glyph+'">'+icon(glyph)+'<span>'+line+'</span></div>').join('')+
     '<p>'+t('Select a blue fighter, choose an order and confirm it. Tap again to edit. Ready or the 30-second limit locks in confirmed orders. Fighters marked ! wait.',
       'Выберите синего бойца, отдайте приказ и подтвердите его. Нажмите на бойца ещё раз, чтобы передумать. По кнопке «Готов» или через 30 секунд сработают подтверждённые приказы. Бойцы с «!» пропустят ход.')+'</p>', resume())
 }
 
-export function pause() {
-  show(t('Paused','Пауза'),'<p>'+t('Your orders are safe. The clock is stopped.','Приказы сохранены. Таймер остановлен.')+'</p>',resume())
+export function pause(deploying: boolean) {
+  const message = deploying
+    ? t('Take your time. Deployment has no time limit.', 'На расстановку нет ограничения по времени.')
+    : t('Your orders are safe. The clock is stopped.','Приказы сохранены. Таймер остановлен.')
+  show(t('Paused','Пауза'),'<p>'+message+'</p>',resume())
 }
 
-export function trailer(mode: MatchMode) {
+function story(mode: PlayMode) {
+  switch (mode) {
+    case 'deploy': return {
+      name: t('Lead the Shot','На опережение'),
+      description: t('A fighter aims at an empty cell. An Orc steps into the shot.',
+        'Боец целится в пустую клетку. Орк выходит под выстрел.'),
+    }
+    case 'fog': return {
+      name: t('Blind fire','Огонь вслепую'),
+      description: t('After a scan, two shots into fog. Both wounded Orcs emerge next turn.',
+        'После скана бойцы стреляют в туман. На следующем ходу из него выходят два раненых орка.'),
+    }
+    case 'open': return {
+      name: t('Double flank','Удар с двух сторон'),
+      description: t('Two fighters flank the Orcs and strike their HQ.','Два бойца обходят орков и бьют по штабу.'),
+    }
+  }
+}
+
+export function trailer(mode: PlayMode) {
   const src = ($('trailer-'+mode+t('-en','-ru')) as HTMLTemplateElement).content.textContent
-  const name = mode === 'fog' ? t('Blind fire','Огонь вслепую') : t('Double flank','Удар с двух сторон')
-  const description = mode === 'fog'
-    ? t('After a scan, two shots into fog. Both wounded Orcs emerge next turn.',
-      'После скана бойцы стреляют в туман. На следующем ходу из него выходят два раненых орка.')
-    : t('Two fighters flank the Orcs and strike their HQ.','Два бойца обходят орков и бьют по штабу.')
+  const {name, description} = story(mode)
   show(name, '<img alt="'+description+'" src="'+src+'">',
     button('resume','play',t('Play','Играть'),'primary'),'trailer')
 }
 
 const again = () => button('again','reset',t('New battle','Новый бой'),'primary')
-export function restart() {
-  show(t('Start over?','Начать заново?'),'<p>'+t('This battle and its log will be cleared.','Текущая партия и её журнал будут удалены.')+'</p>',resume()+again())
+export function restart(mode: PlayMode) {
+  const message = mode === 'deploy'
+    ? t('Clear this battle and its log and choose your formation again?',
+      'Начать с расстановки? Текущая партия и её журнал будут удалены.')
+    : t('This battle and its log will be cleared.','Текущая партия и её журнал будут удалены.')
+  show(t('Start over?','Начать заново?'),'<p>'+message+'</p>',resume()+again())
 }
-export function switchMode(enable: boolean) {
-  const title = enable ? t('Play with fog?','Бой с туманом?') : t('Open battle?','Открытый бой?')
+export function switchMode(next: PlayMode) {
+  const title = next === 'deploy' ? t('Choose a formation?','Выбрать расстановку?')
+    : next === 'fog' ? t('Play with fog?','Бой с туманом?') : t('Open battle?','Открытый бой?')
   const message = t('Changing the mode starts a new battle and clears the log.',
     'При смене режима начнётся новый бой. Журнал текущей партии очистится.')
   show(title,'<p>'+message+'</p>',button('resume','close',t('Cancel','Отмена'))+
-    button('switch','reset',t('Start','Начать'),'primary'))
+    button(next === 'deploy' ? 'start-deploy' : 'switch','reset',t('Start','Начать'),'primary'))
 }
 
 export function finished(outcome: Outcome) {

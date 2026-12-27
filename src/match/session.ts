@@ -1,6 +1,6 @@
 import { orderIssue } from '../battle/orders.ts'
 import { resolveTurn } from '../battle/resolve.ts'
-import type { LockedPlan, Order, Outcome, Side, TurnResult } from '../battle/types.ts'
+import type { BattleSnapshot, LockedPlan, Order, Outcome, Side, TurnResult } from '../battle/types.ts'
 import { planBot } from '../bot/planner.ts'
 import { createSkirmish, planningMs, skirmishRules as rules } from '../scenarios/skirmish.ts'
 import { observeTurn, initialView, type PlayerTurn, type PlayerView } from './vision.ts'
@@ -12,7 +12,7 @@ export type ScanStatus = 'off' | 'available' | 'queued' | 'spent'
 // North commits before the player can edit orders. Drafts and the clock stay outside the bot.
 export class MatchSession {
   readonly mode: MatchMode
-  #battle = createSkirmish()
+  #battle: BattleSnapshot
   #views: Record<Side, PlayerView>
   #scans: Record<Side, ScanStatus>
   #north: LockedPlan
@@ -21,8 +21,9 @@ export class MatchSession {
   #phase: Phase = 'planning'
   #remainingMs = planningMs
 
-  constructor(mode: MatchMode = 'open') {
+  constructor(mode: MatchMode = 'open', start = createSkirmish()) {
     this.mode = mode
+    this.#battle = start
     this.#views = mode === 'fog' ? {
       south: initialView(this.#battle, 'south', rules.board),
       north: initialView(this.#battle, 'north', rules.board),

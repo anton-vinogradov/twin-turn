@@ -20,11 +20,11 @@ const template = readFileSync('src/web/index.html', 'utf8')
   .replace('/* SCRIPT */', () => output('.js'))
   .replace('FONT-LICENSES', () => licenses.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'))
 // Keep the playable page small. Fetch the chosen trailer only when requested.
-// The downloadable build includes both recordings and works offline.
+// The downloadable build includes all recordings and works offline.
 mkdirSync('dist/site', { recursive: true })
 let site = template
 let offline = template
-for (const [mode,story] of [['open','first-strike'], ['fog','blind-fire']] as const) {
+for (const [mode,story] of [['open','first-strike'], ['fog','blind-fire'], ['deploy','lead-shot']] as const) {
   for (const language of ['en', 'ru']) {
     const name = story + (language === 'ru' ? '.ru' : '') + '.gif'
     const source = 'docs/art/' + name
@@ -37,4 +37,6 @@ for (const [mode,story] of [['open','first-strike'], ['fog','blind-fire']] as co
 writeFileSync('dist/site/index.html', site)
 writeFileSync('dist/site/.nojekyll', '')
 writeFileSync('dist/index.html', offline)
-writeFileSync('dist/fog.html', offline.replace('<html lang="en">','<html lang="en" data-mode="fog">'))
+for (const mode of ['fog','deploy']) {
+  writeFileSync('dist/'+mode+'.html', offline.replace('<html lang="en">','<html lang="en" data-mode="'+mode+'">'))
+}

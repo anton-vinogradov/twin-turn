@@ -4,7 +4,7 @@
 
 ## Development stages
 
-**Stage 3 · [Fog and scouting](fog.md).** Try the same [match against the bot](bot.md) with limited vision. The open board from [v0.1.0](release-0.1.md) remains the default. The [5 × 5 replay](first-battle.md) still checks the same turn rules. **Next up** is a [test of two starting positions](playtests.md#one-orc-two-starts).
+**Stage 4A · [Hidden deployment](screen.md#hidden-deployment).** [Choose a starting position](https://anton-vinogradov.github.io/twin-turn/?mode=deploy&lang=en) against the bot. The fixed [fog match](fog.md) and the default open board from [v0.1.0](release-0.1.md) remain available for comparison. Before pricing the scan, test with players how [moving one Orc](playtests.md#one-orc-two-starts) affects where they aim.
 
 The [design stages](design-stages.md) explain what we still need to learn from players. The table below shows a proposed order of development. Keep earlier checks running as we work toward the [full game](game-design.md).
 

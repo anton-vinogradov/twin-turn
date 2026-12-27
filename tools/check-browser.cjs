@@ -69,6 +69,8 @@ async function check(page) {
   await tap('mode','switch')
   assert.equal(await page.locator('.piece').count(),8)
 
+  await require('./check-deployment.cjs')(page,tap,confirm)
+
   // Advance a paused clock, then let an unconfirmed replacement time out.
   const now = new Date('2026-01-02T09:00:00Z')
   await page.clock.install({time:now})

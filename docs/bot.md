@@ -2,7 +2,7 @@
 
 **English** · [Русский](ru/bot.md) · [Development stages](README.md#development-stages)
 
-**Stages 2 and 3.** The bot plays one side of a local match. It gives orders to manual units. [Automated units](game-design.md#unit-control-and-fog-of-war) with individual scripts come later.
+The bot plays one side of a local match. It gives orders to manual units. [Automated units](game-design.md#unit-control-and-fog-of-war) with individual scripts come later.
 
 ## First playable match
 
@@ -13,9 +13,20 @@ The [browser match](../src/scenarios/skirmish.ts) uses a **7 × 7 board with thr
 | North | D1 | B2, D3, F2 |
 | South | D7 | B6, D5, F6 |
 
-By default both sides see the whole board. In [fog of war](fog.md), the bot plans from its own view. In both modes it locks its plan before you start editing yours. It never sees your orders, drafts or time spent planning.
+By default both sides see the whole board. In [fog of war](fog.md), the bot plans from its own view. It always locks its plan before you start editing yours. It never sees your orders, drafts or time spent planning.
 
 Use the [browser controls](screen.md#browser-match) to give orders. Both plans resolve together under the [same rules as the recorded battle](first-battle.md#one-turn).
+
+### Bot starting positions
+
+The table above shows the fixed start. In [stage 4A](screen.md#hidden-deployment) both sides have the same choice. The bot’s right fighter can stay on B2 or shift to C2. That’s your left as you look at the board.
+
+<details>
+<summary>Layout sequence for repeatable tests</summary>
+
+The bot cycles through four starts — C2, B2, B2, C2. This lets us [compare two openings](playtests.md#one-orc-two-starts) without a random draw. Only confirmed deployments advance the sequence. Your choice has no effect on the order. Reloading the page resets it.
+
+</details>
 
 ### A predictable first opponent
 
@@ -41,7 +52,7 @@ Units cannot reserve cells. If two allies choose the same cell, the ordinary [co
 - **After a retreat.** South orders B4 → B5 and D4 → D5. Both attacks miss. On the next turn the bot advances B2 → B3 and D2 → D3.
 - **A full game.** If South skips every turn, North eliminates the squad on turn 2. The bot also wins after rotating the board and swapping sides.
 
-**When setup arrives.** Give the bot the same votes, budget and deployment limits. Check a full match from the first vote. It must choose without seeing a sealed bid, hidden race or private loadout.
+**When bidding arrives.** Give the bot the same votes, budget and deployment limits. Check a full match from the first vote. It must choose without seeing a sealed bid, hidden race or private loadout.
 
 ## Can a player outthink the bot?
 

@@ -29,13 +29,19 @@ Write down one choice each and predict the opponent’s move before revealing ei
 
 Swap sides. Ask what the other player stood to gain and what you would change next turn. If both people just guessed, try a position with a clearer threat.
 
+## Scouting the flank
+
+**Stage 4A · [engine results](../test/deployment.test.ts).** Start with [deployment](screen.md#hidden-deployment). First compare vision without a scan. Leave B6 idle, retreat from D5 to D6 and move the right fighter two cells forward. With Flank the fighter reaches F4 and sees one Orc on F3. With Center they reach E4 and see two Orcs on D4 and F3.
+
+Now pick Flank and repeat the [first trailer](release-0.1.md#the-first-trailer). Save the scan. By the end of turn one the fighter on B4 can see the left Orc. If it’s on B3, move from B4 through C4 to C3. If it’s on C3, move from B4 through B3 to B2. Keep the other orders from the trailer. On turn three either position puts C1 within reach. Pick the clear route and two hits destroy the HQ on turn four. Pick the other route and the Orc blocks the fighter. The strike from the other flank leaves the HQ with 2 HP.
+
 ## One Orc, two starts
 
-**Stage 4A, engine comparison only.** Repeat the [fog opening](fog.md) twice. Keep the usual start in the first run. In the second, move only the Orc from B2 to C2 before play. The browser has no layout picker yet.
+**Browser check.** Open a [fresh match](https://anton-vinogradov.github.io/twin-turn/?mode=deploy&lang=en). Switch from Flank to Center and back. Tap Deploy. After two turns tap **New battle** without reloading the page and pick Flank again. Only [one Orc’s starting cell](bot.md#bot-starting-positions) changes.
 
-On turn one move B6 → B5 and D5 → D6. Leave F6 idle. Preserve the bot’s usual scan. Without a scan, South sees identical positions and events in both runs. A scan reveals the left Orc on B3 or C3. The others are on D4 and F3.
+On turn one move B6 → B5 and D5 → D6. Leave F6 idle. Queue a scan and tap Ready. The left Orc appears on C3 in the first match and B3 in the second. The others are on D4 and F3. Without a scan, the same orders give South identical positions and events in both matches.
 
-For turn two keep the bot’s plan fixed within each run. Defend D6 and leave F6 idle. The fighter on B5 has one shot. Where will the Orc be when it lands?
+On turn two defend D6 and leave F6 idle. The fighter on B5 has one shot. Where will the Orc be when it lands?
 
 | Scan shows | What the bot does | Fire at B3 | Fire at C4 |
 | --- | --- | --- | --- |
@@ -45,6 +51,14 @@ For turn two keep the bot’s plan fixed within each run. Defend D6 and leave F6
 **What South sees.** The table shows the engine’s result. At impact, B3 is back in fog. The log says “Result unknown” for either shot at that cell. South can see C4 and the result there. The scan showed the Orc’s position, leaving the player to predict its next move.
 
 **With players, still to try.** Use two prepared views of the same turn. Ask where to aim from the ordinary view, then show the scan and ask again. Keep the bot’s order hidden. Show the outcome only after both answers. Vary which layout people see first. Record what they learned and whether that changed their plan. This checks how they use a snapshot. The [purchase trial](design-stages.md#stage-4-in-four-trials) asks what they would give up to get one.
+
+### Lead the Shot trailer
+
+[Watch on the site](https://anton-vinogradov.github.io/twin-turn/?mode=deploy&lang=en#trailer) · [GIF](art/lead-shot.gif) · [Recording script](../tools/lead-shot.cjs)
+
+Reload the page and choose Center. Leave the right fighter on E6. Repeat the first turn with a scan. The snapshot shows an Orc on C3. Defend D6 and shoot from B5 at the empty cell C4. The Orc walks into the shot and survives with 1 HP.
+
+To record after [building](release-0.1.md#rebuild), run `node tools/trailer.cjs ru deploy` and `node tools/trailer.cjs en deploy`. Rebuild with both recordings. Open `dist/deploy.html` to start at deployment offline.
 
 ## Blind fire
 

@@ -8,7 +8,7 @@ import { health, type Selection } from './board.ts'
 import { scanButton } from './fog.ts'
 import type { PlayerView } from '../match/vision.ts'
 
-export function header(sound: boolean, fog: boolean) {
+export function controls(sound: boolean) {
   document.documentElement.lang = ru ? 'ru' : 'en'
   $('controls').innerHTML =
     button('trailer','play',t('Trailer','Трейлер'),'trailer-link')+
@@ -16,11 +16,16 @@ export function header(sound: boolean, fog: boolean) {
     button('sound',sound ? 'sound' : 'mute',sound ? t('Mute','Выключить звук') : t('Enable sound','Включить звук'),'',false)+
     button('help','help',t('How to play','Как играть'),'',false)+
     button('pause','pause',t('Pause','Пауза'),'',false)
+}
+
+export function header(fog: boolean, offerDeployment: boolean) {
   $('time-icon').innerHTML = icon('timer')
   $('game').classList.toggle('fog',fog)
   $('mode').innerHTML = '<button role="switch" aria-checked="'+fog+'" data-action="mode"><i></i>'+
     t('Fog','Туман')+'</button>'
-  $('foot-left').innerHTML = button('history','history',t('Battle log','Журнал боя'))
+  $('foot-left').innerHTML = offerDeployment
+    ? button('setup','formation',t('Deployment','Расстановка'),'setup-link')
+    : button('history','history',t('Battle log','Журнал боя'))
   $('foot-right').innerHTML = button('restart','reset',t('New battle','Новый бой'))
 }
 

@@ -14,7 +14,7 @@ The [development stages](README.md#development-stages) track what we can build a
 | 2. A full match against the bot. | Can I tell when waiting puts my HQ at risk? | [Compare three plans](playtests.md#three-plans-against-the-bot). Pause before the threat lands and ask what the defender could still change. |
 | 3. Each side gets a private view. | Which fact would make me change an order? | [Move one hidden Orc](playtests.md#one-orc-two-starts). Ask for an order before showing the scan and again afterwards. |
 
-The same two-flank rush beat the bot in four turns with and without fog. A player can memorize this opening. Our next test changes the starting position so the player has a reason to look again.
+The same two-flank rush beat the bot in four turns with and without fog. A player can memorize this opening. With [different starting positions](playtests.md#scouting-the-flank), the second turn calls for a choice of routes.
 
 ## How to test one idea
 
@@ -31,12 +31,12 @@ Keep one example that changes and one that should stay the same. A change to a s
 
 | Trial | Smallest useful comparison | What would justify the next step? |
 | --- | --- | --- |
-| 4A · Hidden deployment | Offer two layouts per side. Keep the same three fighters and leave the HQ in place. Lock both choices before the first order. Keep the current fixed start for comparison. | Players can point to a threat that changed their route or target. A hidden change stays private until something reveals it. If everyone repeats the opening, revisit the positions. |
+| [4A · Hidden deployment](screen.md#hidden-deployment) | The browser offers two layouts per side. Compare them with the same squad in its original positions. | Players can point to a threat that changed their route or target. A hidden change stays private until something reveals it. If everyone repeats the opening, revisit the positions. |
 | 4B · One purchase | Give both sides the same fixed budget. Try three fighters with one scan against four without a scan. Swap sides. Keep the free scan in the existing fog match. | A player can explain when to buy the scan and when to take a fourth fighter. Try to recover from a poor purchase on the board. If that proves impossible, revisit the trade before adding bids. |
 | 4C · Budget bids | First find two budgets that allow different purchases. Compare matching and different [bids](options.md). Check both coin outcomes and rounding at the midpoint. Replay the recorded draw. | At every possible total, both sides get the same budget and can field a legal squad. Players can name a different plan they would use at a different budget. Otherwise keep a fixed budget for now. |
 | 4D · Presets | [Build the same squad](options.md#building-a-squad) by hand and from a preset after an earlier purchase. Try an exact fit, a shortfall and a surplus. | The same legal squad reaches deployment faster. Earlier purchases survive, unaffordable presets stay hidden and spare tokens can still be spent. Recheck positions on the current map. |
 
-These are proposed comparisons. The browser still uses fixed squads and positions. The proposed [race vote](options.md#revealing-races) would still come before bidding in a full match. Test that vote once players can choose different races. Leave faith, traps and fortifications out of the first comparison.
+We checked the turn outcomes for 4A. We still need to see how players use the information. Trials 4B–4D remain proposals. The proposed [race vote](options.md#revealing-races) would still come before bidding in a full match. Test that vote once players can choose different races. Leave faith, traps and fortifications out of the first comparison.
 
 ## What comes later
 

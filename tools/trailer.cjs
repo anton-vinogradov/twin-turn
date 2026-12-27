@@ -9,7 +9,9 @@ const width = 840
 const height = 570
 const language = process.argv[2] === 'ru' ? 'ru' : 'en'
 const ru = language === 'ru'
-const fog = process.argv[3] === 'fog'
+const mode = process.argv[3] || 'open'
+const story = {open:'first-strike', fog:'blind-fire', deploy:'lead-shot'}[mode]
+assert.ok(story, 'Choose open, fog or deploy')
 const script = [
   ['B6','B4','F6','F4', ru ? 'ОБХОДИМ<br>С ФЛАНГОВ' : 'TAKE BOTH<br>FLANKS'],
   ['B4','C3','F4','E3', ru ? 'УХОДИМ<br>ИЗ-ПОД УДАРА' : 'DODGE<br>THE ATTACK'],
@@ -22,7 +24,7 @@ async function record(page) {
   const delay = []
   const start = new Date('2026-01-01T10:00:00Z')
   await page.clock.install({ time: start })
-  await page.goto(pathToFileURL('dist/index.html').href + '?lang=' + language + (fog ? '&mode=fog' : ''))
+  await page.goto(pathToFileURL('dist/index.html').href + '?lang=' + language + '&mode=' + mode)
   await page.evaluate(() => document.fonts.ready)
   await page.clock.pauseAt(new Date(start.getTime() + 20000))
   await page.addStyleTag({ content: `
@@ -82,7 +84,9 @@ async function record(page) {
     if (show) await frame(270)
     await tap('#dock [data-action=confirm]')
   }
-  if (fog) {
+  if (mode === 'deploy') {
+    await require('./lead-shot.cjs')({page,ru,tap,order,frame})
+  } else if (mode === 'fog') {
     await require('./blind-fire.cjs')({page,ru,tap,order,frame})
   } else {
     await firstStrike()
@@ -108,7 +112,7 @@ async function record(page) {
     assert.equal(await page.locator('#title').textContent(),ru ? 'Победа' : 'Victory')
     await frame(1750)
   }
-  const filename = 'docs/art/'+(fog ? 'blind-fire' : 'first-strike')+(ru ? '.ru' : '')+'.gif'
+  const filename = 'docs/art/'+story+(ru ? '.ru' : '')+'.gif'
   const result = await sharp(Buffer.concat(frames), {
     raw: {width,height:height*frames.length,channels:4,pageHeight:height},
   }).gif({delay, loop:0, dither:0, effort:4, interFrameMaxError:8, interPaletteMaxError:16}).toFile(filename)

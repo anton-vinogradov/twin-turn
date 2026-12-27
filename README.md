@@ -2,13 +2,17 @@
 
 **English** · [Русский](README.ru.md)
 
-**[Play with fog](https://anton-vinogradov.github.io/twin-turn/?mode=fog&lang=en)** · [Open board](https://anton-vinogradov.github.io/twin-turn/?lang=en) · [Download v0.1.0](https://github.com/anton-vinogradov/twin-turn/releases/download/v0.1.0/Twin-Turn.html) · [Controls](docs/screen.md)
+**[Play with deployment](https://anton-vinogradov.github.io/twin-turn/?mode=deploy&lang=en)** · [Fog](https://anton-vinogradov.github.io/twin-turn/?mode=fog&lang=en) · [Open board](https://anton-vinogradov.github.io/twin-turn/?lang=en) · [Download v0.1.0](https://github.com/anton-vinogradov/twin-turn/releases/download/v0.1.0/Twin-Turn.html) · [Controls](docs/screen.md)
 
 **Two players. One turn.** You send two fighters down the flanks, leaving one alone in the center. If the Orcs take the bait, you can reach their HQ. What if they’re already waiting for you on the wings?
 
 [![A match against the bot. Two Humans slip past the Orcs and strike the HQ together.](docs/art/first-strike.gif)](https://anton-vinogradov.github.io/twin-turn/?lang=en)
 
 In the [first release](docs/release-0.1.md), you lead three Humans against three Orcs. The bot has already picked its orders when you select your first fighter. Both squads act at once. Destroy the red HQ or wipe out the Orcs within 12 turns.
+
+**[Hidden deployment](docs/screen.md#hidden-deployment)**
+
+Cover the right flank or bring a fighter closer to the center? The Orcs have already taken their positions. A scan tells you where they are. Can you predict their next step? [Watch Lead the Shot](https://anton-vinogradov.github.io/twin-turn/?mode=deploy&lang=en#trailer).
 
 **[Fog of war · playtest](docs/fog.md)**
 
@@ -38,7 +42,7 @@ Follow a match from bidding to victory in the [core design](docs/game-design.md)
 
 ## Follow development
 
-Our [next design test](docs/design-stages.md) asks whether moving a single Orc changes your opening plan. We plan to release on iPhone first, then Android. You can already try the browser version on your phone. We’re keeping the [first cover sketch](docs/art/twin-turn.png) for the next round of faction design.
+[Stage 4A](docs/design-stages.md) asks whether moving a single Orc changes your opening plan. We plan to release on iPhone first, then Android. You can already try the browser version on your phone. We’re keeping the [first cover sketch](docs/art/twin-turn.png) for the next round of faction design.
 
 [Build the game](docs/release-0.1.md#rebuild) · [Replay the first battle in a terminal](docs/first-battle.md) · [Trailer storyboard](docs/release-0.1.md#the-first-trailer)
 

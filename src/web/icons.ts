@@ -1,4 +1,9 @@
 const shapes = {
+  formation: '<path d="M2 8V3h5m10 0h5v5M2 16v5h5m10 0h5v-5"/><path d="M12 6l3 5H9zm-6 7 3 5H3zm12 0 3 5h-6z" fill="currentColor" stroke="none"/>',
+  lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>',
+  wide: '<path fill="currentColor" stroke="none" d="M12 1l4 4-4 4-4-4zM4 10l4 4-4 4-4-4zm16 0 4 4-4 4-4-4z"/><path d="M10 19h4v3h-4z"/>',
+  tight: '<path fill="currentColor" stroke="none" d="M12 1l4 4-4 4-4-4zM4 10l4 4-4 4-4-4zm12 0 4 4-4 4-4-4z"/><path d="M10 19h4v3h-4z"/>',
+  place: '<path d="M2 8V3h5m10 0h5v5M2 16v5h5m10 0h5v-5M8 12h8m-4-4v8"/>',
   scan: '<circle cx="12" cy="12" r="9.5"/><path d="M17.5 12a5.5 5.5 0 1 1-5.5-5.5M12 12l7-7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="6.8" cy="14" r="1"/>',
   move: '<path d="M12 2v20m-3-3 3 3 3-3M9 5l3-3 3 3M2 12h20m-3-3 3 3-3 3M5 9l-3 3 3 3"/>',
   attack: '<circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
