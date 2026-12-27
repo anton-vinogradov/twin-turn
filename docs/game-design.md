@@ -20,7 +20,7 @@ The first mobile target is iPhone in portrait orientation. We test the mechanics
 
 ## Match setup
 
-We’re considering a [vote on whether to reveal both races](options.md#revealing-races) before players bid on the budget.
+Before bidding on the budget, players could [vote on revealing races](options.md#revealing-races) and then [choose a board](options.md#choosing-a-board).
 
 For now, only the opening votes and bids involve chance. Once battle starts, the same state and orders give the same result. [Skills with a chance of success](options.md#agreeing-on-match-settings) remain an open question.
 

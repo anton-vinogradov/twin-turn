@@ -43,7 +43,7 @@ Points for control would give players a reason to advance even if the position i
 
 ## Agreeing on match settings
 
-The [starting budget](game-design.md#match-setup) is the first numerical setting. The race vote and planning time are proposals. Test setup separately from a battle with prepared squads. For now, only votes and bids involve chance. We could later test whether a skill with a stated chance of success gives players a worthwhile choice.
+The [starting budget](game-design.md#match-setup) is the first numerical setting. The race vote, board choice and planning time are proposals. Test setup separately from a battle with prepared squads. For now, only votes and bids involve chance. We could later test whether a skill with a stated chance of success gives players a worthwhile choice.
 
 ### Revealing races
 
@@ -55,9 +55,21 @@ The [starting budget](game-design.md#match-setup) is the first numerical setting
 | Yes / No or No / Yes | Flip one fair coin. Heads reveals both races, tails keeps both hidden. |
 | Yes / Yes | Reveal both races. This is an assumption for the test. |
 
-**Reveal.** Both players choose their races in secret. Once both choices are locked, show the races together, then take budget bids. The game reveals no skills or beliefs, though a player facing Orcs can infer their [shared faith](races.md#faith-of-the-horde).
+**Reveal.** Both players choose their races in secret. Once both choices are locked, show the races together, then choose the board. The game reveals no skills or beliefs, though a player facing Orcs can infer their [shared faith](races.md#faith-of-the-horde).
 
-**Keep hidden.** Go straight to the budget bids. For this test, both players lock their races in private once the budget is known. The game keeps those choices hidden throughout setup.
+**Keep hidden.** Choose the board without revealing either race. For this test, both players lock their races in private once the budget is known. The game keeps those choices hidden throughout setup.
+
+### Choosing a board
+
+**Proposed vote after the race vote and before budget bids.** Each player privately picks one of three boards or “Any”. Reveal both votes together. A shared choice wins. If one player has no preference, use the other’s choice. If neither cares, use Twin Flanks. If two different boards were requested, flip a fair coin between them and record the result. Both players get the same board. The starting budget is still the first numerical bid.
+
+| Board | Reason to pick it |
+| --- | --- |
+| **Breakthrough · 7 × 10** | A short detour around the center lets a compact squad cover a flank quickly. Can you break up the horde before it gathers? |
+| **Twin Flanks · 9 × 10** | Same depth, two extra columns. An attack on one wing can draw defenders away from the other. |
+| **Deep Raid · 9 × 12** | Two extra rows buy time to scout. An early rush can still catch someone waiting for a second sighting. |
+
+Use the same empty terrain first. On the [same phone](playtests.md#tactics-on-a-phone), check whether a player changes their bid or opening route after seeing the board. If everyone just accepts the default, skip the vote in quick matches. Recheck with probes and piercing weapons before adding larger boards.
 
 ### Example token bids
 

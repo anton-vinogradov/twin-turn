@@ -34,7 +34,7 @@ The [recorded battle](first-battle.md#four-turns-to-replay) uses two fighters pe
 | Prices | Cost of each unit, skill, fortification and trap | Purchase frequency at different budgets |
 | Planning | Time per turn for both players | Timeouts and manual units left without orders |
 | [Match length](game-design.md#game-format) | [Turn limit](options.md#the-cost-of-waiting) at a fixed planning time | Time from setup to result, time spent preparing and share of matches that reach the limit without a capture |
-| [Board size](playtests.md#tactics-on-a-phone) | 9 × 14 or 11 × 16 cells in portrait mode | Routes players choose, time to plan, misread orders and missed taps |
+| [Board size](playtests.md#tactics-on-a-phone) | [Three candidates](options.md#choosing-a-board) in portrait mode. Compare with the 7 × 7 trial and larger boards. | Routes players choose, time to plan, misread orders and missed taps |
 | Movement | Cells per move, width of terrain revealed along the path | Turns to first contact and frequency of blocked paths |
 | Combat | Unit health, HQ durability, attack damage, damage reduction | Turns to defeat a unit or destroy the HQ |
 | Area skills | Range, number of affected cells, effect strength | Targets hit per use and total damage dealt |

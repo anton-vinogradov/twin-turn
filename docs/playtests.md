@@ -86,7 +86,23 @@ Keep the starting state, both locked plans, the rule version and the expected ou
 
 ## Tactics on a phone
 
-Compare two candidate board sizes, 9 × 14 and 11 × 16, on the same phone in portrait mode. Use the same squads, a central route and two ways around it with cover. Can the larger board give players more room to maneuver while keeping the [plan](screen.md) readable?
+**First choice to try · 9 × 10.** The current 7 × 7 match puts the center fighters in firing range on turn one. With ten rows they start five steps apart. Nine columns leave room to go around the sides. Keep 7 × 7 for the fixed comparisons in 4A.
+
+**[Engine comparison](../tools/board-study.ts).** Run `node tools/board-study.ts`. Three fighters start on each side. The center is two rows ahead of the HQ. The wings are one row ahead and one column in from the edges. South moves straight ahead one or two steps per turn, firing at the nearest visible target when in range. South saves the scan. North uses the browser bot. Each pair below gives the turn South first sees an enemy fighter and the turn either side first takes damage.
+
+| Board | One step | Two steps | Cell width on a 375 × 667 screen |
+| --- | --- | --- | --- |
+| 7 × 7 | 2 / 3 | 1 / 2 | 48 px |
+| 7 × 10 | 2 / 3 | 2 / 3 | 38 px |
+| 9 × 10 | 2 / 3 | 2 / 3 | 37 px |
+| 9 × 11 | Neither by turn 12 | 2 / 3 | 34 px |
+| 9 × 12 | 3 / 4 | 2 / 3 | 32 px |
+| 9 × 14 | 4 / 5 | 3 / 4 | 27 px |
+| 11 × 16 | 5 / 6 | 4 / 5 | 24 px |
+
+On 9 × 11, one-step advances kept contesting the middle row in fog. A change of pace broke the pattern. These are two openings on empty terrain. The widths are rounded CSS pixels measured in a separate portrait browser prototype. They tell us how much space is available. We still need to measure missed taps on a phone.
+
+**Next test with players.** Compare [three board choices](options.md#choosing-a-board) on the same phone with the same squads. Try cover on the two flanks in a separate pass. Does extra space open up a route while keeping the [plan](screen.md) readable?
 
 1. Fit both halves on screen without scrolling. Show the player’s HQ at the bottom and the opposing HQ at the top if its location is known. Repeat with the opposing HQ hidden.
 2. Assign a move to one unit and an attack to another. Mark each order with an icon on the unit and draw a line to its destination or target without text. Leave one manual unit without an order next to an automated unit of the same type.
