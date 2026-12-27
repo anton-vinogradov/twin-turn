@@ -18,6 +18,18 @@ For an opposing unit, distinguish **possible** skills from **confirmed** ones. S
 
 Open the same panel before a purchase or before loading a preset. A reference guide lists all options outside a match. Inspection works with taps alone, without a long press or hover.
 
+## Three ways to fire
+
+**Design sketch.** Each fighter carries one weapon shown on their card. The weapon determines which cells a shot covers. Set [attack timing](turn.md#area-effects) separately. For the first comparison each shot costs one order and lands after movement. Stage 4A still uses the ordinary attack.
+
+| Weapon | Highlight when aiming | How to respond |
+| --- | --- | --- |
+| Short-range shotgun | A row of three cells immediately ahead in the chosen direction. Hits all enemies in that row. | Step back or come around the side. |
+| Sniper rifle | A single distant cell. Fighters along the way are safe. | Change cells. Against [the Others](races.md#the-others--choose-the-moment), check the edge of the probe beam. |
+| Piercing shot | Every cell in a straight row or column from the adjacent cell through the target, including allies and enemies. The shot ends at the target. | Leave the line or force the shooter to risk a friendly hit. |
+
+**One position, three weapons.** The shooter at C5 faces up. An enemy leaves C3 for B4 and a second one steps into C3. A friendly unit holds C4. The shotgun covers B4, C4 and D4, hitting the first enemy. A sniper shot at C3 hits the second. A piercing shot to C3 also hits the ally on C4. Can the player see that risk before confirming?
+
 ## Exceptions to a rule
 
 A race trait or a selected skill can change a general rule under a stated condition. The description tells players when the exception applies and what it changes. Knowing that a skill exists leaves room for scouting to reveal whether an opponent brought it.

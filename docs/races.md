@@ -8,7 +8,7 @@
 
 Each player chooses a race for their own squad independently. The initial roster includes Orcs, Humans, and the Others, with room for more races later. Each race has its own skills alongside those available to everyone.
 
-**First browser match.** Humans face Orcs with the same orders and stats. The horde’s belief belongs to a later playtest. The Others sit this one out. When we return to them, the T’au are a reference for how advanced technology might reward coordination at range. Their own look and rules are still open.
+**First browser match.** Humans face Orcs with the same orders and stats. The horde’s belief belongs to a later playtest. The Others are still in design.
 
 ### Humans · Predictable behavior
 
@@ -24,9 +24,13 @@ Orcs reproduce during battle. Their offspring are weaker than adults and have a 
 
 ### The Others · Choose the moment
 
-The Others have far more advanced technology than Humans or Orcs. It lets them stay hidden and strike with certainty. Their advantage comes with vulnerabilities an opponent can exploit.
+The Others can stay hidden and reach any cell on the board. Probes help their shooters find a target. An opponent may never see the shooter and still spoil the shot.
 
-We still need to choose the vulnerabilities, the conditions for a guaranteed hit and what can prevent it. The player has to judge when waiting for a better opportunity becomes too costly.
+**Second Eye trial.** A probe lights up a small patch of ground. Both players see the boundary. The Others see the fighters inside. Their shooter can aim at a cell as usual or have the probe track one visible enemy. If that enemy finishes movement inside the beam, a [sniper shot](skills.md#three-ways-to-fire) follows them to their new position. If the enemy leaves the beam, the shot lands on the original cell. Someone else might have moved in.
+
+For this trial, a probe must hold an HQ in its beam for a full turn before shooters can target it at long range. Otherwise the entire squad could fire at a known HQ from turn one. The defender has a turn to bring the probe down. Under simultaneous damage, destroying it in the same volley only prevents future tracking.
+
+Try short lifespans and low health as vulnerabilities. How many turns can the shooter afford to wait for the perfect shot?
 
 ## Faith of the horde
 
@@ -41,6 +45,14 @@ All Orcs share one faith. An Orc player has no religion to select. The horde exp
 > “OOOONE!”
 
 The [religion examples](religions.md#orcs) explore how that call and response might work with simultaneous orders.
+
+### Start the engine!
+
+**Orc trial.** A runt nails a steering wheel to the ground. The boss asks where the wheels are. The runt points at the four corners of the map. The horde believes the battlefield is a truck. The engine starts.
+
+If the horde gathers around the wheel by the end of a turn, both players hear the engine. Next turn the driver can spend an order on a single sharp turn, secretly choosing the direction. After regular movement and before shots land, every fighter on the board slides one cell in that direction, Orcs included. HQs and defending fighters stay put. An edge or fixed obstacle stops a slide.
+
+The driver swerves right to clear the way to the enemy HQ. The defender braces and stays put. Across the board, an enemy scout gets a free ride into firing range of the Orc HQ. Start with one wheel and one turn of the wheel per match. Leave the number of voices needed to start the engine and the handling of pileups for separate trials.
 
 ## How the races look
 
