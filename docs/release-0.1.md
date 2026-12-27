@@ -15,7 +15,7 @@ These choices are **provisional**. Keep or change each one separately after play
 | Three fighters on a [7 × 7 grid](balance.md). The center starts in range, the flanks have space to run. | Does the opening tempt you to split your squad? Try holding the center next time. |
 | A menu beside the fighter, a preview and a separate confirmation. | Can you spot an idle fighter, change a route and tell which order will survive a timeout? |
 | Both plans play out together. The log can replay a turn without spending planning time. | Can you explain why [two routes to the same cell](playtests.md) stopped at different places? |
-| Humans and Orcs share the same rules. The horde and its mechanic appear in the artwork. | Can you tell the sides and both HQs apart on a phone? The [horde’s shared belief](races.md) and Phantom tactics come later. |
+| Humans and Orcs share the same rules. The horde and its mechanic appear in the artwork. | Can you tell the sides and both HQs apart on a phone? The [horde’s shared belief](races.md) and the tactics of the Others come later. |
 
 ## The first trailer
 

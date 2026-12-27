@@ -2,7 +2,7 @@
 
 **English** · [Русский](ru/religions.md) · [Design guide](README.md)
 
-[Core design](game-design.md#religions) sets the initial choices. Humans have many religions, Phantoms have two paths and Orcs share a single faith. The names and effects below are proposals. We haven’t settled on any bonuses.
+[Core design](game-design.md#religions) sets the initial choices. Humans have many religions, the Others have two paths and Orcs share a single faith. The names and effects below are proposals. We haven’t settled on any bonuses.
 
 **The main open question is whether learning the opponent’s faith is worth it.** The player needs a decision they can still change. We’ll test that by [replaying the same turn](playtests.md#scouting-an-opponent).
 
@@ -21,12 +21,12 @@ Some religions could ask players to accept a restriction and find a way to turn 
 
 Find two cases for each option. In one, the restriction should hurt. In the other, a player should choose it willingly. If an ordinary order can do the same thing for free, rethink the effect. Check that the player can still [predict how their Human squad will act](races.md#humans--predictable-behavior) after choosing a faith.
 
-## Phantoms
+## The Others
 
-Phantoms start with exactly two paths. **The Faithful** worship their god. **The Renegades** reject that god’s authority. For the first test, give them different reasons to take risks.
+The Others start with exactly two paths. **The Faithful** worship their god. **The Renegades** reject that god’s authority. For the first test, give them different reasons to take risks.
 
-- **The Faithful.** A Phantom spends a turn undetected and doesn’t attack. It gains protection during its next attack. If its lifespan is limited, waiting is costly.
-- **The Renegades.** A lone Phantom is harder to detect away from allies. The player decides when sending help is worth the loss of stealth.
+- **The Faithful.** One of the Others spends a turn undetected and doesn’t attack. It gains protection during its next attack. If its lifespan is limited, waiting is costly.
+- **The Renegades.** One of the Others is harder to detect when alone. The player decides when sending help is worth the loss of stealth.
 
 Test [limited lifespans and low health](races.md#ideas-to-test) separately so we can tell what influenced the choice of path.
 
@@ -38,4 +38,4 @@ Compare the call and response with a version where standing together is enough. 
 
 ## Open questions
 
-When do Humans and Phantoms choose a religion? Does it cost part of the squad budget? Is the choice saved in a preset? If players choose before battle, what can they still change after scouting?
+When do Humans and the Others choose a religion? Does it cost part of the squad budget? Is the choice saved in a preset? If players choose before battle, what can they still change after scouting?

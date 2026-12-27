@@ -38,7 +38,7 @@ Here’s one layout to try on turn seven. The board has 9 × 14 cells. In this e
 | Scout | What the player sees | What it means |
 | --- | --- | --- |
 | B10 | Arrow on the unit and a solid route through B9 and C9 to C8 | The Scout will try to follow that route. |
-| G9 | Crosshair on the unit and a line to the corners marked around G6 | Attack that cell at the end of movement. The Phantom there can move away. |
+| G9 | Crosshair on the unit and a line to the corners marked around G6 | Attack that cell at the end of movement. One of the Others is there now and can move away. |
 | D11 | Shield | Defend in place. |
 | F12 | Exclamation mark | No order yet. |
 | E7 | Same Scout silhouette, dashed frame, Auto and two action tokens | The script acts during the shared turn. No manual order. |
@@ -69,7 +69,7 @@ We used one unit type with 5 health to see whether players can distinguish order
 
 ### What the player knows
 
-The opponent is playing Phantoms. Analysis confirmed the Faithful on turn six. The Phantom on G6 has 3 of 4 health. Its skills are unknown. Tapping the figure shows possible skills and marks only those confirmed by scouting.
+The opponent is playing as the Others. Analysis confirmed the Faithful on turn six. The unit on G6 has 3 of 4 health. Its skills are unknown. Tapping the figure shows possible skills and marks only those confirmed by scouting.
 
 The dashed marker on H4 records a sighting on turn five. The warning on E8 records a trap that triggered on turn six as the automated Scout moved from D8 through E8 to E7. Neither marker confirms what’s there now. Tap the Scout to see its script, remaining tokens and effects on death.
 

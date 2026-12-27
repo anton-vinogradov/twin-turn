@@ -40,7 +40,7 @@ We checked the turn outcomes for 4A. We still need to see how players use the in
 
 ## What comes later
 
-- **5 · Faction tactics.** Try a familiar Human defense against Orcs who gain strength together. Can the defender spot the threat and split the horde in time? Try a single exception before combining skills. Phantoms can wait.
+- **5 · Faction tactics.** Try a familiar Human defense against Orcs who gain strength together. Can the defender spot the threat and split the horde in time? Try a single exception before combining skills. The Others can wait.
 - **6 · Scripts.** Replay a [scouting route](playtests.md#scouting-a-route) manually and on autopilot. Can the owner use the route without seeing the script’s private observations?
 - **7 · Online play.** Repeat the two-person turn after a disconnect. Check that the outcome and each player’s knowledge match the uninterrupted turn.
 - **8 · Mobile releases.** Start portrait iPhone checks with each browser trial. Can a newcomer change an order with one thumb and finish without scripts? Repeat on Android when packaged.

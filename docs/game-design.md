@@ -32,7 +32,7 @@ The initial roster has three races with substantially different tactics. Each pl
 
 ## Religions
 
-Humans can choose among many religions. Phantoms start with exactly two paths, worshipping their god or joining the Renegades. Orcs share [one faith across the horde](races.md#faith-of-the-horde). Some Human religions turn restrictions into tactical advantages. The individual [beliefs and bonuses](religions.md) are proposals.
+Humans can choose among many religions. The Others start with exactly two paths, worshipping their god or joining the Renegades. Orcs share [one faith across the horde](races.md#faith-of-the-horde). Some Human religions turn restrictions into tactical advantages. The individual [beliefs and bonuses](religions.md) are proposals.
 
 ## Squad building
 

@@ -47,8 +47,8 @@ The [recorded battle](first-battle.md#four-turns-to-replay) uses two fighters pe
 | Unit skills | Number of available slots and price of each skill | How many different loadouts players actually use for the same unit type |
 | Religions | Size and duration of the bonus for the chosen [variant](religions.md) | How often players change an order to earn the bonus and what they gain |
 | Orc group | Starting group size and attack power lost as the group takes damage | Damage dealt at different health levels with the same units nearby |
-| Phantom vulnerabilities | Health and, in the limited lifespan variant, number of turns | How many Phantoms live to strike and what removes the others from play |
-| Phantom strikes | Detection range and, if a guaranteed hit takes time to prepare, the preparation time | How often the opponent gets a chance to respond |
+| Vulnerabilities of the Others | Health and, in the limited lifespan variant, number of turns | How many of the Others live to strike and what removes the rest from play |
+| Strikes by the Others | Detection range and, if a guaranteed hit takes time to prepare, the preparation time | How often the opponent gets a chance to respond |
 
 ## Two examples
 

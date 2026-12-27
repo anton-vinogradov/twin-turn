@@ -6,9 +6,9 @@
 
 ## Design principles
 
-Each player chooses a race for their own squad independently. The initial roster includes Orcs, Humans, and Phantoms, with room for more races later. Each race has its own skills alongside those available to everyone.
+Each player chooses a race for their own squad independently. The initial roster includes Orcs, Humans, and the Others, with room for more races later. Each race has its own skills alongside those available to everyone.
 
-**First browser match.** Humans face Orcs with the same orders and stats. The horde’s belief belongs to a later playtest. Phantoms sit this one out. When we return to them, the T’au are a reference for how advanced technology might reward coordination at range. Their own look and rules are still open.
+**First browser match.** Humans face Orcs with the same orders and stats. The horde’s belief belongs to a later playtest. The Others sit this one out. When we return to them, the T’au are a reference for how advanced technology might reward coordination at range. Their own look and rules are still open.
 
 ### Humans · Predictable behavior
 
@@ -22,9 +22,9 @@ Some Orc units are groups of fighters. A group occupies one cell and acts on one
 
 Orcs reproduce during battle. Their offspring are weaker than adults and have a role of their own. We still need to decide what that role is. A player who gathers everyone in one place gains strength there and leaves less of the board covered.
 
-### Phantoms · Choose the moment
+### The Others · Choose the moment
 
-Phantom technology is far ahead of anything the other races have. It lets them stay hidden and strike with certainty. Their advantage comes with vulnerabilities an opponent can exploit.
+The Others have far more advanced technology than Humans or Orcs. It lets them stay hidden and strike with certainty. Their advantage comes with vulnerabilities an opponent can exploit.
 
 We still need to choose the vulnerabilities, the conditions for a guaranteed hit and what can prevent it. The player has to judge when waiting for a better opportunity becomes too costly.
 
@@ -52,8 +52,8 @@ Alongside the Orc chief and fighters is a mechanic in a red helmet and copper go
 
 - **Orcs.** Try the same squad together and spread out. Should nearby units boost one another or unlock a joint action? Does each unit keep its own orders in a horde? Should offspring count towards the size of the horde? Separately, see what happens if spawning takes time and an opponent can interrupt it.
 - **Horde strength.** Compare two ways of counting the same squad. Does a group of five Orcs contribute one unit or five fighters to the horde? Counting fighters could make each loss weaken both the group and its neighbors.
-- **Phantom vulnerabilities.** Try limited lifespans first, then low health alone. A time limit makes waiting costly. Low health makes it dangerous to be spotted. Compare both together only after testing each separately.
-- **Phantom strikes.** Check the conditions for a guaranteed hit at a specific point in the turn without a random roll. Until then, the opponent can still disrupt the strike.
+- **Vulnerabilities of the Others.** Try limited lifespans first, then low health alone. A time limit makes waiting costly. Low health makes it dangerous to be spotted. Compare both together only after testing each separately.
+- **Strikes by the Others.** Check the conditions for a guaranteed hit at a specific point in the turn without a random roll. Until then, the opponent can still disrupt the strike.
 - **Control.** Test both manual and automated control for each race, regardless of its unique mechanics.
 
 **Compare an Orc group with a single fighter.** Pick two units that cost the same. The individual fighter keeps full attack power while alive. In this example, a fresh Orc group hits harder. As it takes damage, the individual fighter gains the advantage. Compare them in isolation first. Then [repeat the test in a horde](playtests.md#orc-groups-and-hordes).

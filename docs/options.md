@@ -12,7 +12,7 @@ The current preference is an original world set in the future. The art style, st
 
 ## Religions
 
-[Religions](religions.md) covers Human restrictions, the two Phantom paths and the Orc call and response. [Skills and scouting](skills.md) explores ways to learn the opponent’s choices.
+[Religions](religions.md) covers Human restrictions, the two paths of the Others and the Orc call and response. [Skills and scouting](skills.md) explores ways to learn the opponent’s choices.
 
 ## Battle objective
 

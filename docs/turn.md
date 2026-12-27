@@ -97,7 +97,7 @@ In scenarios with scripts, race traits or skills, keep the rest of the turn rule
 
 - **Orcs.** Do we count the Orcs in a horde before or after movement? When do offspring appear relative to movement and damage? Can they save the HQ if the last adult Orc dies? What if a new Orc would appear in the same cell another unit tries to enter?
 - **Orc groups.** If damage weakens a group, does it also affect the surrounding horde? Who counts if offspring appear nearby on the same step?
-- **Phantoms.** If a Phantom has a limited lifespan, can it still strike on its last turn? When does a Phantom lock onto its target? How do movement, loss of sight and defense affect a guaranteed hit? What does the player learn about a hidden attacker?
+- **The Others.** If one of the Others has a limited lifespan, can it still strike on its last turn? When does it lock onto its target? How do movement, loss of sight and defense affect a guaranteed hit? What does the player learn about a hidden attacker?
 - **Automated units.** Can a script spend tokens on several actions in one shared turn? If we try repeated actions, when does the unit refresh its view? When does it spend tokens and how much does a failed order cost?
 - Diagonal movement, different speeds, forced movement and repeated collisions need separate examples.
 - If a skill can interrupt an action, specify which unfinished actions it cancels and how to handle two actions that interrupt each other.

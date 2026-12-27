@@ -26,7 +26,7 @@ Give orders yourself or write scripts for some of your units before the match. I
 
 - **Humans** rely on familiar technology. How will you use it to outsmart a stronger or stealthier opponent?
 - **Orcs** multiply during battle. When enough of them gather and believe the same ridiculous idea, it comes true.
-- **Phantoms** use advanced technology to hide and strike with certainty. Their rivals must find the weakness behind that advantage.
+- **The Others** use advanced technology to hide and strike with certainty. Their rivals must find the weakness behind that advantage.
 
 ## Inside Twin Turn
 
