@@ -74,7 +74,7 @@ In each row, test the same effect on C3 with three different timings. Units from
 
 ## What the player sees
 
-These are goals for the full game. The [browser match](screen.md#browser-match) uses an open board and a log of completed turns.
+The [browser match](screen.md#browser-match) keeps a log of completed turns. On the open board you see every action. In the [fog trial](fog.md), a scan at the end of a turn leaves earlier events hidden. The list below describes the goals for the full game.
 
 - **Before resolution**, the [battle screen](screen.md) shows the timer, order icons, chosen paths and targets. A distinct frame marks automated units without revealing which order a script will choose. The game can highlight conflicts between known friendly orders. Hidden obstacles, opposing plans and the script’s private view do not affect these hints.
 - **During resolution**, all visible units move together. Markers appear only for hits the player is allowed to see. When one of the player’s units stops, the rest of its path fades.
@@ -101,5 +101,5 @@ In scenarios with scripts, race traits or skills, keep the rest of the turn rule
 - **Automated units.** Can a script spend tokens on several actions in one shared turn? If we try repeated actions, when does the unit refresh its view? When does it spend tokens and how much does a failed order cost?
 - Diagonal movement, different speeds, forced movement and repeated collisions need separate examples.
 - If a skill can interrupt an action, specify which unfinished actions it cancels and how to handle two actions that interrupt each other.
-- Test how traps, defense, healing and the simultaneous destruction of fortifications interact. Decide separately how players select targets in the fog.
+- Test how traps, defense, healing and the simultaneous destruction of fortifications interact. Compare targeting for area skills with [ordinary shots into the fog](fog.md).
 - For online matches, define what happens if a player disconnects, a final edit arrives late or a plan is sent twice. The outcome should be reproducible from the initial state and both accepted plans.

@@ -1,15 +1,17 @@
 import type { Cell, Piece } from '../battle/types.ts'
-import { MatchSession } from '../match/session.ts'
+import { MatchSession, type MatchMode } from '../match/session.ts'
+import { fieldNote } from './fog.ts'
 import { $, button } from './common.ts'
 import { figures, mountBoard, renderOrders, targetOf, type Selection } from './board.ts'
 import { clock, dock, header, team } from './hud.ts'
-import { modal, finished, help, log, pause, restart, trailer } from './dialogs.ts'
+import { modal, finished, help, log, pause, restart, trailer, switchMode } from './dialogs.ts'
 import { changeRoute, nextFighter, preview } from './planning.ts'
 import { playRound, explain, type Round } from './playback.ts'
 import { SoundFX } from './sound.ts'
 import { resultText, t, toggleLanguage } from './text.ts'
 
-let match = new MatchSession()
+const initialMode = new URLSearchParams(location.search).get('mode') ?? document.documentElement.dataset.mode
+let match = new MatchSession(initialMode === 'fog' ? 'fog' : 'open')
 let pick: Selection | undefined
 const rounds: Round[] = []
 let started = false
@@ -24,7 +26,7 @@ function draw(message = '') {
 }
 
 function scene(message = '') {
-  header(sound)
+  header(sound,match.mode === 'fog')
   clock(match)
   for (const side of ['north','south'] as const) team(match.state,side)
   figures(match.state)
@@ -62,8 +64,15 @@ function tap(cell: Cell) {
     if (!next) return draw(t('Choose a highlighted cell','Выберите подсвеченную клетку'))
     pick = next
     audio.play('select')
-    draw(t('Confirm or tap the target again','Подтвердите или нажмите на цель ещё раз'))
+    const blind = next.mode === 'attack' && fieldNote(match.state,cell)
+    draw(blind ? t('Blind shot · Result may stay unknown','Выстрел вслепую · Результат может остаться в тайне')
+      : t('Confirm or tap the target again','Подтвердите или нажмите на цель ещё раз'))
     return
+  }
+  const note = fieldNote(match.state,cell)
+  if (note) {
+    pick = undefined
+    return draw(note)
   }
   choose(match.state.pieces.find(p => p.cell === cell))
 }
@@ -90,7 +99,8 @@ async function animate(round: Round, replay = false) {
   await playRound(round,audio,()=>skip)
   playing = false
   if (!replay) match.finishResolution()
-  const stop = round.result.events.find(e => e.kind === 'stopped')
+  const stop = round.result.events.find(e => (e.kind === 'stopped' || e.kind === 'interrupted') &&
+    round.start.pieces.some(p => p.id === e.unitId && p.side === 'south'))
   const note = stop ? explain(stop,round.start) : ''
   scene(replay ? '' : note)
   last = performance.now()
@@ -116,6 +126,21 @@ function tick() {
   clock(match)
 }
 
+function newBattle(mode: MatchMode) {
+  modal.close()
+  if (match.mode !== mode) {
+    const url = new URL(location.href)
+    url.searchParams.set('mode',mode)
+    url.hash = ''
+    try { history.replaceState(null,'',url) } catch { /* Local files may forbid URL changes. */ }
+  }
+  match = new MatchSession(mode)
+  rounds.length = 0
+  pick = undefined
+  started = false
+  scene()
+}
+
 function act(action: string, index?: string) {
   switch (action) {
     case 'language': toggleLanguage(); return scene()
@@ -123,10 +148,10 @@ function act(action: string, index?: string) {
       sound = !sound
       audio.setEnabled(sound)
       if (sound) audio.play('confirm')
-      return header(sound)
-    case 'help': return help()
+      return header(sound,match.mode === 'fog')
+    case 'help': return help(match.mode === 'fog')
     case 'pause': return pause()
-    case 'trailer': return trailer()
+    case 'trailer': return trailer(match.mode)
     case 'history': return log(rounds)
     case 'replay': {
       const round = rounds[Number(index)]
@@ -135,13 +160,18 @@ function act(action: string, index?: string) {
     }
     case 'resume': return modal.close()
     case 'restart': return restart()
-    case 'again':
-      modal.close()
-      match = new MatchSession()
-      rounds.length = 0
-      pick = undefined
-      started = false
-      return scene()
+    case 'again': return newBattle(match.mode)
+    case 'mode':
+      if (started || match.scanStatus === 'queued') return switchMode(match.mode === 'open')
+      return newBattle(match.mode === 'open' ? 'fog' : 'open')
+    case 'switch': return newBattle(match.mode === 'open' ? 'fog' : 'open')
+    case 'scan': {
+      if (!match.toggleScan()) return
+      const queued = match.scanStatus === 'queued'
+      audio.play(queued ? 'confirm' : 'cancel')
+      return draw(queued ? t('Scan after combat · Tap Scan again to cancel','Скан в конце хода · Нажмите ещё раз для отмены')
+        : t('Scan cancelled · Charge saved','Скан отменён · Заряд сохранён'))
+    }
     case 'ready': {
       const start = match.state
       const result = match.ready()
@@ -193,5 +223,5 @@ document.addEventListener('visibilitychange', () => { last = performance.now() }
 window.addEventListener('resize', () => { if (pick && !playing) renderOrders(match.state,match.orders,pick) })
 mountBoard()
 scene()
-if (location.hash === '#trailer') trailer()
+if (location.hash === '#trailer') trailer(match.mode)
 setInterval(tick, 80)

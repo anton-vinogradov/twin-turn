@@ -17,6 +17,8 @@ A player should be able to read the plan from a screenshot. Both halves of the b
 
 **Battle log** lists completed turns, newest first. Check why a fighter stopped, which attacks missed and how much damage a shield absorbed. Replay a turn without changing the current plan. **New battle** resets the board and clears the log after confirmation. The top bar offers help, pause, sound, language and the trailer. During planning, Esc closes the selection or pauses the match if nothing is selected.
 
+**[Fog playtest](fog.md).** The Fog switch below the board on phones or above New battle on desktop starts a fresh match. Once the timer starts or a scan is queued, switching asks for confirmation. Tap Scan independently of fighter orders. A check mark confirms the choice. Tap again to cancel. After scanning, the button shows the turn of the snapshot. In sight counts only visible Orcs. Tap the fog or a ? marker to inspect what you know about that cell.
+
 **Route order.** Prefer paths with a free first step. Break ties by stepping forward, then sideways toward the center, sideways away, then back. In the center column, left precedes right. An occupied cell may clear during the turn. [Compare two paths to one cell](playtests.md#two-paths-to-one-cell).
 
 ## Mockup for later stages

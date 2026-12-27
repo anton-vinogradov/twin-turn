@@ -9,10 +9,12 @@ async function check(page) {
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
   const url = new URL(process.argv[3] || pathToFileURL('dist/index.html'))
   url.searchParams.set('lang', 'ru')
+  url.searchParams.set('mode','open')
+  url.hash = ''
   await page.goto(url.href)
   const tap = async (...selectors) => {
     for (const selector of selectors) {
-      const target = /^[.#]/.test(selector) ? selector : '[data-action='+selector+']'
+      const target = /^[.#]/.test(selector) || selector.includes(' ') ? selector : '[data-action='+selector+']'
       await page.locator(target).tap()
     }
   }
@@ -62,6 +64,11 @@ async function check(page) {
   for (let turn=0; turn<4; turn++) await resolve()
   assert.match(await text('#title'),/Поражение/i)
 
+  await tap(rematch,'mode')
+  await checkFog(page,tap,confirm)
+  await tap('mode','switch')
+  assert.equal(await page.locator('.piece').count(),8)
+
   // Advance a paused clock, then let an unconfirmed replacement time out.
   const now = new Date('2026-01-02T09:00:00Z')
   await page.clock.install({time:now})
@@ -84,6 +91,58 @@ async function check(page) {
   await click('#foot-left [data-action=history]')
   assert.match(await text('#modal'),/Время вышло/)
   assert.deepEqual(errors,[])
+}
+
+async function checkFog(page,tap,confirm) {
+  const count = selector => page.locator(selector).count()
+  const finish = async () => {
+    await tap('ready')
+    await page.locator('#game.resolving').waitFor({state:'detached'})
+  }
+  assert.equal(await count('#figures .north.unit'),0)
+  assert.equal(await count('#mist i'),24)
+  await tap('#c-D3')
+  assert.match(await page.innerText('#hint'),/Неизведанная/)
+  assert.equal(await count('.inspect'),0)
+  await tap('trailer')
+  await page.waitForFunction(() => document.querySelector('#modal img')?.naturalWidth > 0)
+  assert.match(await page.innerText('#title'),/вслепую/i)
+  await tap('.quit','scan','scan')
+  assert.equal(await page.getAttribute('.scan[data-action]','aria-pressed'),'false')
+  await tap('#c-B6','move','#c-B5',confirm,'#c-D5','move','#c-D6',confirm,'scan')
+  assert.equal(await count('#figures .north.unit'),0)
+  await finish()
+  assert.equal(await count('#figures .north.unit'),3)
+  assert.equal(await count('#mist i'),0)
+  assert.ok(await page.isDisabled('[data-action=scan]'))
+  await tap('#c-B5','attack','#c-B3',confirm,'#c-D6','attack','#c-D4',confirm)
+  await finish()
+  assert.equal(await count('#figures .north.unit'),0)
+  assert.equal(await count('#signals b'),3)
+  await tap('#c-D4')
+  assert.match(await page.innerText('#hint'),/контакт на ходу 1/)
+  await tap('history')
+  const observed = await page.innerText('details[open]')
+  assert.equal(observed.match(/Результат неизвестен/g)?.length,2)
+  assert.doesNotMatch(observed,/попадание|промах|F3/i)
+  await tap('details[open] [data-action=replay]')
+  await page.locator('#modal[open]').waitFor()
+  assert.equal(await page.innerText('details[open]'),observed)
+  await tap('.quit')
+  await finish()
+  assert.equal(await count('#signals b'),0)
+  for (const id of ['N1','N2']) assert.equal(await count('#p-'+id+' .health .full'),1)
+  await tap('mode','.quit')
+  assert.equal(await count('#figures .north.unit'),3)
+  await tap('restart','#modal [data-action=again]')
+  assert.equal(await count('#figures .north.unit'),0)
+  assert.ok(await page.isEnabled('[data-action=scan]'))
+  await tap('#c-D5','move','#c-D4',confirm)
+  await finish()
+  assert.match(await page.innerText('#hint'),/Путь прерван/)
+  await tap('history')
+  assert.doesNotMatch(await page.innerText('details[open]'),/D3|B3|F3|Спор за клетку/)
+  await tap('.quit')
 }
 
 async function main() {

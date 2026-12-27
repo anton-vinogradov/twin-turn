@@ -2,7 +2,7 @@
 
 **English** · [Русский](ru/questions.md) · [Design guide](README.md)
 
-The [first battle](first-battle.md) and the [browser match against a bot](bot.md) share trial rules. Before adding fog, decide what each side can see and remember. Address the remaining questions at the [stage](README.md#development-stages) that needs each answer.
+The [first battle](first-battle.md) and the [browser match against a bot](bot.md) share trial rules. The [fog trial](fog.md) also tests what each side can see and remember. Address the remaining questions at the [stage](README.md#development-stages) that needs each answer.
 
 ## What should decide a match?
 
@@ -33,7 +33,7 @@ The [core design](game-design.md#game-format) gives both preparation and play on
 | --- | --- | --- |
 | 1. [Outcome](turn.md#from-plan-to-outcome) | Compare a capture, simultaneous captures and a draw at the limit. | Keep both types of draw? Which turn limits make waiting too attractive? |
 | 2. [Bot and timer](bot.md) | The player edits or cancels an order when the bot is ready. Check the last assigned action at timeout. | Does immediate lock-in on Ready work well? When does the bot get too predictable? |
-| 3. [Fog](game-design.md#unit-control-and-fog-of-war) | A Scout stays put. An enemy crosses an adjacent cell and disappears. Compare the map, the bot’s input and the replay. | What is visible at deployment, on each step and after leaving? How can players distinguish old sightings of units, terrain and traps from current facts? |
+| 3. [Fog](fog.md) | A Scout stays put. An enemy crosses an adjacent cell and disappears. Compare the map, the bot’s input and the replay. | Can players tell a last sighting from a current position? When does the scan change an order? How should traps appear once the area is out of sight? |
 | 4. [Squad building](options.md#building-a-squad) | Check what remains after buying information and loading a preset. Try spending everything on skills. | What makes a squad legal? Can it lack a way to damage the HQ? Can we sell information about faith with races hidden? |
 | 4. [Deployment](options.md#deployment-and-presets) | Both HQs are surrounded by barriers neither squad can break. | Who sets the map and HQs? What is public before shopping? Which layouts do we reject? Which budget covers fortifications and traps? What positions belong in presets? When can a trap stop movement? |
 

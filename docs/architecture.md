@@ -2,7 +2,7 @@
 
 **English** · [Русский](ru/architecture.md) · [Design guide](README.md)
 
-**Stage 2.** The recorded battle and the local match against a bot use the same TypeScript turn resolver. The resolver, bot and match session all run without a screen.
+**Stage 3.** The recorded battle and both browser modes share the same TypeScript turn resolver. The resolver, bot and match session all run without a screen.
 
 [Development stages](README.md#development-stages) · [First battle](first-battle.md) · [Playing against a bot](bot.md)
 
@@ -13,6 +13,7 @@
 | Unit behavior | Describe what a unit can attempt in `UnitBehavior`. A new type that behaves like an existing one only needs data. | Shared collision rules and rendering |
 | Unit appearance | Replace a [piece](../src/web/art/pieces.webp) or the [Orc mechanic](../src/web/art/mechanic.webp) and adjust the [board styles](../src/web/styles/board.css). | Turn outcome and information available to the player |
 | How the opponent chooses orders | Change the priorities in [`planBot`](../src/bot/planner.ts). | What the side can see, its limits and order validation |
+| [Fog and scouting](fog.md) | Change how [vision](../src/match/vision.ts) builds each side’s view. | The actual turn outcome, earlier observations and open mode |
 | Suggested route | Reorder legal paths in [`routesFor`](../src/match/paths.ts). | All legal options and the route the player confirmed |
 | Preview and confirmation | Update the [editor](../src/web/planning.ts) and [markers on the board](../src/web/board.ts). | The last confirmed order until explicitly replaced or cleared |
 | Locking orders and ending planning | Update [`MatchSession`](../src/match/session.ts). | North’s locked plan and a single resolution per turn |
@@ -57,13 +58,15 @@ For example, [MOVE-01](conflicts.md#move-01) resolves the contest for [C3](playt
 
 ## Connect the browser and the bot
 
-`MatchSession` owns the current board, plans, outcome and [planning timer](balance.md#first-battle-values). The [browser](screen.md) keeps unfinished edits separate. Both sides see the full board. The choice of artwork for Humans and Orcs has no effect on resolution.
+`MatchSession` owns the current board, plans, outcome and [planning timer](balance.md#first-battle-values). The [browser](screen.md) keeps unfinished edits separate. The choice of artwork for Humans and Orcs has no effect on resolution.
 
-1. **Planning.** Before South can edit, `planBot(view, side, rules)` returns North’s locked plan from the starting board. The bot sees no timer or human orders. The session exposes only South’s orders. `assign` checks an order with `orderIssue` and saves a copy. A rejected edit leaves the previous order intact. `cancel` removes it.
+By default both sides see the whole board. With `new MatchSession('fog')`, the session keeps the full board private. [`initialView`](../src/match/vision.ts) builds a separate `PlayerView` for each side at deployment. After resolution, the session calls `observeTurn` once for each side using the same result. Each `PlayerTurn` contains only the positions and events that side could observe at the time.
+
+1. **Planning.** Before South can edit, `planBot(view, side, rules)` returns North’s locked plan from North’s view at the start of the turn. The bot sees no timer or human orders. The session exposes only South’s orders. `assign` checks an order with `orderIssue` and saves a copy. A rejected edit leaves the previous order intact. `cancel` removes it. In fog, `toggleScan()` changes South’s scan request independently of unit orders. `scanStatus` reports its status.
 2. **Resolving.** `ready()` locks South’s plan and calls `resolveTurn` once. When the timer expires, `elapse(ms)` calls the same method. The new state and outcome are already available during playback. Repeated taps and clock updates have no effect.
 3. **After playback.** `finishResolution()` clears South’s orders. If the battle continues, the bot plans again and the timer resets. Otherwise the session enters `finished`. A rematch starts a new session.
 
-The [browser entry point](../src/web/main.ts) connects taps and elapsed planning time to the session. For each completed turn it keeps the starting board, result and whether time ran out. [Playback](../src/web/playback.ts) reads those events for both the animation and the explanations in the [battle log](../src/web/dialogs.ts). A replay never calls the bot or resolver again.
+The [browser entry point](../src/web/main.ts) connects taps and elapsed planning time to the session. For each completed turn it keeps South’s starting view, South’s turn record and whether time ran out. [Playback](../src/web/playback.ts) reads those events for both the animation and the explanations in the [battle log](../src/web/dialogs.ts). A replay never calls the bot or resolver again.
 
 After installing dependencies, run `pnpm build`. The [build script](../tools/build.ts) packages the game, artwork, fonts and trailer in `dist/index.html`. Open the file directly or serve it from a static site. The battle runs locally.
 
@@ -71,7 +74,6 @@ After installing dependencies, run `pnpm build`. The [build script](../tools/bui
 
 | Stage | What to connect to the existing battle |
 | --- | --- |
-| Fog of war | Filter the board and events in `PlayerView` by visibility at each step. Apply the same restrictions to the bot, hints, explanations and replay. |
 | Match settings | `VoteInput` presents the specified fields and returns a player’s choice. `VoteStep` validates each vote and combines the two votes with any recorded draw into one result. For unequal budget bids, record the coin toss winner and the value drawn. Replays use that record. |
 | Squad building and deployment | `SquadRule` checks race, purchases and remaining budget. `DeploymentRule` checks cells and returns a deployment or errors. Together they produce a starting position in the same format as the first battle. Squads and layouts loaded from `PresetStore` pass the same checks as manual choices. |
 | Races and skills | `SkillRule` checks the owner, trigger, remaining uses and target. It passes the effect to the shared calculation. [Scouting](skills.md) requests only the permitted information. Learning the opponent’s religion alone reveals no skills. |
@@ -91,6 +93,7 @@ For a [repeatable scenario](playtests.md), save the starting position, plans, ru
 
 - **Resolution.** Check a legal and an impossible order. Reverse the order of processing the plans, then swap sides and rotate the board. In the C3 example the unrelated unit still reaches A2.
 - **Local match.** [Bot tests](../test/bot.test.ts) cover priorities, collisions, side swaps and the flank. [Session tests](../test/session.test.ts) cover private orders, edits at the deadline, playback, the turn limit and a fresh start. [Route tests](../test/paths.test.ts) check that every legal path is selectable. Compare [two routes in the browser](playtests.md#two-paths-to-one-cell).
+- **Fog.** [Vision tests](../test/vision.test.ts) compare observations at each step. [Session tests in fog](../test/fog-session.test.ts) cover the bot’s view, scan timing and what the player can learn from a replay.
 - **Display.** Render one record with both versions of the artwork and compare with the result without graphics. Change hidden information while keeping the [player’s view](playtests.md#tactics-on-a-phone) the same. Menus, highlights and explanations must give nothing away.
 - **Setup.** Check equal bids and a replay with a recorded draw. For the [vote on revealing races](options.md#revealing-races), check every pair of votes, both outcomes of a split vote and when the races become visible. Disable the step and check the previous sequence.
 - **Skills and scripts.** Check [skill replacement and simultaneous deaths](skills.md). Compare one route in both modes. The script’s view stays private and the automated unit rejects manual orders.

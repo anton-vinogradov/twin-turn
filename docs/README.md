@@ -4,7 +4,7 @@
 
 ## Development stages
 
-**Stage 2 · [v0.1.0](release-0.1.md).** Lead the Humans against [bot-controlled Orcs](bot.md) in a browser. Each side has three fighters and an HQ on a 7 × 7 board. The [5 × 5 replay](first-battle.md) still checks the same turn rules. **Next up** are fog of war and scouting.
+**Stage 3 · [Fog and scouting](fog.md).** Try the same [match against the bot](bot.md) with limited vision. The open board from [v0.1.0](release-0.1.md) remains the default. The [5 × 5 replay](first-battle.md) still checks the same turn rules. **Next up** is match setup.
 
 This is a proposed order of work. Each stage adds to the last. Keep the previous checks running. The [core design](game-design.md) describes the full game. A test may isolate a smaller part of it.
 
@@ -12,7 +12,7 @@ This is a proposed order of work. Each stage adds to the last. Keep the previous
 | --- | --- | --- |
 | 1. Battle rules | [Resolve](architecture.md#start-by-resolving-one-turn) two recorded plans without a screen. Start with fixed squads on an open board. | Replay the [four turns](first-battle.md#four-turns-to-replay), swap sides and check both kinds of draw. |
 | 2. Play the bot | Connect the [bot](bot.md) and [portrait view](screen.md). Offer move, attack, defend, cancel and Ready in English and Russian. | Finish and restart a match in the browser. Edit an order just before timeout. The bot’s plan stays the same. |
-| 3. Fog and scouting | Give each side its own view of the same board. Filter plans, hints and replay. | Change a [hidden enemy](playtests.md#tactics-on-a-phone). Neither the screen nor the bot gives it away. Scouting can change the next plan. |
+| 3. [Fog and scouting](fog.md) | Give each side its own view of the same board. Filter plans, hints and replay. | Change a [hidden enemy](playtests.md#tactics-on-a-phone). Neither the screen nor the bot gives it away. Scouting can change the next plan. |
 | 4. Match setup | Add [votes](options.md#revealing-races), buying a squad, presets and deployment for both sides. | From equal budgets, both sides field legal squads. The list hides squads over budget and shows what remains after a purchase. |
 | 5. Tactical choices | Add one [race trait](races.md), [faith](religions.md) or [skill](skills.md) at a time. | Check a [basic tactic](tactics.md), each exception, their combination and a possible response. Then tune [values](balance.md). |
 | 6. Unit scripts | Run a script on a unit that also works under manual control. | Replay [route scouting](playtests.md#scouting-a-route). The script spends tokens and keeps its private view on either side. |

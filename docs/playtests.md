@@ -6,6 +6,12 @@
 
 The [first battle](first-battle.md), [movement tests](../test/movement.test.ts) and [bot checks](bot.md#checks) run in the engine. The examples below isolate individual rules and may use different values. Model results and player feedback are separate.
 
+## Blind fire
+
+Try [both openings](fog.md#try-two-openings). On turn two compare defending with firing back at B3 and D4. On turn three stay in place.
+
+**[Test result](../test/fog-session.test.ts).** Both Humans kept 3 HP behind shields. Trading shots left them with 1 HP each. The log showed “Result unknown” twice. Only on turn three did two wounded Orcs emerge at B4 and D5 with 1 HP each. Replaying turn two still hides their health. What would a player do if they saved the scan for a later turn?
+
 ## Two paths to one cell
 
 Start a [browser match](bot.md) in v0.1.0. Order D5 → C5 and B6 → B5 → C5. Leave the third fighter idle. Tap Ready. Start over and use [Other route](screen.md#browser-match) to send the second fighter through C6 instead.

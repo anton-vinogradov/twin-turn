@@ -4,6 +4,8 @@ import { routesFor } from '../match/paths.ts'
 import { skirmishRules as rules } from '../scenarios/skirmish.ts'
 import { $, at, button, cells, col, point, size, x, y } from './common.ts'
 import { icon } from './icons.ts'
+import { fieldNote, shade } from './fog.ts'
+import type { PlayerView } from '../match/vision.ts'
 import { nameOf, t } from './text.ts'
 
 export interface Selection {
@@ -34,11 +36,26 @@ function pieceHTML(p: Piece) {
     ${health(p.hp, p.kind === 'hq' ? 4 : 3)}</div>`
 }
 
-export function figures(state: BattleSnapshot) {
-  $('figures').innerHTML = state.pieces.map(pieceHTML).join('')
+export function figures(state: PlayerView, step = false) {
+  shade(state)
+  const layer = $('figures')
+  if (step) {
+    // Animate only fighters seen at both ends of a step. Never tween unseen positions.
+    for (const el of Array.from(layer.children)) {
+      if (!state.pieces.some(p => 'p-'+p.id === el.id)) el.remove()
+    }
+    for (const piece of state.pieces) {
+      const current = $('p-'+piece.id)
+      if (current) current.style.cssText = at(piece.cell)
+      else layer.insertAdjacentHTML('beforeend',pieceHTML(piece))
+    }
+  } else layer.innerHTML = state.pieces.map(pieceHTML).join('')
   for (const cell of cells) {
     const occupant = state.pieces.find(p => p.cell === cell)
-    $('c-'+cell).setAttribute('aria-label', occupant ? cell+' · '+nameOf(occupant)+' · '+occupant.hp+' HP' : cell)
+    const note = fieldNote(state,cell)
+    const tile = $('c-'+cell)
+    tile.toggleAttribute('data-dark',!!note)
+    tile.setAttribute('aria-label', occupant ? cell+' · '+nameOf(occupant)+' · '+occupant.hp+' HP' : note || cell)
   }
 }
 

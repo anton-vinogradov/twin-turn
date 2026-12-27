@@ -2,13 +2,17 @@
 
 **English** · [Русский](README.ru.md)
 
-**[Play in your browser](https://anton-vinogradov.github.io/twin-turn/?lang=en)** · [Download for offline play](https://github.com/anton-vinogradov/twin-turn/releases/download/v0.1.0/Twin-Turn.html) · [Controls](docs/screen.md)
+**[Play with fog](https://anton-vinogradov.github.io/twin-turn/?mode=fog&lang=en)** · [Open board](https://anton-vinogradov.github.io/twin-turn/?lang=en) · [Download v0.1.0](https://github.com/anton-vinogradov/twin-turn/releases/download/v0.1.0/Twin-Turn.html) · [Controls](docs/screen.md)
 
 **Two players. One turn.** You send two fighters down the flanks, leaving one alone in the center. If the Orcs take the bait, you can reach their HQ. What if they’re already waiting for you on the wings?
 
 [![A match against the bot. Two Humans slip past the Orcs and strike the HQ together.](docs/art/first-strike.gif)](https://anton-vinogradov.github.io/twin-turn/?lang=en)
 
 In the [first release](docs/release-0.1.md), you lead three Humans against three Orcs. The bot has already picked its orders when you select your first fighter. Both squads act at once. Destroy the red HQ or wipe out the Orcs within 12 turns.
+
+**[Fog of war · playtest](docs/fog.md)**
+
+An orbital scan shows three Orcs. Two are already in range. Fire now or raise your shields? If you fire, the fog will hide the result. [Watch the exchange](https://anton-vinogradov.github.io/twin-turn/?mode=fog&lang=en#trailer).
 
 ## What we have planned for the full game
 
@@ -34,7 +38,7 @@ Follow a match from bidding to victory in the [core design](docs/game-design.md)
 
 ## Follow development
 
-Fog of war and scouting are next. We plan to release on iPhone first, then Android. You can already try the browser version on your phone. We’re keeping the [first cover sketch](docs/art/twin-turn.png) for the next round of faction design.
+Match setup and deployment are next. We plan to release on iPhone first, then Android. You can already try the browser version on your phone. We’re keeping the [first cover sketch](docs/art/twin-turn.png) for the next round of faction design.
 
 [Build the game](docs/release-0.1.md#rebuild) · [Replay the first battle in a terminal](docs/first-battle.md) · [Trailer storyboard](docs/release-0.1.md#the-first-trailer)
 

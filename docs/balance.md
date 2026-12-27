@@ -8,7 +8,7 @@ Use this page to tune values while keeping the rules of a playtest fixed. Record
 
 ## First battle values
 
-The [recorded battle](first-battle.md#four-turns-to-replay) uses two fighters per side on a 5 × 5 board. The [browser match in v0.1.0](bot.md) uses three per side on a 7 × 7 board to leave room for a flank. Both scenarios use the same combat values. Only the browser runs a planning clock.
+The [recorded battle](first-battle.md#four-turns-to-replay) uses two fighters per side on a 5 × 5 board. The [browser match](bot.md) uses three per side on a 7 × 7 board to leave room for a flank. Both scenarios use the same combat values. Only the browser runs a planning clock.
 
 | What | Test values |
 | --- | --- |
@@ -18,6 +18,13 @@ The [recorded battle](first-battle.md#four-turns-to-replay) uses two fighters pe
 | Defense | Absorb up to 2 damage per turn |
 | Turn limit | 12 shared turns |
 | [Browser timer](screen.md#browser-match) | 30 seconds to plan each turn, warning with 5 seconds left |
+
+## Parameters for the [fog trial](fog.md)
+
+| What | Test values |
+| --- | --- |
+| Vision | A 3 × 3 square centered on each friendly fighter and the friendly HQ |
+| Orbital Scan | 1 free use per side per battle. The snapshot lasts for one planning phase. |
 
 ## Parameters to test
 

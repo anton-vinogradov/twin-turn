@@ -1,4 +1,5 @@
 const shapes = {
+  scan: '<circle cx="12" cy="12" r="9.5"/><path d="M17.5 12a5.5 5.5 0 1 1-5.5-5.5M12 12l7-7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="6.8" cy="14" r="1"/>',
   move: '<path d="M12 2v20m-3-3 3 3 3-3M9 5l3-3 3 3M2 12h20m-3-3 3 3-3 3M5 9l-3 3 3 3"/>',
   attack: '<circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
   defend: '<path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5z"/><path fill="currentColor" stroke="none" d="M12 5.3v13.2q5.2-3 5.2-7.5V7z"/>',

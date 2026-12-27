@@ -9,6 +9,7 @@ const width = 840
 const height = 570
 const language = process.argv[2] === 'ru' ? 'ru' : 'en'
 const ru = language === 'ru'
+const fog = process.argv[3] === 'fog'
 const script = [
   ['B6','B4','F6','F4', ru ? 'ОБХОДИМ<br>С ФЛАНГОВ' : 'TAKE BOTH<br>FLANKS'],
   ['B4','C3','F4','E3', ru ? 'УХОДИМ<br>ИЗ-ПОД УДАРА' : 'DODGE<br>THE ATTACK'],
@@ -21,7 +22,7 @@ async function record(page) {
   const delay = []
   const start = new Date('2026-01-01T10:00:00Z')
   await page.clock.install({ time: start })
-  await page.goto(pathToFileURL('dist/index.html').href + '?lang=' + language)
+  await page.goto(pathToFileURL('dist/index.html').href + '?lang=' + language + (fog ? '&mode=fog' : ''))
   await page.evaluate(() => document.fonts.ready)
   await page.clock.pauseAt(new Date(start.getTime() + 20000))
   await page.addStyleTag({ content: `
@@ -81,26 +82,33 @@ async function record(page) {
     if (show) await frame(270)
     await tap('#dock [data-action=confirm]')
   }
-  for (const [i,[a,b,c,d,caption]] of script.entries()) {
-    await page.locator('.caption').evaluate((el,html)=>{ el.innerHTML = html },
-      '<small>// 0'+(i+1)+' &nbsp; '+(ru ? 'МАНЁВР' : 'MANEUVER')+'</small>'+caption)
-    if (i===0) await frame(750)
-    await order(a,b,i===3,i===0 || i===3)
-    await frame(340)
-    await order(c,d,i===3,false)
-    await frame(690)
-    await tap('#dock [data-action=ready]',i===0 ? 190 : 0)
-    for (let j=0;j<26;j++) {
-      await frame(100)
-      if (!await page.locator('#game.resolving').count()) break
-    }
-    assert.equal(await page.locator('.resolving').count(),0)
-    if (i<3) await frame(390)
-    console.log(language,'turn',i+1,'frames',frames.length)
+  if (fog) {
+    await require('./blind-fire.cjs')({page,ru,tap,order,frame})
+  } else {
+    await firstStrike()
   }
-  assert.equal(await page.locator('#title').textContent(),ru ? 'Победа' : 'Victory')
-  await frame(1750)
-  const filename = 'docs/art/first-strike'+(ru ? '.ru' : '')+'.gif'
+  async function firstStrike() {
+    for (const [i,[a,b,c,d,caption]] of script.entries()) {
+      await page.locator('.caption').evaluate((el,html)=>{ el.innerHTML = html },
+        '<small>// 0'+(i+1)+' &nbsp; '+(ru ? 'МАНЁВР' : 'MANEUVER')+'</small>'+caption)
+      if (i===0) await frame(750)
+      await order(a,b,i===3,i===0 || i===3)
+      await frame(340)
+      await order(c,d,i===3,false)
+      await frame(690)
+      await tap('#dock [data-action=ready]',i===0 ? 190 : 0)
+      for (let j=0;j<26;j++) {
+        await frame(100)
+        if (!await page.locator('#game.resolving').count()) break
+      }
+      assert.equal(await page.locator('.resolving').count(),0)
+      if (i<3) await frame(390)
+      console.log(language,'turn',i+1,'frames',frames.length)
+    }
+    assert.equal(await page.locator('#title').textContent(),ru ? 'Победа' : 'Victory')
+    await frame(1750)
+  }
+  const filename = 'docs/art/'+(fog ? 'blind-fire' : 'first-strike')+(ru ? '.ru' : '')+'.gif'
   const result = await sharp(Buffer.concat(frames), {
     raw: {width,height:height*frames.length,channels:4,pageHeight:height},
   }).gif({delay, loop:0, dither:0, effort:4, interFrameMaxError:8, interPaletteMaxError:16}).toFile(filename)

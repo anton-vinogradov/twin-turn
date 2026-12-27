@@ -111,7 +111,9 @@ Both skills are still under discussion. We have yet to decide whether they shoul
 
 ### Full reconnaissance
 
-**Proposed skill.** Use “Orbital Scan” once per battle. After both sides have carried out their orders, the player receives a snapshot of all enemy units, the HQ, fortifications and traps. Mark the turn of the scan. Later movement in the fog stays hidden. Automated units keep their own vision.
+In the [browser trial](fog.md), each side can try Orbital Scan for free. We’ll test pricing when players can buy skills.
+
+**Proposed skill for the full game.** Use “Orbital Scan” once per battle. After both sides have carried out their orders, the player receives a snapshot of all enemy units, the HQ, fortifications and traps. Mark the turn of the scan. Later movement in the fog stays hidden. Automated units keep their own vision.
 
 In this test, the scan leaves faith, skills and scripts private. Should a more expensive scan also cover equipped skills or scripts? Compare it with [analysis of a single unit](skills.md#when-to-pay-for-information).
 
@@ -191,4 +193,4 @@ The reverse can also happen. A skill revealed a distant enemy last turn. The pla
 
 ## Open questions
 
-See the [questions for each stage](questions.md) before testing fog, setup, skills and scripts.
+See the [questions for each stage](questions.md) for what to check next in fog, setup, skills and scripts.
